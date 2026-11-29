@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "template": false,
+  "generated_by": "image_release.py",
+  "release_id": "REL-20261129-001",
+  "status": "RELEASED",
+  "changes": [
+    "CHG-20261129-001",
+    "CHG-20261129-002"
+  ],
+  "release_order": [
+    "marketNewsFeed"
+  ],
+  "repositories": [
+    {
+      "repository": "marketNewsFeed",
+      "tag": "v3.1.0",
+      "commit_sha": "94d6f2214fbaada472aaa33c427438e5ce67957d",
+      "artifact_model": "SOURCE_TAG_BUILD",
+      "artifact_id": "sha256:2cca169c1b71d93d73f75b175db8083183e8a9bf5a02c475e843d6294e3c4c5b",
+      "rollback": {
+        "tag": "v3.0.2",
+        "commit_sha": "14319ef83b41ac7841018ba5384b329ef41087dc",
+        "image_id": "sha256:58675b06c9c317c86c7c1d3ea992407c8b620a33474526e2be653dc2d40494b9"
+      },
+      "quality": {
+        "status": "PASS",
+        "commit_sha": "94d6f2214fbaada472aaa33c427438e5ce67957d",
+        "evidence": "https://github.com/mumukun/marketNewsFeed/actions/runs/46248110653"
+      }
+    }
+  ],
+  "deployment_receipts": [
+    "releases/evidence/REL-20261129-001/deployment-receipt.json"
+  ],
+  "deployment": {
+    "environment": "Production",
+    "status": "RELEASED",
+    "completed_at": "2026-11-29T09:53:39.473845+00:00"
+  },
+  "verification": {
+    "status": "DEPLOYMENT_SMOKE_PASS",
+    "affected_production_readback": {
+      "status": "PASS",
+      "evidence": "releases/evidence/REL-20261129-001/production-readback.json"
+    }
+  },
+  "pull_requests": [
+    "https://github.com/mumukun/marketNewsFeed/pull/20"
+  ],
+  "notes": [
+    "首次 SSH 未建立连接。随后 NAS 任务在生产切换前退出，受限 preflight 重新通过后以同一 Tag 和冻结计划成功完成。",
+    "CTEE 启动后走共享代理，原站读取 HTTP 200；待市场有新帖时自然检验实际 L3 提醒。",
+    "保留旧代理入口和发布前 Compose 覆盖文件，以便回退至精确旧版本。"
+  ]
+}
