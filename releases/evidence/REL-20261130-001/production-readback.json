@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-29T23:44:37.210684+00:00",
+  "dashboard": {
+    "app_version": "4.6.0",
+    "git_commit": "f7f14f0a3759eefae8d6fa731799a3994fab0e88",
+    "build_time": "2026-11-29T23:40:36Z",
+    "environment": "production",
+    "api_version": "v1"
+  },
+  "authenticated_production_views": {
+    "benchmark": {
+      "http": 200,
+      "status": "available",
+      "actual": "2026-11-27",
+      "benchmark_date": "2026-11-27",
+      "charts": [
+        "同期上证综指"
+      ],
+      "rows": 0,
+      "business_points": 0
+    },
+    "etf-comparison": {
+      "http": 200,
+      "status": "missing",
+      "actual": null,
+      "benchmark_date": "2026-11-27",
+      "charts": [],
+      "rows": 0,
+      "business_points": 0
+    },
+    "margin-market": {
+      "http": 200,
+      "status": "missing",
+      "actual": null,
+      "benchmark_date": "2026-11-27",
+      "charts": [],
+      "rows": 2,
+      "business_points": 0
+    },
+    "pledge-market": {
+      "http": 200,
+      "status": "missing",
+      "actual": null,
+      "benchmark_date": "2026-11-27",
+      "charts": [],
+      "rows": 0,
+      "business_points": 0
+    },
+    "pledge-companies": {
+      "http": 200,
+      "status": "missing",
+      "actual": null,
+      "benchmark_date": "2026-11-27",
+      "charts": [],
+      "rows": 0,
+      "business_points": 0
+    },
+    "pledge-notices": {
+      "http": 200,
+      "status": "partial",
+      "actual": "2026-11-28",
+      "benchmark_date": "2026-11-27",
+      "charts": [],
+      "rows": 120,
+      "business_points": 0
+    },
+    "private-registration": {
+      "http": 200,
+      "status": "available",
+      "actual": "2026-10-31",
+      "benchmark_date": "2026-10-30",
+      "charts": [
+        "备案数量",
+        "新备案规模",
+        "新备案数量",
+        "管理规模"
+      ],
+      "rows": 0,
+      "business_points": 15
+    },
+    "etf-total": {
+      "http": 200,
+      "status": "stale",
+      "actual": "2026-11-27",
+      "rows": 5,
+      "latest_covered_groups": 0,
+      "latest_coverage": {
+        "1": {
+          "days": 0,
+          "complete": false
+        },
+        "5": {
+          "days": 4,
+          "complete": false
+        },
+        "20": {
+          "days": 19,
+          "complete": false
+        }
+      },
+      "latest_index_present": true,
+      "points_with_daily_amount": 4
+    }
+  },
+  "unauthenticated_dashboard_status": 401,
+  "provider_source_readonly": {
+    "ChinaClear": "ConnectTimeout",
+    "SSE": "ready",
+    "SZSE": "ready"
+  }
+}

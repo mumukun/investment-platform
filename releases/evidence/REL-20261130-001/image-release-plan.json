@@ -1,0 +1,166 @@
+{
+  "schema_version": "image-release-v1",
+  "release_id": "REL-20261130-001",
+  "environment": "Production",
+  "status": "READY_FOR_FORMAL_RELEASE",
+  "changes": [
+    "CHG-20261129-004"
+  ],
+  "release_order": [
+    "stock-analyzer",
+    "investment-research-dashboard"
+  ],
+  "authorization": {
+    "status": "FORMAL",
+    "evidence": "用户明确要求：好的 将此次未上线的需求一起上线吧"
+  },
+  "transport": {
+    "mode": "registry"
+  },
+  "repositories": [
+    {
+      "candidate": {
+        "schema_version": "candidate-v2",
+        "repository": "stock-analyzer",
+        "commit_sha": "e3f677e5ead9a34a4cf338116a63c01078eb3d23",
+        "version": "6.31.0",
+        "platform": "linux/amd64",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:4b71b0c52e77bfe1cc2016aabaa4492bb3dc001a2214ad7f1d30db737d54437d"
+        },
+        "image_ids": {
+          "app": "sha256:98dc0ea42c4c67d68eaec8881b1af2c88694043004a951758823d9911dc262c6"
+        },
+        "build_args": {},
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "e3f677e5ead9a34a4cf338116a63c01078eb3d23",
+            "run_id": "46324033645"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "app": "ghcr.io/mumukun/stock-analyzer@sha256:4b71b0c52e77bfe1cc2016aabaa4492bb3dc001a2214ad7f1d30db737d54437d"
+            }
+          },
+          "candidate_run_id": "46324554264"
+        }
+      },
+      "tag": "v6.31.0",
+      "dependencies": [],
+      "expected_production": {
+        "tag": "v6.30.0",
+        "commit_sha": "6d2e7bbe714f34e8ae80c58462feb3399c503eff",
+        "image_ids": {
+          "stock-api": "sha256:9147ac788d59ccbb8cf7277356c08097eeb22e56a78086890d31e1ca6a20ed7e",
+          "stock-watch": "sha256:9147ac788d59ccbb8cf7277356c08097eeb22e56a78086890d31e1ca6a20ed7e",
+          "stock-data": "sha256:9147ac788d59ccbb8cf7277356c08097eeb22e56a78086890d31e1ca6a20ed7e"
+        }
+      },
+      "rollback": {
+        "tag": "v6.30.0",
+        "commit_sha": "6d2e7bbe714f34e8ae80c58462feb3399c503eff",
+        "version": "6.30.0",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:c4db0cb9407a28e39cfcc544a43ea8db34863e15232d63a9744cd48fafef56e5"
+        },
+        "image_ids": {
+          "app": "sha256:9147ac788d59ccbb8cf7277356c08097eeb22e56a78086890d31e1ca6a20ed7e"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        }
+      },
+      "database_backup": {
+        "mode": "skip",
+        "rollback_compatible": true,
+        "data_impact": "additive",
+        "reason": "沿用现有披露表，以新类型和可选字段保存官方汇总与公司分档，旧版本可读原数据。",
+        "evidence": "changes/CHG-20261129-004.md 的隔离 PostgreSQL、真实样本与契约验证"
+      }
+    },
+    {
+      "candidate": {
+        "schema_version": "candidate-v1",
+        "repository": "investment-research-dashboard",
+        "commit_sha": "f7f14f0a3759eefae8d6fa731799a3994fab0e88",
+        "version": "4.6.0",
+        "platform": "linux/amd64",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:5b1474fc705fe7e81ed03fd2f082c43cc0a09917c0d4068eec3316989cefb02c",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:494da00746eb1a214998bbce8ff38be0e8c6513ac997e4cb9b050fa604e169a8"
+        },
+        "image_ids": {
+          "api": "sha256:1db526e8daa7bafd640412a5005b7733a92de066ddaef5d0e8dec8dd055f2b46",
+          "web": "sha256:f5aed8a54f1322634525940c4eb15a0556116dbd6e5516b5176a5f61d8e2a175"
+        },
+        "build_args": {
+          "VITE_LIMIT_UP_LADDER_ENABLED": "true",
+          "VITE_PRO_KLINE_ENABLED": "true",
+          "VITE_MARKET_STRUCTURE_ENABLED": "true"
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "f7f14f0a3759eefae8d6fa731799a3994fab0e88",
+            "run_id": "46324032861"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:5b1474fc705fe7e81ed03fd2f082c43cc0a09917c0d4068eec3316989cefb02c",
+              "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:494da00746eb1a214998bbce8ff38be0e8c6513ac997e4cb9b050fa604e169a8"
+            }
+          },
+          "candidate_run_id": "46324577597"
+        }
+      },
+      "tag": "v4.6.0",
+      "dependencies": [
+        "stock-analyzer"
+      ],
+      "expected_production": {
+        "tag": "v4.5.0",
+        "commit_sha": "1afc6fef2f6266efbdd0ebd937604199a0b74689",
+        "image_ids": {
+          "api": "sha256:3d1ba3d9ca51168322ee531035bd8bd088210ccd2a7b5994c4e997a18caba282",
+          "web": "sha256:83c2b36a78498a71d0d5a55d25a7cad344f3ad34c14f32c0c914eb27940e2b57"
+        }
+      },
+      "rollback": {
+        "tag": "v4.5.0",
+        "commit_sha": "1afc6fef2f6266efbdd0ebd937604199a0b74689",
+        "version": "4.5.0",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:47a882c5e0a89313e6ae282c3a0429a0958076d48191e3fc1079f0ba066d1ffb",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:ac803a25a5a5c55d02f35d04e58658417f8c70dfb280af230e32375a59e22f47"
+        },
+        "image_ids": {
+          "api": "sha256:3d1ba3d9ca51168322ee531035bd8bd088210ccd2a7b5994c4e997a18caba282",
+          "web": "sha256:83c2b36a78498a71d0d5a55d25a7cad344f3ad34c14f32c0c914eb27940e2b57"
+        }
+      },
+      "database_backup": {
+        "mode": "skip",
+        "rollback_compatible": true,
+        "data_impact": "none",
+        "reason": "复用既有读接口和兼容的新提供方契约，使用现有数据库结构。",
+        "evidence": "changes/CHG-20261129-004.md 的隔离 PostgreSQL、真实样本与契约验证"
+      }
+    }
+  ]
+}
