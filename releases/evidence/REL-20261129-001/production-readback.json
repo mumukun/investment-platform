@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-29T09:54:06.299593+00:00",
+  "tag": "v3.1.0",
+  "commit_sha": "94d6f2214fbaada472aaa33c427438e5ce67957d",
+  "image_id": "sha256:2cca169c1b71d93d73f75b175db8083183e8a9bf5a02c475e843d6294e3c4c5b",
+  "admin_health": true,
+  "trump_min_push_level": 3,
+  "trump_worker": "running",
+  "research_worker": "running",
+  "ctee_shared_proxy_port": 7890
+}

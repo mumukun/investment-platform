@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "stock_analyzer": {
+    "status": "PASS",
+    "checked_at": "2026-11-29T10:10:16.549012+00:00",
+    "stock_version": "6.29.0",
+    "etf_alert_worker": "running",
+    "discord_channel_configured": true,
+    "feishu_channel_configured": true,
+    "etf_contract": "etf-funds-intraday-v1",
+    "minute_sessions": 0
+  },
+  "dashboard": {
+    "status": "PASS",
+    "checked_at": "2026-11-29T10:11:43.850199+00:00",
+    "dashboard_version": "4.4.0",
+    "stock_etf_contract": "etf-funds-intraday-v1",
+    "available_etf_minute_sessions": 0,
+    "intraday_sync_status": "正常",
+    "dashboard_has_intraday_snapshot": false,
+    "dashboard_daily_route_reachable": true
+  }
+}

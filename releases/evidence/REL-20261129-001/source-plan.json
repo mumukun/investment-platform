@@ -1,0 +1,47 @@
+{
+  "schema_version": "image-release-v1",
+  "environment": "Production",
+  "status": "READY_FOR_FORMAL_RELEASE",
+  "authorization": {
+    "status": "FORMAL",
+    "evidence": "用户在四项已实现需求盘点后明确指示：准备上线吧，生产上线。"
+  },
+  "release_id": "REL-20261129-001",
+  "changes": [
+    "CHG-20261129-001",
+    "CHG-20261129-002"
+  ],
+  "release_order": [
+    "marketNewsFeed"
+  ],
+  "artifact_model": "SOURCE_TAG_BUILD",
+  "rollback": {
+    "tag": "v3.0.2",
+    "commit_sha": "14319ef83b41ac7841018ba5384b329ef41087dc",
+    "image_id": "sha256:58675b06c9c317c86c7c1d3ea992407c8b620a33474526e2be653dc2d40494b9"
+  },
+  "repositories": [
+    {
+      "repository": "marketNewsFeed",
+      "tag": "v3.1.0",
+      "commit_sha": "94d6f2214fbaada472aaa33c427438e5ce67957d",
+      "expected_production": {
+        "tag": "v3.0.2",
+        "commit_sha": "14319ef83b41ac7841018ba5384b329ef41087dc",
+        "image_id": "sha256:58675b06c9c317c86c7c1d3ea992407c8b620a33474526e2be653dc2d40494b9"
+      },
+      "quality": {
+        "status": "PASS",
+        "commit_sha": "94d6f2214fbaada472aaa33c427438e5ce67957d",
+        "evidence": "https://github.com/mumukun/marketNewsFeed/actions/runs/46248110653"
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "none",
+        "rollback_compatible": true,
+        "reason": "只调整资讯代理、评级与投递阈值，沿用原数据库结构。",
+        "evidence": "两个 Change 的隔离 PostgreSQL 验证及 https://github.com/mumukun/marketNewsFeed/actions/runs/46248110653"
+      }
+    }
+  ]
+}
