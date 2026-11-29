@@ -1,6 +1,6 @@
 {
   "baseline_version": 1,
-  "verified_at": "2026-11-29T10:11:14.260953+00:00",
+  "verified_at": "2026-11-29T14:34:10.038557+00:00",
   "status": "verified_with_artifact_gaps",
   "artifact_model": "MIXED_CI_BUILD_ONCE_AND_SOURCE_TAG_BUILD",
   "repositories": {
@@ -58,20 +58,20 @@
     },
     "stock-analyzer": {
       "production": {
-        "verified_at": "2026-11-29T10:11:14.260953+00:00",
-        "application_version": "6.29.0",
+        "verified_at": "2026-11-29T14:34:10.038557+00:00",
+        "application_version": "6.30.0",
         "application_version_source": "stock_analyzer/version.py::APP_VERSION",
-        "tag": "v6.29.0",
-        "commit_sha": "8475285c0f2b77968c57a3d020030d8078d8f1b6",
+        "tag": "v6.30.0",
+        "commit_sha": "6d2e7bbe714f34e8ae80c58462feb3399c503eff",
         "artifact_model": "CI_BUILD_ONCE",
         "artifact": {
-          "app": "ghcr.io/mumukun/stock-analyzer@sha256:0e2d3ff08502fc445f50877304f1a8e7d5d113f695796dfdd2ad5b8321e18feb"
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:c4db0cb9407a28e39cfcc544a43ea8db34863e15232d63a9744cd48fafef56e5"
         },
         "artifact_id": {
-          "app": "sha256:f719c369dbff51a19f6083a958dbfaf14356c4c192e7b216218b9e91422f22fd"
+          "app": "sha256:9147ac788d59ccbb8cf7277356c08097eeb22e56a78086890d31e1ca6a20ed7e"
         },
         "artifact_digest": {
-          "app": "ghcr.io/mumukun/stock-analyzer@sha256:0e2d3ff08502fc445f50877304f1a8e7d5d113f695796dfdd2ad5b8321e18feb"
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:c4db0cb9407a28e39cfcc544a43ea8db34863e15232d63a9744cd48fafef56e5"
         },
         "artifact_identity_status": "VERIFIED",
         "containers": [
@@ -79,17 +79,17 @@
           "stock-watch",
           "stock-data"
         ],
-        "deployment_timestamp": "2026-11-29T10:11:14.260953+00:00",
-        "health": "PASS: exact artifact, health and production smoke",
+        "deployment_timestamp": "2026-11-29T14:34:10.038557+00:00",
+        "health": "PASS: exact artifact, health, production smoke and capital observation contract",
         "rollback_baseline": {
-          "tag": "v6.28.0",
-          "version": "6.28.0",
-          "commit_sha": "ab24ae72222820b57e68584834e5f5afeada8acc",
+          "tag": "v6.29.0",
+          "commit_sha": "8475285c0f2b77968c57a3d020030d8078d8f1b6",
+          "version": "6.29.0",
           "images": {
-            "app": "ghcr.io/mumukun/stock-analyzer@sha256:89bc8f99e68bf1139b0c4e6986014e764a11c96f17bc4370b174d9309740046b"
+            "app": "ghcr.io/mumukun/stock-analyzer@sha256:0e2d3ff08502fc445f50877304f1a8e7d5d113f695796dfdd2ad5b8321e18feb"
           },
           "image_ids": {
-            "app": "sha256:da4f8bd2bf6d4ac72763c521caebda1b581db18f75dc55d40882781b58d80851"
+            "app": "sha256:f719c369dbff51a19f6083a958dbfaf14356c4c192e7b216218b9e91422f22fd"
           },
           "runtime_services": {
             "app": [
@@ -100,12 +100,12 @@
           }
         },
         "next_release_rollback_images": {
-          "app": "sha256:f719c369dbff51a19f6083a958dbfaf14356c4c192e7b216218b9e91422f22fd"
+          "app": "sha256:9147ac788d59ccbb8cf7277356c08097eeb22e56a78086890d31e1ca6a20ed7e"
         },
         "evidence": [
-          "releases/REL-20261129-002.yaml",
-          "releases/evidence/REL-20261129-002/deployment-receipt.json",
-          "releases/evidence/REL-20261129-002/production-readback.json"
+          "releases/REL-20261129-003.yaml",
+          "releases/evidence/REL-20261129-003/deployment-receipt.json",
+          "releases/evidence/REL-20261129-003/production-readback.json"
         ],
         "market_structure": {
           "status": "AVAILABLE_WITH_DECLARED_SOURCE_GAPS",
@@ -208,10 +208,10 @@
           "status": "SKIPPED",
           "policy": {
             "mode": "skip",
-            "data_impact": "additive",
             "rollback_compatible": true,
-            "reason": "兼容新增 ETF 分钟事实及业务预警表，回退旧应用可保留新表。",
-            "evidence": "CHG-20261128-001 离线 PostgreSQL、契约和 https://github.com/mumukun/stock-analyzer/actions/runs/46248623153"
+            "data_impact": "additive",
+            "reason": "新增官方披露表与索引，旧版本可保留新表继续运行。",
+            "evidence": "changes/CHG-20261129-003.md 的隔离 PostgreSQL、真实样本与契约验证"
           }
         },
         "short_tail": {
@@ -439,7 +439,7 @@
           "hasGap": false,
           "seconds": 0.06
         },
-        "deployment_timestamp_basis": "Production deployment receipt completed",
+        "deployment_timestamp_basis": "NAS deployment receipt and production readback",
         "selection_release_limitations": "2026-11-03 current short candidates classify existing participation evidence only; missing historical evidence is never fabricated.",
         "release_limitations": "Only this release boundary verified; earlier domain observations retain their original dated evidence.",
         "live_kline_readback": [
@@ -479,8 +479,8 @@
           "carried": 17,
           "unknown": 0
         },
-        "latest_release": "REL-20261129-002",
-        "verification_evidence": "releases/evidence/REL-20261129-002/deployment-receipt.json",
+        "latest_release": "REL-20261129-003",
+        "verification_evidence": "releases/evidence/REL-20261129-003/deployment-receipt.json",
         "health_probe_limitation": "Existing --health loads 124934 market_data_state rows to find one heartbeat. Observed transient probe timeout; collector heartbeat remained fresh and final original release gate passed. Probe implementation not changed in this release.",
         "projection_retention": {
           "automatic_job": "06:15 Asia/Shanghai",
@@ -497,51 +497,51 @@
     },
     "investment-research-dashboard": {
       "production": {
-        "verified_at": "2026-11-29T10:11:14.260953+00:00",
-        "application_version": "4.4.0",
+        "verified_at": "2026-11-29T14:34:10.038557+00:00",
+        "application_version": "4.5.0",
         "application_version_source": "VERSION",
-        "tag": "v4.4.0",
-        "commit_sha": "890b3ab646bd1b30318089166f5916d22b8d65cc",
+        "tag": "v4.5.0",
+        "commit_sha": "1afc6fef2f6266efbdd0ebd937604199a0b74689",
         "artifact_model": "CI_BUILD_ONCE",
         "artifact": {
-          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:5ba184ac794c8ca4d75dce22ee2f5cc7e17c688e88b8faa5cfaba809a1e1c839",
-          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:572bbef6c4cf699edd7e51f85c5882a94c39c7c92debdee2abd01f84657a8bef"
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:47a882c5e0a89313e6ae282c3a0429a0958076d48191e3fc1079f0ba066d1ffb",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:ac803a25a5a5c55d02f35d04e58658417f8c70dfb280af230e32375a59e22f47"
         },
         "artifact_id": {
-          "api": "sha256:4c0cedd717412726c1b686d359e6fe0bf7f57d3a6799e1e27bcba230a196d2f2",
-          "web": "sha256:f5268a9a7bde7d4823c9b31f46bae0da1a92125f9d05b126de8fb71016d837b9"
+          "api": "sha256:3d1ba3d9ca51168322ee531035bd8bd088210ccd2a7b5994c4e997a18caba282",
+          "web": "sha256:83c2b36a78498a71d0d5a55d25a7cad344f3ad34c14f32c0c914eb27940e2b57"
         },
         "artifact_digest": {
-          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:5ba184ac794c8ca4d75dce22ee2f5cc7e17c688e88b8faa5cfaba809a1e1c839",
-          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:572bbef6c4cf699edd7e51f85c5882a94c39c7c92debdee2abd01f84657a8bef"
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:47a882c5e0a89313e6ae282c3a0429a0958076d48191e3fc1079f0ba066d1ffb",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:ac803a25a5a5c55d02f35d04e58658417f8c70dfb280af230e32375a59e22f47"
         },
         "artifact_identity_status": "VERIFIED",
         "containers": [
           "api",
           "web"
         ],
-        "health": "PASS: exact artifact, health and production smoke",
+        "health": "PASS: exact artifact, health, production smoke and capital observation contract",
         "rollback_baseline": {
-          "tag": "v4.3.0",
-          "version": "4.3.0",
-          "commit_sha": "fccc1a8b6c53b36481099edc6094afa7934d8d1b",
+          "tag": "v4.4.0",
+          "commit_sha": "890b3ab646bd1b30318089166f5916d22b8d65cc",
+          "version": "4.4.0",
           "images": {
-            "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:94d787d0920007fef3d7cc8f87f7d32355964b8f1a4eeddac0f2ae12a8d90237",
-            "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:4a916257d57a14885e2cfd5dd62990879762130e3ed2686e36a6bd574a59d660"
+            "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:5ba184ac794c8ca4d75dce22ee2f5cc7e17c688e88b8faa5cfaba809a1e1c839",
+            "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:572bbef6c4cf699edd7e51f85c5882a94c39c7c92debdee2abd01f84657a8bef"
           },
           "image_ids": {
-            "api": "sha256:8ae2011a041e40ad72aa67b7dc8e72733df5275caa12abf67c60e6cb3ad1c25e",
-            "web": "sha256:9893a6f6af1104bcf6bbb78dc6def026ca2815c9d7f75ae5e832a290a61cf10d"
+            "api": "sha256:4c0cedd717412726c1b686d359e6fe0bf7f57d3a6799e1e27bcba230a196d2f2",
+            "web": "sha256:f5268a9a7bde7d4823c9b31f46bae0da1a92125f9d05b126de8fb71016d837b9"
           }
         },
         "next_release_rollback_images": {
-          "api": "sha256:4c0cedd717412726c1b686d359e6fe0bf7f57d3a6799e1e27bcba230a196d2f2",
-          "web": "sha256:f5268a9a7bde7d4823c9b31f46bae0da1a92125f9d05b126de8fb71016d837b9"
+          "api": "sha256:3d1ba3d9ca51168322ee531035bd8bd088210ccd2a7b5994c4e997a18caba282",
+          "web": "sha256:83c2b36a78498a71d0d5a55d25a7cad344f3ad34c14f32c0c914eb27940e2b57"
         },
         "evidence": [
-          "releases/REL-20261129-002.yaml",
-          "releases/evidence/REL-20261129-002/deployment-receipt.json",
-          "releases/evidence/REL-20261129-002/production-readback.json"
+          "releases/REL-20261129-003.yaml",
+          "releases/evidence/REL-20261129-003/deployment-receipt.json",
+          "releases/evidence/REL-20261129-003/production-readback.json"
         ],
         "market_structure": {
           "status": "AVAILABLE_WITH_DECLARED_SOURCE_GAPS",
@@ -644,10 +644,10 @@
           "status": "SKIPPED",
           "policy": {
             "mode": "skip",
-            "data_impact": "additive",
             "rollback_compatible": true,
-            "reason": "ETF 消费现有投影表和兼容接口，沿用数据库结构。",
-            "evidence": "CHG-20261128-001 离线 PostgreSQL、契约和 https://github.com/mumukun/investment-research-dashboard/actions/runs/46249969466"
+            "data_impact": "none",
+            "reason": "复用既有读接口和兼容的新提供方契约，使用现有数据库结构。",
+            "evidence": "changes/CHG-20261129-003.md 的隔离 PostgreSQL、真实样本与契约验证"
           }
         },
         "short_tail": {
@@ -808,7 +808,7 @@
             "quality": "fresh"
           }
         },
-        "build_time_status": "NOT_REMEASURED_FOR_THIS_RELEASE",
+        "build_time_status": "VERIFIED",
         "sector_workbench": {
           "business_date": "2026-10-27",
           "snapshot_date": "2026-10-28",
@@ -858,7 +858,7 @@
           "five_minute_evidence_boundaries_preserved": true,
           "market_session_latency": "NOT_YET_VERIFIED"
         },
-        "build_time_source": "Exact candidate SHA/tag/image and runtime version verified; build time not independently read for this release",
+        "build_time_source": "releases/evidence/REL-20261129-003/production-readback.json",
         "current_readback": {
           "wave_trade_date": "2026-10-29",
           "wave_rules": "swing-rules-v5.3.1",
@@ -945,10 +945,10 @@
           "carried": 17,
           "unknown": 0
         },
-        "latest_release": "REL-20261129-002",
-        "verification_evidence": "releases/evidence/REL-20261129-002/deployment-receipt.json",
-        "deployment_timestamp": "2026-11-29T10:11:14.260953+00:00",
-        "deployment_timestamp_basis": "Production deployment receipt completed",
+        "latest_release": "REL-20261129-003",
+        "verification_evidence": "releases/evidence/REL-20261129-003/deployment-receipt.json",
+        "deployment_timestamp": "2026-11-29T14:34:10.038557+00:00",
+        "deployment_timestamp_basis": "NAS deployment receipt and production readback",
         "snapshot_maintenance": {
           "automatic_cleanup": "Enabled: daily 02:10 Asia/Shanghai; protected formal history",
           "physical_compaction": "PASS",
@@ -971,5 +971,5 @@
     }
   },
   "verification_note": "REL-20261127-001 出具了精确标签、提交、镜像及生产健康和模拟跟踪回读。资讯服务沿用原验证。",
-  "last_verified_at": "2026-11-26T23:02:01.117657+00:00"
+  "last_verified_at": "2026-11-29T14:34:10.038557+00:00"
 }
