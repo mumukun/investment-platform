@@ -1,0 +1,84 @@
+{
+  "mode": "dry-run",
+  "as_of": "2026-12-01",
+  "metadata": {
+    "coverage": {
+      "20": 5545,
+      "60": 5507
+    },
+    "universe": 5581,
+    "quality": "partial",
+    "statistics": [
+      {
+        "period": 20,
+        "path": "direct",
+        "total": 549,
+        "filled": 454,
+        "settled": 286,
+        "net_pct": -6.0906740805999995,
+        "wins": 61,
+        "win_pct": 21.32867132867133,
+        "drawdown_pct": -36.91699604743083,
+        "relative_pct": null,
+        "adverse_pct": -38.8300395256917
+      },
+      {
+        "period": 20,
+        "path": "retest",
+        "total": 549,
+        "filled": 51,
+        "settled": 46,
+        "net_pct": -10.724926864699999,
+        "wins": 6,
+        "win_pct": 13.043478260869565,
+        "drawdown_pct": -31.29062209842154,
+        "relative_pct": null,
+        "adverse_pct": -28.01629583202758
+      },
+      {
+        "period": 60,
+        "path": "direct",
+        "total": 307,
+        "filled": 274,
+        "settled": 198,
+        "net_pct": -4.3219121601,
+        "wins": 50,
+        "win_pct": 25.252525252525253,
+        "drawdown_pct": -36.398467432950184,
+        "relative_pct": null,
+        "adverse_pct": -37.16475095785441
+      },
+      {
+        "period": 60,
+        "path": "retest",
+        "total": 307,
+        "filled": 40,
+        "settled": 31,
+        "net_pct": -6.2402684564,
+        "wins": 8,
+        "win_pct": 25.806451612903224,
+        "drawdown_pct": -33.7221633085896,
+        "relative_pct": null,
+        "adverse_pct": -32.81510272071072
+      }
+    ],
+    "count20": 118,
+    "count60": 36,
+    "repeat_rules": "repeat-high-rules-v1",
+    "repeat_failures": {
+      "failed": 238,
+      "settled": 331,
+      "total": 420
+    },
+    "excluded": {
+      "20": {
+        "日线或复权依据不足": 32,
+        "历史不足": 4
+      },
+      "60": {
+        "历史不足": 35,
+        "日线或复权依据不足": 39
+      }
+    }
+  }
+}

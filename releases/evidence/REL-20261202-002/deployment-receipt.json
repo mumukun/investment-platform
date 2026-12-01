@@ -1,0 +1,80 @@
+{
+  "release_id": "REL-20261202-002",
+  "result": "DEPLOY_PASS",
+  "state": "/volume1/docker/.investment-platform-releases/REL-20261202-002/state.json",
+  "receipt": {
+    "release_id": "REL-20261202-002",
+    "plan_hash": "e09776c9df2176b435aee38f0e23b6a10db090864b192148c227131b56ba26a3",
+    "repositories": {
+      "stock-analyzer": {
+        "backup": {
+          "status": "SKIPPED",
+          "policy": {
+            "mode": "skip",
+            "data_impact": "none",
+            "rollback_compatible": true,
+            "reason": "只读取基础层已核验收盘档案给既有业务快照提供原始价格口径，无表迁移或基础数据写入。",
+            "evidence": "changes/CHG-20261202-001.md 的 PostgreSQL 回归和生产只读试算。"
+          }
+        },
+        "deployment_started": true,
+        "completed": true,
+        "image_ids": {
+          "stock-api": "sha256:c28097517ebe5d3d6f49a9bf8ec80db62c98c5408c5ced4bfa9941511ab084cd",
+          "stock-watch": "sha256:c28097517ebe5d3d6f49a9bf8ec80db62c98c5408c5ced4bfa9941511ab084cd",
+          "stock-data": "sha256:c28097517ebe5d3d6f49a9bf8ec80db62c98c5408c5ced4bfa9941511ab084cd"
+        }
+      }
+    },
+    "events": [
+      {
+        "repository": "stock-analyzer",
+        "stage": "pull",
+        "started_at": "2026-12-01T17:00:24.893041+00:00",
+        "status": "PASS",
+        "elapsed_seconds": 16.115
+      },
+      {
+        "repository": "stock-analyzer",
+        "stage": "backup",
+        "started_at": "2026-12-01T17:00:41.669856+00:00",
+        "status": "SKIPPED",
+        "elapsed_seconds": 0.036
+      },
+      {
+        "repository": "stock-analyzer",
+        "stage": "checkout",
+        "started_at": "2026-12-01T17:00:41.748201+00:00",
+        "status": "PASS",
+        "elapsed_seconds": 0.059
+      },
+      {
+        "repository": "stock-analyzer",
+        "stage": "start",
+        "started_at": "2026-12-01T17:00:41.831525+00:00",
+        "status": "PASS",
+        "elapsed_seconds": 12.636
+      },
+      {
+        "repository": "stock-analyzer",
+        "stage": "verify",
+        "started_at": "2026-12-01T17:00:54.471170+00:00",
+        "status": "PASS",
+        "elapsed_seconds": 14.947
+      }
+    ],
+    "identity": [
+      {
+        "repository": "stock-analyzer",
+        "tag": "v6.32.1",
+        "commit_sha": "a026aa36b5f0edf3a00142463f85ba304daa0654",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:3eb1c18566b9793cc74a31f84953f496976a9e5c59a907c2ff49528951df3c3a"
+        }
+      }
+    ],
+    "last_operation": "deploy",
+    "last_result": "PASS",
+    "last_operation_at": "2026-12-01T17:01:09.456089+00:00"
+  }
+}
