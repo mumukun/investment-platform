@@ -1,0 +1,188 @@
+{
+  "release_id": "REL-20261202-001",
+  "environment": "Production",
+  "status": "RELEASED",
+  "changes": [
+    "CHG-20261130-001",
+    "CHG-20261130-002"
+  ],
+  "release_order": [
+    "stock-analyzer",
+    "investment-research-dashboard"
+  ],
+  "baseline": {
+    "stock-analyzer": {
+      "tag": "v6.31.0",
+      "commit_sha": "e3f677e5ead9a34a4cf338116a63c01078eb3d23",
+      "artifact_id": {
+        "app": "sha256:98dc0ea42c4c67d68eaec8881b1af2c88694043004a951758823d9911dc262c6"
+      }
+    },
+    "investment-research-dashboard": {
+      "tag": "v4.6.0",
+      "commit_sha": "f7f14f0a3759eefae8d6fa731799a3994fab0e88",
+      "artifact_id": {
+        "api": "sha256:1db526e8daa7bafd640412a5005b7733a92de066ddaef5d0e8dec8dd055f2b46",
+        "web": "sha256:f5aed8a54f1322634525940c4eb15a0556116dbd6e5516b5176a5f61d8e2a175"
+      }
+    }
+  },
+  "branches": {
+    "stock-analyzer": "5d41efe",
+    "investment-research-dashboard": "587a88f"
+  },
+  "pull_requests": {
+    "stock-analyzer": "https://github.com/mumukun/stock-analyzer/pull/121",
+    "investment-research-dashboard": "https://github.com/mumukun/investment-research-dashboard/pull/104"
+  },
+  "repositories": [
+    {
+      "repository": "stock-analyzer",
+      "tag": "v6.32.0",
+      "commit_sha": "59490e57b09d92d4b6582de1742b7e17084eadd3",
+      "planned_version": "6.32.0",
+      "artifact_model": "CI_BUILD_ONCE",
+      "artifact": {
+        "app": "ghcr.io/mumukun/stock-analyzer@sha256:a4df8cea4fbdcd284ac0b500300e87a4d45f41d9d4a4bb69a226ca85fb0efdeb"
+      },
+      "artifact_id": {
+        "app": "sha256:8c35a487b10ae92cd0763915547a8a140cf914ed054f080f7f5a9c5307e0ae45"
+      },
+      "rollback": {
+        "tag": "v6.31.0",
+        "commit_sha": "e3f677e5ead9a34a4cf338116a63c01078eb3d23",
+        "version": "6.31.0",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:4b71b0c52e77bfe1cc2016aabaa4492bb3dc001a2214ad7f1d30db737d54437d"
+        },
+        "image_ids": {
+          "app": "sha256:98dc0ea42c4c67d68eaec8881b1af2c88694043004a951758823d9911dc262c6"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        }
+      },
+      "artifact_verification_basis": "receipt.image_ids",
+      "ci_evidence": {
+        "quality": {
+          "status": "PASS",
+          "commit_sha": "59490e57b09d92d4b6582de1742b7e17084eadd3",
+          "run_id": "46692122857"
+        },
+        "image_smoke": {
+          "status": "PASS",
+          "scope": "isolated-fixture",
+          "images": {
+            "app": "ghcr.io/mumukun/stock-analyzer@sha256:a4df8cea4fbdcd284ac0b500300e87a4d45f41d9d4a4bb69a226ca85fb0efdeb"
+          }
+        },
+        "candidate_run_id": "46693217867"
+      }
+    },
+    {
+      "repository": "investment-research-dashboard",
+      "tag": "v4.7.0",
+      "commit_sha": "bc96c8c7832d98c11c7eeb9b8d2fe07d75e9ad98",
+      "planned_version": "4.7.0",
+      "artifact_model": "CI_BUILD_ONCE",
+      "artifact": {
+        "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:47167c4583eabeb6f7a03dabd30b82acf10f64e94ce45f52e49e745fd382bf9f",
+        "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:b71a5ff4aa08569784c462161c09c0951c5da608dbda81aef99a3c66b646880b"
+      },
+      "artifact_id": {
+        "api": "sha256:7aed21012d6465d5c7c205d2db0da05dc29d9ba8776b64de8197325561b2195a",
+        "web": "sha256:533f2655da0f4a8ab0d52f003d7bfeed7e365f026c7d2a171bdf1a4f18a20a99"
+      },
+      "rollback": {
+        "tag": "v4.6.0",
+        "commit_sha": "f7f14f0a3759eefae8d6fa731799a3994fab0e88",
+        "version": "4.6.0",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:5b1474fc705fe7e81ed03fd2f082c43cc0a09917c0d4068eec3316989cefb02c",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:494da00746eb1a214998bbce8ff38be0e8c6513ac997e4cb9b050fa604e169a8"
+        },
+        "image_ids": {
+          "api": "sha256:1db526e8daa7bafd640412a5005b7733a92de066ddaef5d0e8dec8dd055f2b46",
+          "web": "sha256:f5aed8a54f1322634525940c4eb15a0556116dbd6e5516b5176a5f61d8e2a175"
+        }
+      },
+      "artifact_verification_basis": "receipt.image_ids",
+      "ci_evidence": {
+        "quality": {
+          "status": "PASS",
+          "commit_sha": "bc96c8c7832d98c11c7eeb9b8d2fe07d75e9ad98",
+          "run_id": "46691634436"
+        },
+        "image_smoke": {
+          "status": "PASS",
+          "scope": "isolated-fixture",
+          "images": {
+            "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:47167c4583eabeb6f7a03dabd30b82acf10f64e94ce45f52e49e745fd382bf9f",
+            "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:b71a5ff4aa08569784c462161c09c0951c5da608dbda81aef99a3c66b646880b"
+          }
+        },
+        "candidate_run_id": "46692957413"
+      }
+    }
+  ],
+  "schema_version": "1.0",
+  "template": false,
+  "generated_by": "image_release.py",
+  "deployment_receipts": [
+    "releases/evidence/REL-20261202-001/deployment-receipt.json"
+  ],
+  "deployment": {
+    "environment": "Production",
+    "status": "RELEASED",
+    "completed_at": "2026-12-01T16:40:51.520375+00:00"
+  },
+  "verification": {
+    "status": "DEPLOYMENT_SMOKE_PASS",
+    "functional_readback": "releases/evidence/REL-20261202-001/production-readback.json",
+    "snapshot_status": {
+      "stage-high": [
+        {
+          "mode": "candidates",
+          "date": null,
+          "quality": "unavailable",
+          "count": 0
+        },
+        {
+          "mode": "?tracking=true",
+          "date": null,
+          "quality": "unavailable",
+          "count": 0
+        }
+      ],
+      "low-stability": [
+        {
+          "mode": "candidates",
+          "date": null,
+          "quality": "unavailable",
+          "count": 0
+        },
+        {
+          "mode": "?tracking=true",
+          "date": null,
+          "quality": "unavailable",
+          "count": 0
+        }
+      ],
+      "margin-industry": {
+        "actual": "2026-11-27",
+        "actual_date": null,
+        "as_of": "2026-11-27",
+        "quality": null,
+        "sources": [
+          "交易所已披露个股明细及已核验行业",
+          "新浪行业成员（披露同日观测）"
+        ],
+        "industry_rows": 96
+      }
+    }
+  }
+}

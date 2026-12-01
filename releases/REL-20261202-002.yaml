@@ -1,0 +1,116 @@
+{
+  "release_id": "REL-20261202-002",
+  "status": "RELEASED",
+  "changes": [
+    "CHG-20261202-001"
+  ],
+  "release_order": [
+    "stock-analyzer"
+  ],
+  "environment": "Production",
+  "repositories": [
+    {
+      "repository": "stock-analyzer",
+      "tag": "v6.32.1",
+      "commit_sha": "a026aa36b5f0edf3a00142463f85ba304daa0654",
+      "planned_version": "6.32.1",
+      "artifact_model": "CI_BUILD_ONCE",
+      "artifact": {
+        "app": "ghcr.io/mumukun/stock-analyzer@sha256:3eb1c18566b9793cc74a31f84953f496976a9e5c59a907c2ff49528951df3c3a"
+      },
+      "artifact_id": {
+        "app": "sha256:c28097517ebe5d3d6f49a9bf8ec80db62c98c5408c5ced4bfa9941511ab084cd"
+      },
+      "rollback": {
+        "tag": "v6.32.0",
+        "commit_sha": "59490e57b09d92d4b6582de1742b7e17084eadd3",
+        "version": "6.32.0",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:a4df8cea4fbdcd284ac0b500300e87a4d45f41d9d4a4bb69a226ca85fb0efdeb"
+        },
+        "image_ids": {
+          "app": "sha256:8c35a487b10ae92cd0763915547a8a140cf914ed054f080f7f5a9c5307e0ae45"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        }
+      },
+      "artifact_verification_basis": "receipt.image_ids",
+      "ci_evidence": {
+        "quality": {
+          "status": "PASS",
+          "commit_sha": "a026aa36b5f0edf3a00142463f85ba304daa0654",
+          "run_id": "46696130934"
+        },
+        "image_smoke": {
+          "status": "PASS",
+          "scope": "isolated-fixture",
+          "images": {
+            "app": "ghcr.io/mumukun/stock-analyzer@sha256:3eb1c18566b9793cc74a31f84953f496976a9e5c59a907c2ff49528951df3c3a"
+          }
+        },
+        "candidate_run_id": "46697587534"
+      }
+    }
+  ],
+  "schema_version": "1.0",
+  "template": false,
+  "generated_by": "image_release.py",
+  "deployment_receipts": [
+    "releases/evidence/REL-20261202-002/deployment-receipt.json"
+  ],
+  "deployment": {
+    "environment": "Production",
+    "status": "RELEASED",
+    "completed_at": "2026-12-01T17:01:09.456089+00:00"
+  },
+  "verification": {
+    "status": "DEPLOYMENT_SMOKE_PASS",
+    "functional_readback": "releases/evidence/REL-20261202-002/production-readback.json",
+    "snapshot_status": {
+      "stage-high": [
+        {
+          "mode": "candidates",
+          "date": "2026-12-01",
+          "quality": "partial",
+          "count": 1192
+        },
+        {
+          "mode": "?tracking=true",
+          "date": "2026-12-01",
+          "quality": "partial",
+          "count": 819
+        }
+      ],
+      "low-stability": [
+        {
+          "mode": "candidates",
+          "date": "2026-12-01",
+          "quality": "partial",
+          "count": 5023
+        },
+        {
+          "mode": "?tracking=true",
+          "date": "2026-12-01",
+          "quality": "partial",
+          "count": 17136
+        }
+      ],
+      "margin-industry": {
+        "actual": "2026-11-27",
+        "actual_date": null,
+        "as_of": "2026-11-27",
+        "quality": null,
+        "sources": [
+          "交易所已披露个股明细及已核验行业",
+          "新浪行业成员（披露同日观测）"
+        ],
+        "industry_rows": 96
+      }
+    }
+  }
+}

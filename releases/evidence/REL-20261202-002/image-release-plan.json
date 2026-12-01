@@ -1,0 +1,95 @@
+{
+  "schema_version": "image-release-v1",
+  "release_id": "REL-20261202-002",
+  "environment": "Production",
+  "status": "READY_FOR_FORMAL_RELEASE",
+  "changes": [
+    "CHG-20261202-001"
+  ],
+  "release_order": [
+    "stock-analyzer"
+  ],
+  "repositories": [
+    {
+      "candidate": {
+        "schema_version": "candidate-v2",
+        "repository": "stock-analyzer",
+        "commit_sha": "a026aa36b5f0edf3a00142463f85ba304daa0654",
+        "version": "6.32.1",
+        "platform": "linux/amd64",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:3eb1c18566b9793cc74a31f84953f496976a9e5c59a907c2ff49528951df3c3a"
+        },
+        "image_ids": {
+          "app": "sha256:c28097517ebe5d3d6f49a9bf8ec80db62c98c5408c5ced4bfa9941511ab084cd"
+        },
+        "build_args": {},
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "a026aa36b5f0edf3a00142463f85ba304daa0654",
+            "run_id": "46696130934"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "app": "ghcr.io/mumukun/stock-analyzer@sha256:3eb1c18566b9793cc74a31f84953f496976a9e5c59a907c2ff49528951df3c3a"
+            }
+          },
+          "candidate_run_id": "46697587534"
+        }
+      },
+      "tag": "v6.32.1",
+      "dependencies": [],
+      "expected_production": {
+        "tag": "v6.32.0",
+        "commit_sha": "59490e57b09d92d4b6582de1742b7e17084eadd3",
+        "image_ids": {
+          "stock-api": "sha256:8c35a487b10ae92cd0763915547a8a140cf914ed054f080f7f5a9c5307e0ae45",
+          "stock-watch": "sha256:8c35a487b10ae92cd0763915547a8a140cf914ed054f080f7f5a9c5307e0ae45",
+          "stock-data": "sha256:8c35a487b10ae92cd0763915547a8a140cf914ed054f080f7f5a9c5307e0ae45"
+        }
+      },
+      "rollback": {
+        "tag": "v6.32.0",
+        "commit_sha": "59490e57b09d92d4b6582de1742b7e17084eadd3",
+        "version": "6.32.0",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:a4df8cea4fbdcd284ac0b500300e87a4d45f41d9d4a4bb69a226ca85fb0efdeb"
+        },
+        "image_ids": {
+          "app": "sha256:8c35a487b10ae92cd0763915547a8a140cf914ed054f080f7f5a9c5307e0ae45"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        }
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "none",
+        "rollback_compatible": true,
+        "reason": "只读取基础层已核验收盘档案给既有业务快照提供原始价格口径，无表迁移或基础数据写入。",
+        "evidence": "changes/CHG-20261202-001.md 的 PostgreSQL 回归和生产只读试算。"
+      }
+    }
+  ],
+  "authorization": {
+    "status": "FORMAL",
+    "evidence": "同轮用户授权将已确认需求一并上线生产。此次仅修复首份阶段策略快照读取。"
+  },
+  "transport": {
+    "mode": "registry"
+  }
+}
