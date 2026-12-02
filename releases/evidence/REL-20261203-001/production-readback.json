@@ -1,0 +1,45 @@
+{
+  "dashboard": {
+    "app_version": "4.9.0",
+    "git_commit": "67c6b1f215acdd7a935a4e5909ceef1a3bf57bd5",
+    "build_time": "2026-12-02T19:38:08Z",
+    "environment": "production"
+  },
+  "features": {
+    "observation_date": {
+      "weekend": "2026-11-27",
+      "trading_day": "2026-12-02"
+    },
+    "stage_high": {
+      "date": "2026-12-02",
+      "quality": "partial"
+    },
+    "low_stability": {
+      "date": "2026-12-02",
+      "generated_at": "2026-12-02T23:00:10.165037+08:00",
+      "legacy_total": 4993,
+      "same_day": 146,
+      "page_items": 40,
+      "quality": "partial"
+    },
+    "industry_library": {
+      "revision": 1,
+      "sectors": 19,
+      "mcp_anonymous": 401,
+      "mcp_editors_configured": false
+    }
+  },
+  "stock_data": {
+    "cadence": {
+      "dataset": "limit-up-pool",
+      "interval_seconds": 120
+    },
+    "retention_preview": {
+      "keep_daily": 0,
+      "to_archive": 0,
+      "cutoff": "2026-09-02",
+      "expired_files": 0
+    },
+    "preview_writes": 0
+  }
+}

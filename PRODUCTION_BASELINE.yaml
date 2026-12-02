@@ -1,6 +1,6 @@
 {
   "baseline_version": 1,
-  "verified_at": "2026-12-02T13:50:56.455232+00:00",
+  "verified_at": "2026-12-02T20:14:45.916485+00:00",
   "status": "verified_with_artifact_gaps",
   "artifact_model": "MIXED_CI_BUILD_ONCE_AND_SOURCE_TAG_BUILD",
   "repositories": {
@@ -58,20 +58,20 @@
     },
     "stock-analyzer": {
       "production": {
-        "verified_at": "2026-12-02T13:50:56.455232+00:00",
-        "application_version": "6.33.0",
+        "verified_at": "2026-12-02T20:14:45.916485+00:00",
+        "application_version": "6.34.0",
         "application_version_source": "stock_analyzer/version.py::APP_VERSION",
-        "tag": "v6.33.0",
-        "commit_sha": "f7b20f3f3ae65705fe477d4d58da7aecf53c27e7",
+        "tag": "v6.34.0",
+        "commit_sha": "5c49893a95dab03577b9ed4deb402c25beecb2f8",
         "artifact_model": "CI_BUILD_ONCE",
         "artifact": {
-          "app": "ghcr.io/mumukun/stock-analyzer@sha256:6a7946e827790c9f8503949954a6feb105c896600a34d5da75543c488101c777"
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:e963854d973f227fafaefa093c31157cea1fb560c2234fbbbf6be432bf1cef5c"
         },
         "artifact_id": {
-          "app": "sha256:522cb47523f64c3cd7022388be90e7c7a731a9821aa0e503d4f8efa0812c44ff"
+          "app": "sha256:4adeb4729475e5f7acfc6b5aecf1a38b1cadc87ce8534cc9e075add74936cbde"
         },
         "artifact_digest": {
-          "app": "ghcr.io/mumukun/stock-analyzer@sha256:6a7946e827790c9f8503949954a6feb105c896600a34d5da75543c488101c777"
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:e963854d973f227fafaefa093c31157cea1fb560c2234fbbbf6be432bf1cef5c"
         },
         "artifact_identity_status": "VERIFIED",
         "containers": [
@@ -79,17 +79,17 @@
           "stock-watch",
           "stock-data"
         ],
-        "deployment_timestamp": "2026-12-02T13:50:56.455232+00:00",
+        "deployment_timestamp": "2026-12-02T20:14:45.916485+00:00",
         "health": "PASS: runtime identity, health and production smoke",
         "rollback_baseline": {
-          "tag": "v6.32.1",
-          "commit_sha": "a026aa36b5f0edf3a00142463f85ba304daa0654",
-          "version": "6.32.1",
+          "tag": "v6.33.0",
+          "commit_sha": "f7b20f3f3ae65705fe477d4d58da7aecf53c27e7",
+          "version": "6.33.0",
           "images": {
-            "app": "ghcr.io/mumukun/stock-analyzer@sha256:3eb1c18566b9793cc74a31f84953f496976a9e5c59a907c2ff49528951df3c3a"
+            "app": "ghcr.io/mumukun/stock-analyzer@sha256:6a7946e827790c9f8503949954a6feb105c896600a34d5da75543c488101c777"
           },
           "image_ids": {
-            "app": "sha256:c28097517ebe5d3d6f49a9bf8ec80db62c98c5408c5ced4bfa9941511ab084cd"
+            "app": "sha256:522cb47523f64c3cd7022388be90e7c7a731a9821aa0e503d4f8efa0812c44ff"
           },
           "runtime_services": {
             "app": [
@@ -100,12 +100,12 @@
           }
         },
         "next_release_rollback_images": {
-          "app": "sha256:522cb47523f64c3cd7022388be90e7c7a731a9821aa0e503d4f8efa0812c44ff"
+          "app": "sha256:4adeb4729475e5f7acfc6b5aecf1a38b1cadc87ce8534cc9e075add74936cbde"
         },
         "evidence": [
-          "releases/REL-20261202-003.yaml",
-          "releases/evidence/REL-20261202-003/deployment-receipt.json",
-          "releases/evidence/REL-20261202-003/production-readback.json"
+          "releases/REL-20261203-001.yaml",
+          "releases/evidence/REL-20261203-001/deployment-receipt.json",
+          "releases/evidence/REL-20261203-001/production-readback.json"
         ],
         "market_structure": {
           "status": "AVAILABLE_WITH_DECLARED_SOURCE_GAPS",
@@ -210,8 +210,8 @@
             "mode": "skip",
             "data_impact": "additive",
             "rollback_compatible": true,
-            "reason": "阶段策略盘中新增业务表，统一账本按买入日隔离新旧规则，兼容历史数据。无基础数据改写。",
-            "evidence": "changes/CHG-20261202-002.md 与 changes/CHG-20261202-003.md 的隔离 PostgreSQL、契约与功能证据"
+            "reason": "启动追加扩展行情表和归档收据的可空到期日。部署过程不清理数据。独立凌晨维护仅在近期可读备份后归档并校验，保留在线日批次。",
+            "evidence": "CHG-20261202-004 与 CHG-20261203-001 的隔离数据库验证"
           }
         },
         "short_tail": {
@@ -479,8 +479,8 @@
           "carried": 17,
           "unknown": 0
         },
-        "latest_release": "REL-20261202-003",
-        "verification_evidence": "releases/evidence/REL-20261202-003/deployment-receipt.json",
+        "latest_release": "REL-20261203-001",
+        "verification_evidence": "releases/evidence/REL-20261203-001/deployment-receipt.json",
         "health_probe_limitation": "Existing --health loads 124934 market_data_state rows to find one heartbeat. Observed transient probe timeout; collector heartbeat remained fresh and final original release gate passed. Probe implementation not changed in this release.",
         "projection_retention": {
           "automatic_job": "06:15 Asia/Shanghai",
@@ -497,23 +497,23 @@
     },
     "investment-research-dashboard": {
       "production": {
-        "verified_at": "2026-12-02T13:50:56.455232+00:00",
-        "application_version": "4.8.0",
+        "verified_at": "2026-12-02T20:14:45.916485+00:00",
+        "application_version": "4.9.0",
         "application_version_source": "VERSION",
-        "tag": "v4.8.0",
-        "commit_sha": "152409fa6771dde2a6ef9775f0403d16d0e25563",
+        "tag": "v4.9.0",
+        "commit_sha": "67c6b1f215acdd7a935a4e5909ceef1a3bf57bd5",
         "artifact_model": "CI_BUILD_ONCE",
         "artifact": {
-          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:1b9c87d2c271887e0ba70e559e43a667ca82bee6c016c00bcfbfe7ac194b5d22",
-          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:a9fc35ecb4c121eb4c921e6c241d339ceb3a258998d21361707ab4574de26a26"
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:39a9c65cbabdb5e837857d3d5501b2d335dcaf93c748ae1f1a040d6813dcf906",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:8992f419311bb07fb0b95ee7da1d29ec3a733ecf7fdb0eca2a69658af384da44"
         },
         "artifact_id": {
-          "api": "sha256:727e23c7c8b28a3f27784e5a15b8e6e69a9f90b6c5027e7531360d906308e7b7",
-          "web": "sha256:b9fbdca2b676173c92ab2d27dbf95b010664668698f2998076582b608a09932c"
+          "api": "sha256:fc4b7f8dbc8ae05b3eae438a914cda795a988e1a6e45ee580a8a38a7039c1d3b",
+          "web": "sha256:f1a42a571021ababff80157050b8eb0f58bdafbd557b0279dc691c4d3ff171ea"
         },
         "artifact_digest": {
-          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:1b9c87d2c271887e0ba70e559e43a667ca82bee6c016c00bcfbfe7ac194b5d22",
-          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:a9fc35ecb4c121eb4c921e6c241d339ceb3a258998d21361707ab4574de26a26"
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:39a9c65cbabdb5e837857d3d5501b2d335dcaf93c748ae1f1a040d6813dcf906",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:8992f419311bb07fb0b95ee7da1d29ec3a733ecf7fdb0eca2a69658af384da44"
         },
         "artifact_identity_status": "VERIFIED",
         "containers": [
@@ -522,26 +522,26 @@
         ],
         "health": "PASS: runtime identity, health and production smoke",
         "rollback_baseline": {
-          "tag": "v4.7.0",
-          "commit_sha": "bc96c8c7832d98c11c7eeb9b8d2fe07d75e9ad98",
-          "version": "4.7.0",
+          "tag": "v4.8.0",
+          "commit_sha": "152409fa6771dde2a6ef9775f0403d16d0e25563",
+          "version": "4.8.0",
           "images": {
-            "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:47167c4583eabeb6f7a03dabd30b82acf10f64e94ce45f52e49e745fd382bf9f",
-            "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:b71a5ff4aa08569784c462161c09c0951c5da608dbda81aef99a3c66b646880b"
+            "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:1b9c87d2c271887e0ba70e559e43a667ca82bee6c016c00bcfbfe7ac194b5d22",
+            "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:a9fc35ecb4c121eb4c921e6c241d339ceb3a258998d21361707ab4574de26a26"
           },
           "image_ids": {
-            "api": "sha256:7aed21012d6465d5c7c205d2db0da05dc29d9ba8776b64de8197325561b2195a",
-            "web": "sha256:533f2655da0f4a8ab0d52f003d7bfeed7e365f026c7d2a171bdf1a4f18a20a99"
+            "api": "sha256:727e23c7c8b28a3f27784e5a15b8e6e69a9f90b6c5027e7531360d906308e7b7",
+            "web": "sha256:b9fbdca2b676173c92ab2d27dbf95b010664668698f2998076582b608a09932c"
           }
         },
         "next_release_rollback_images": {
-          "api": "sha256:727e23c7c8b28a3f27784e5a15b8e6e69a9f90b6c5027e7531360d906308e7b7",
-          "web": "sha256:b9fbdca2b676173c92ab2d27dbf95b010664668698f2998076582b608a09932c"
+          "api": "sha256:fc4b7f8dbc8ae05b3eae438a914cda795a988e1a6e45ee580a8a38a7039c1d3b",
+          "web": "sha256:f1a42a571021ababff80157050b8eb0f58bdafbd557b0279dc691c4d3ff171ea"
         },
         "evidence": [
-          "releases/REL-20261202-003.yaml",
-          "releases/evidence/REL-20261202-003/deployment-receipt.json",
-          "releases/evidence/REL-20261202-003/production-readback.json"
+          "releases/REL-20261203-001.yaml",
+          "releases/evidence/REL-20261203-001/deployment-receipt.json",
+          "releases/evidence/REL-20261203-001/production-readback.json"
         ],
         "market_structure": {
           "status": "AVAILABLE_WITH_DECLARED_SOURCE_GAPS",
@@ -644,10 +644,10 @@
           "status": "SKIPPED",
           "policy": {
             "mode": "skip",
-            "data_impact": "none",
+            "data_impact": "additive",
             "rollback_compatible": true,
-            "reason": "新增只读 MCP/JSON 和兼容策略查询，沿用 Dashboard 数据库结构。",
-            "evidence": "changes/CHG-20261202-002.md 与 changes/CHG-20261202-003.md 的隔离 PostgreSQL、契约与功能证据"
+            "reason": "知识库迁移新增表并写入独立初始目录。旧版可以继续读取原有表和策略记录。",
+            "evidence": "CHG-20261202-004 与 CHG-20261203-001 的隔离数据库验证"
           }
         },
         "short_tail": {
@@ -945,9 +945,9 @@
           "carried": 17,
           "unknown": 0
         },
-        "latest_release": "REL-20261202-003",
-        "verification_evidence": "releases/evidence/REL-20261202-003/deployment-receipt.json",
-        "deployment_timestamp": "2026-12-02T13:50:56.455232+00:00",
+        "latest_release": "REL-20261203-001",
+        "verification_evidence": "releases/evidence/REL-20261203-001/deployment-receipt.json",
+        "deployment_timestamp": "2026-12-02T20:14:45.916485+00:00",
         "deployment_timestamp_basis": "NAS deployment receipt and production readback",
         "snapshot_maintenance": {
           "automatic_cleanup": "Enabled: daily 02:10 Asia/Shanghai; protected formal history",
@@ -967,10 +967,10 @@
           "release": "REL-20261122-001",
           "evidence": "releases/evidence/REL-20261122-001/production-readback.txt"
         },
-        "build_time": "2026-12-02T12:31:47Z"
+        "build_time": "2026-12-02T19:38:08Z"
       }
     }
   },
-  "verification_note": "REL-20261127-001 出具了精确标签、提交、镜像及生产健康和模拟跟踪回读。资讯服务沿用原验证。",
-  "last_verified_at": "2026-11-29T23:44:27.792261+00:00"
+  "verification_note": "REL-20261203-001 已回读选股服务与投研看板的精确标签、提交、镜像、健康和受影响业务。资讯服务沿用上一轮记录。",
+  "last_verified_at": "2026-12-02T20:14:45.916485+00:00"
 }
