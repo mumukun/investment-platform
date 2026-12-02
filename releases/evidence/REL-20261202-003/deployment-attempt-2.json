@@ -1,0 +1,48 @@
+{
+  "release_id": "REL-20261202-003",
+  "result": "DEPLOY_FAILED",
+  "state": "/volume1/docker/.investment-platform-releases/REL-20261202-003/state.json",
+  "receipt": {
+    "release_id": "REL-20261202-003",
+    "plan_hash": "5e2248fb571d92ff1c035915ccde1317dc6f07b44ff2376023d5b8c39d1641fe",
+    "repositories": {},
+    "events": [
+      {
+        "repository": "stock-analyzer",
+        "stage": "pull",
+        "started_at": "2026-12-02T12:57:18.523631+00:00",
+        "status": "FAILED",
+        "elapsed_seconds": 10.845
+      },
+      {
+        "repository": "stock-analyzer",
+        "stage": "pull",
+        "started_at": "2026-12-02T12:58:40.888426+00:00",
+        "status": "FAILED",
+        "elapsed_seconds": 5.835
+      }
+    ],
+    "identity": [
+      {
+        "repository": "stock-analyzer",
+        "tag": "v6.33.0",
+        "commit_sha": "f7b20f3f3ae65705fe477d4d58da7aecf53c27e7",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:6a7946e827790c9f8503949954a6feb105c896600a34d5da75543c488101c777"
+        }
+      },
+      {
+        "repository": "investment-research-dashboard",
+        "tag": "v4.8.0",
+        "commit_sha": "152409fa6771dde2a6ef9775f0403d16d0e25563",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:1b9c87d2c271887e0ba70e559e43a667ca82bee6c016c00bcfbfe7ac194b5d22",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:a9fc35ecb4c121eb4c921e6c241d339ceb3a258998d21361707ab4574de26a26"
+        }
+      }
+    ],
+    "last_operation": "deploy",
+    "last_result": "FAILED",
+    "last_operation_at": "2026-12-02T12:58:46.726975+00:00"
+  }
+}

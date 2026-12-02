@@ -9,7 +9,7 @@
     "stock-analyzer",
     "investment-research-dashboard"
   ],
-  "status": "FAILED",
+  "status": "RELEASED",
   "repositories": [
     {
       "repository": "stock-analyzer",
@@ -109,22 +109,97 @@
   "generated_by": "image_release.py",
   "deployment_receipts": [
     "releases/evidence/REL-20261202-003/deployment-attempt-1.json",
+    "releases/evidence/REL-20261202-003/deployment-attempt-2.json",
     "releases/evidence/REL-20261202-003/deployment-receipt.json"
   ],
   "deployment": {
     "environment": "Production",
-    "status": "FAILED",
-    "completed_at": "2026-12-02T12:58:46.726975+00:00",
-    "observed_production": {
-      "stock-analyzer": "v6.32.1",
-      "investment-research-dashboard": "v4.7.0"
-    }
+    "status": "RELEASED",
+    "completed_at": "2026-12-02T13:50:56.455232+00:00"
   },
   "verification": {
-    "status": "NOT_PASSED",
+    "status": "DEPLOYMENT_SMOKE_PASS",
+    "transport_recovery": "前两次 GHCR 拉取失败。替换 NAS mihomo 的 SS 节点后，原计划保持不变，精确镜像拉取及部署通过。",
+    "functional_readback": "releases/evidence/REL-20261202-003/production-readback.json",
+    "snapshot_status": {
+      "mcp": {
+        "codex": {
+          "actual_date": "2026-12-02",
+          "quality": "partial",
+          "availability": "published",
+          "total": 3,
+          "http": 200,
+          "elapsed_ms": 241.9
+        },
+        "kun-harness": {
+          "actual_date": "2026-12-02",
+          "quality": "partial",
+          "availability": "published",
+          "total": 3,
+          "http": 200,
+          "elapsed_ms": 148.2
+        },
+        "workbuddy": {
+          "actual_date": "2026-12-02",
+          "quality": "partial",
+          "availability": "published",
+          "total": 3,
+          "http": 200,
+          "elapsed_ms": 144.6
+        }
+      },
+      "patterns": {
+        "stage-high": {
+          "requested_date": "2026-12-02",
+          "evaluated_at": null,
+          "basis_count": 0,
+          "basis_day": null
+        },
+        "low-stability": {
+          "requested_date": "2026-12-02",
+          "evaluated_at": null,
+          "basis_count": 0,
+          "basis_day": null
+        }
+      },
+      "ledger": {
+        "short": {
+          "total": 0,
+          "cost_pct": 0,
+          "rules_version": "formal-five-day-v1"
+        },
+        "swing": {
+          "total": 0,
+          "cost_pct": 0,
+          "rules_version": "formal-five-day-v1"
+        },
+        "rebound": {
+          "total": 0,
+          "cost_pct": 0,
+          "rules_version": "formal-five-day-v1"
+        },
+        "stage-high": {
+          "total": 0,
+          "cost_pct": 0,
+          "rules_version": "formal-five-day-v1"
+        },
+        "low-stability": {
+          "total": 0,
+          "cost_pct": 0,
+          "rules_version": "formal-five-day-v1"
+        }
+      },
+      "pagination": {
+        "trade_date": "2026-12-02",
+        "quality": "partial",
+        "total": null,
+        "items": 40
+      }
+    },
     "limitations": [
-      "NAS 两次在 stock-analyzer 精确候选镜像拉取阶段停止，未发生应用切换。",
-      "NAS 默认代理访问 GHCR TLS 握手失败或超时。本机现有 GitHub 凭证缺少私有包拉取范围，且受保护的 NAS 镜像归档目录不向部署用户开放写入。"
-    ]
+      "发布在收盘后完成。两个阶段策略的盘中评估等待正常收盘基准与后续交易时段；五日账本从 2026-12-03 的买入日起生效。",
+      "三份生产 MCP 凭证均实测 ETF 对比。此次性能仅涵盖此查询及 NAS 环回健康接口。"
+    ],
+    "performance_evidence": "releases/evidence/REL-20261202-003/production-performance.json"
   }
 }
