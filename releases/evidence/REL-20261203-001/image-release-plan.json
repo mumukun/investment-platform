@@ -1,0 +1,168 @@
+{
+  "schema_version": "image-release-v1",
+  "release_id": "REL-20261203-001",
+  "environment": "Production",
+  "status": "READY_FOR_FORMAL_RELEASE",
+  "changes": [
+    "CHG-20261202-004",
+    "CHG-20261203-001"
+  ],
+  "release_order": [
+    "stock-analyzer",
+    "investment-research-dashboard"
+  ],
+  "repositories": [
+    {
+      "candidate": {
+        "schema_version": "candidate-v2",
+        "repository": "stock-analyzer",
+        "commit_sha": "5c49893a95dab03577b9ed4deb402c25beecb2f8",
+        "version": "6.34.0",
+        "platform": "linux/amd64",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:e963854d973f227fafaefa093c31157cea1fb560c2234fbbbf6be432bf1cef5c"
+        },
+        "image_ids": {
+          "app": "sha256:4adeb4729475e5f7acfc6b5aecf1a38b1cadc87ce8534cc9e075add74936cbde"
+        },
+        "build_args": {},
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "5c49893a95dab03577b9ed4deb402c25beecb2f8",
+            "run_id": "46952678898"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "app": "ghcr.io/mumukun/stock-analyzer@sha256:e963854d973f227fafaefa093c31157cea1fb560c2234fbbbf6be432bf1cef5c"
+            }
+          },
+          "candidate_run_id": "46954136892"
+        }
+      },
+      "tag": "v6.34.0",
+      "dependencies": [],
+      "expected_production": {
+        "tag": "v6.33.0",
+        "commit_sha": "f7b20f3f3ae65705fe477d4d58da7aecf53c27e7",
+        "image_ids": {
+          "stock-api": "sha256:522cb47523f64c3cd7022388be90e7c7a731a9821aa0e503d4f8efa0812c44ff",
+          "stock-watch": "sha256:522cb47523f64c3cd7022388be90e7c7a731a9821aa0e503d4f8efa0812c44ff",
+          "stock-data": "sha256:522cb47523f64c3cd7022388be90e7c7a731a9821aa0e503d4f8efa0812c44ff"
+        }
+      },
+      "rollback": {
+        "tag": "v6.33.0",
+        "commit_sha": "f7b20f3f3ae65705fe477d4d58da7aecf53c27e7",
+        "version": "6.33.0",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:6a7946e827790c9f8503949954a6feb105c896600a34d5da75543c488101c777"
+        },
+        "image_ids": {
+          "app": "sha256:522cb47523f64c3cd7022388be90e7c7a731a9821aa0e503d4f8efa0812c44ff"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        }
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "additive",
+        "rollback_compatible": true,
+        "reason": "启动追加扩展行情表和归档收据的可空到期日。部署过程不清理数据。独立凌晨维护仅在近期可读备份后归档并校验，保留在线日批次。",
+        "evidence": "CHG-20261202-004 与 CHG-20261203-001 的隔离数据库验证"
+      }
+    },
+    {
+      "candidate": {
+        "schema_version": "candidate-v1",
+        "repository": "investment-research-dashboard",
+        "commit_sha": "67c6b1f215acdd7a935a4e5909ceef1a3bf57bd5",
+        "version": "4.9.0",
+        "platform": "linux/amd64",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:39a9c65cbabdb5e837857d3d5501b2d335dcaf93c748ae1f1a040d6813dcf906",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:8992f419311bb07fb0b95ee7da1d29ec3a733ecf7fdb0eca2a69658af384da44"
+        },
+        "image_ids": {
+          "api": "sha256:fc4b7f8dbc8ae05b3eae438a914cda795a988e1a6e45ee580a8a38a7039c1d3b",
+          "web": "sha256:f1a42a571021ababff80157050b8eb0f58bdafbd557b0279dc691c4d3ff171ea"
+        },
+        "build_args": {
+          "VITE_LIMIT_UP_LADDER_ENABLED": "true",
+          "VITE_PRO_KLINE_ENABLED": "true",
+          "VITE_MARKET_STRUCTURE_ENABLED": "true"
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "67c6b1f215acdd7a935a4e5909ceef1a3bf57bd5",
+            "run_id": "46953175675"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:39a9c65cbabdb5e837857d3d5501b2d335dcaf93c748ae1f1a040d6813dcf906",
+              "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:8992f419311bb07fb0b95ee7da1d29ec3a733ecf7fdb0eca2a69658af384da44"
+            }
+          },
+          "candidate_run_id": "46954101064"
+        }
+      },
+      "tag": "v4.9.0",
+      "dependencies": [
+        "stock-analyzer"
+      ],
+      "expected_production": {
+        "tag": "v4.8.0",
+        "commit_sha": "152409fa6771dde2a6ef9775f0403d16d0e25563",
+        "image_ids": {
+          "api": "sha256:727e23c7c8b28a3f27784e5a15b8e6e69a9f90b6c5027e7531360d906308e7b7",
+          "web": "sha256:b9fbdca2b676173c92ab2d27dbf95b010664668698f2998076582b608a09932c"
+        },
+        "build_time": "2026-12-02T12:31:47Z"
+      },
+      "rollback": {
+        "tag": "v4.8.0",
+        "commit_sha": "152409fa6771dde2a6ef9775f0403d16d0e25563",
+        "version": "4.8.0",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:1b9c87d2c271887e0ba70e559e43a667ca82bee6c016c00bcfbfe7ac194b5d22",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:a9fc35ecb4c121eb4c921e6c241d339ceb3a258998d21361707ab4574de26a26"
+        },
+        "image_ids": {
+          "api": "sha256:727e23c7c8b28a3f27784e5a15b8e6e69a9f90b6c5027e7531360d906308e7b7",
+          "web": "sha256:b9fbdca2b676173c92ab2d27dbf95b010664668698f2998076582b608a09932c"
+        }
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "additive",
+        "rollback_compatible": true,
+        "reason": "知识库迁移新增表并写入独立初始目录。旧版可以继续读取原有表和策略记录。",
+        "evidence": "CHG-20261202-004 与 CHG-20261203-001 的隔离数据库验证"
+      }
+    }
+  ],
+  "authorization": {
+    "status": "FORMAL",
+    "evidence": "用户明确要求将这几次对话里未上线的需求一起生产上线"
+  },
+  "transport": {
+    "mode": "registry"
+  }
+}
