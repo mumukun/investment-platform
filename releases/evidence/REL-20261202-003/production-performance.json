@@ -1,0 +1,28 @@
+{
+  "environment": "DS920plus production loopback",
+  "dataset": "etf_research",
+  "panel": "comparison",
+  "as_of": "2026-12-02",
+  "minute": "10:30",
+  "returned_points": 3,
+  "mcp_single": {
+    "samples": 20,
+    "median_ms": 144.5,
+    "p95_ms": 172.8
+  },
+  "mcp_two_concurrent": {
+    "samples": 20,
+    "median_ms": 236.0,
+    "p95_ms": 242.3
+  },
+  "health_baseline": {
+    "samples": 20,
+    "median_ms": 58.4,
+    "p95_ms": 59.9
+  },
+  "health_with_mcp": {
+    "samples": 10,
+    "median_ms": 221.6,
+    "p95_ms": 266.7
+  }
+}
