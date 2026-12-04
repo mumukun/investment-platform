@@ -1,0 +1,47 @@
+{
+  "verified_at": "2026-12-04T01:10:58.387078+00:00",
+  "stock_strategy_contract": {
+    "as_of": "2026-12-03",
+    "contract_version": "pattern-intraday-v1",
+    "stage_high": {
+      "status": 200,
+      "unfiltered_total": 227
+    },
+    "low_stability": {
+      "status": 200,
+      "unfiltered_total": 394
+    },
+    "filters_verified": [
+      "board",
+      "entry",
+      "has_candle",
+      "industry",
+      "path",
+      "period",
+      "status"
+    ]
+  },
+  "dashboard": {
+    "build_time": "2026-12-03T19:10:35Z",
+    "routes": {
+      "/stage-high": 200,
+      "/low-stability": 200,
+      "/creators": 200
+    },
+    "routes_present_in_entry_asset": true,
+    "opened_over_tailscale": "http://100.86.90.115:9360/creators",
+    "alembic_revision": "ab1203040001",
+    "creator_projection_table_present": true
+  },
+  "mcp": {
+    "mcp_tools": [
+      "get_actionable_stocks",
+      "intersect_strategies"
+    ],
+    "read_check": "PASS",
+    "requested_date": "2026-12-03",
+    "restricted_modules_count": 0,
+    "datasets_count": 2
+  },
+  "required_news_provider": "releases/evidence/REL-20261204-001/production-readback.json"
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "template": false,
+  "generated_by": "image_release.py",
+  "release_id": "REL-20261204-001",
+  "status": "RELEASED",
+  "changes": [
+    "CHG-20261203-004",
+    "CHG-20261203-005"
+  ],
+  "release_order": [
+    "marketNewsFeed"
+  ],
+  "repositories": [
+    {
+      "repository": "marketNewsFeed",
+      "tag": "v3.2.0",
+      "commit_sha": "10b0932d3aa798d0d37af54f476825d0a29537a6",
+      "artifact_model": "SOURCE_TAG_BUILD",
+      "artifact_id": "sha256:e042ee01039c6db5a2dcf919568b12cc6ce48887dac4dfa41db7fd77ffa68ff6",
+      "rollback": {
+        "tag": "v3.1.0",
+        "commit_sha": "94d6f2214fbaada472aaa33c427438e5ce67957d",
+        "image_id": "sha256:2cca169c1b71d93d73f75b175db8083183e8a9bf5a02c475e843d6294e3c4c5b"
+      },
+      "quality": {
+        "status": "PASS",
+        "commit_sha": "10b0932d3aa798d0d37af54f476825d0a29537a6",
+        "evidence": "https://github.com/mumukun/marketNewsFeed/actions/runs/47180629919"
+      }
+    }
+  ],
+  "deployment_receipts": [
+    "releases/evidence/REL-20261204-001/deployment-receipt.json"
+  ],
+  "deployment": {
+    "environment": "Production",
+    "status": "RELEASED",
+    "completed_at": "2026-12-03T19:44:36.451413+00:00",
+    "coordination": {
+      "formally_requested_at": "2026-12-03T16:04:36+00:00",
+      "business_pr": "https://github.com/mumukun/marketNewsFeed/pull/21",
+      "dashboard_consumer_release": "REL-20261204-002"
+    }
+  },
+  "verification": {
+    "status": "DEPLOYMENT_AND_FUNCTIONAL_READBACK_PASS",
+    "functional_readback": "releases/evidence/REL-20261204-001/production-readback.json",
+    "limitations": [
+      "首轮只建立基线；定时自动发出新文章、真实评级取决于后续新条目。"
+    ]
+  }
+}

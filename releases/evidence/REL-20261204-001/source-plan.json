@@ -1,0 +1,47 @@
+{
+  "schema_version": "image-release-v1",
+  "artifact_model": "SOURCE_TAG_BUILD",
+  "release_id": "REL-20261204-001",
+  "environment": "Production",
+  "status": "READY_FOR_FORMAL_RELEASE",
+  "changes": [
+    "CHG-20261203-004",
+    "CHG-20261203-005"
+  ],
+  "release_order": [
+    "marketNewsFeed"
+  ],
+  "rollback": {
+    "tag": "v3.1.0",
+    "commit_sha": "94d6f2214fbaada472aaa33c427438e5ce67957d",
+    "image_id": "sha256:2cca169c1b71d93d73f75b175db8083183e8a9bf5a02c475e843d6294e3c4c5b"
+  },
+  "authorization": {
+    "status": "FORMAL",
+    "evidence": "用户在四项未上线功能盘点后明确指示：上线吧，生产环境上线。"
+  },
+  "repositories": [
+    {
+      "repository": "marketNewsFeed",
+      "tag": "v3.2.0",
+      "commit_sha": "10b0932d3aa798d0d37af54f476825d0a29537a6",
+      "expected_production": {
+        "tag": "v3.1.0",
+        "commit_sha": "94d6f2214fbaada472aaa33c427438e5ce67957d",
+        "image_id": "sha256:2cca169c1b71d93d73f75b175db8083183e8a9bf5a02c475e843d6294e3c4c5b"
+      },
+      "quality": {
+        "status": "PASS",
+        "commit_sha": "10b0932d3aa798d0d37af54f476825d0a29537a6",
+        "evidence": "https://github.com/mumukun/marketNewsFeed/actions/runs/47180629919"
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "additive",
+        "rollback_compatible": true,
+        "reason": "仅追加博主同步状态、并发查询索引及独立官方资讯收集与投递表；启动不删除历史或回填。",
+        "evidence": "CHG-20261203-004/005 隔离 PostgreSQL 验证，合并后 CI https://github.com/mumukun/marketNewsFeed/actions/runs/47180629919"
+      }
+    }
+  ]
+}

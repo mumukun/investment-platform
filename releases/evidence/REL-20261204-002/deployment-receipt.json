@@ -1,0 +1,149 @@
+{
+  "release_id": "REL-20261204-002",
+  "result": "DEPLOY_PASS",
+  "state": "/volume1/docker/.investment-platform-releases/REL-20261204-002/state.json",
+  "receipt": {
+    "release_id": "REL-20261204-002",
+    "plan_hash": "1e6364405fe4069ad3fa919dff61bc9c6003a7d4ca3bcc113f6724ed852c86a9",
+    "repositories": {
+      "stock-analyzer": {
+        "backup": {
+          "status": "SKIPPED",
+          "policy": {
+            "mode": "skip",
+            "data_impact": "none",
+            "rollback_compatible": true,
+            "reason": "只读候选契约、字段与筛选兼容扩展，沿用业务快照 JSON，没有生产数据重算。",
+            "evidence": "CHG-20261203-002 定向隔离 PostgreSQL 回归与主分支 CI"
+          }
+        },
+        "deployment_started": true,
+        "completed": true,
+        "image_ids": {
+          "stock-api": "sha256:a5b943026ce1c1056b918727ac5953df26efb92606a95c09583548b9be53cda2",
+          "stock-watch": "sha256:a5b943026ce1c1056b918727ac5953df26efb92606a95c09583548b9be53cda2",
+          "stock-data": "sha256:a5b943026ce1c1056b918727ac5953df26efb92606a95c09583548b9be53cda2"
+        }
+      },
+      "investment-research-dashboard": {
+        "backup": {
+          "status": "SKIPPED",
+          "policy": {
+            "mode": "skip",
+            "data_impact": "additive",
+            "rollback_compatible": true,
+            "reason": "关注博主新增两张独立表，Alembic 迁移仅创建表和索引；旧 API 可继续读取旧表。",
+            "evidence": "CHG-20261203-004 Alembic upgrade/check 与隔离 PostgreSQL 集成证据"
+          }
+        },
+        "deployment_started": true,
+        "completed": true,
+        "image_ids": {
+          "api": "sha256:a4b4d852160160f688704f5d3d665e69d6d9e1881e2ec769bf0023feec69c84c",
+          "web": "sha256:f81f4d2a32b7a0d28b30b6fb970da1f3be9c192dfc3357c034791cb861953449"
+        }
+      }
+    },
+    "events": [
+      {
+        "repository": "stock-analyzer",
+        "stage": "pull",
+        "started_at": "2026-12-04T00:33:27.420022+00:00",
+        "status": "PASS",
+        "elapsed_seconds": 35.589
+      },
+      {
+        "repository": "stock-analyzer",
+        "stage": "pull",
+        "started_at": "2026-12-04T00:52:13.889446+00:00",
+        "status": "PASS",
+        "elapsed_seconds": 0.047
+      },
+      {
+        "repository": "stock-analyzer",
+        "stage": "backup",
+        "started_at": "2026-12-04T00:52:15.032590+00:00",
+        "status": "SKIPPED",
+        "elapsed_seconds": 0.031
+      },
+      {
+        "repository": "stock-analyzer",
+        "stage": "checkout",
+        "started_at": "2026-12-04T00:52:15.101945+00:00",
+        "status": "PASS",
+        "elapsed_seconds": 0.07
+      },
+      {
+        "repository": "stock-analyzer",
+        "stage": "start",
+        "started_at": "2026-12-04T00:52:15.240897+00:00",
+        "status": "PASS",
+        "elapsed_seconds": 6.684
+      },
+      {
+        "repository": "stock-analyzer",
+        "stage": "verify",
+        "started_at": "2026-12-04T00:52:21.932334+00:00",
+        "status": "PASS",
+        "elapsed_seconds": 14.429
+      },
+      {
+        "repository": "investment-research-dashboard",
+        "stage": "pull",
+        "started_at": "2026-12-04T00:52:36.445700+00:00",
+        "status": "PASS",
+        "elapsed_seconds": 20.841
+      },
+      {
+        "repository": "investment-research-dashboard",
+        "stage": "backup",
+        "started_at": "2026-12-04T00:52:58.563567+00:00",
+        "status": "SKIPPED",
+        "elapsed_seconds": 0.026
+      },
+      {
+        "repository": "investment-research-dashboard",
+        "stage": "checkout",
+        "started_at": "2026-12-04T00:52:58.640298+00:00",
+        "status": "PASS",
+        "elapsed_seconds": 0.081
+      },
+      {
+        "repository": "investment-research-dashboard",
+        "stage": "start",
+        "started_at": "2026-12-04T00:52:58.933230+00:00",
+        "status": "PASS",
+        "elapsed_seconds": 36.397
+      },
+      {
+        "repository": "investment-research-dashboard",
+        "stage": "verify",
+        "started_at": "2026-12-04T00:53:35.341801+00:00",
+        "status": "PASS",
+        "elapsed_seconds": 4.602
+      }
+    ],
+    "identity": [
+      {
+        "repository": "stock-analyzer",
+        "tag": "v6.35.0",
+        "commit_sha": "24c441795c8d577b0f9abcb8f3ac98a30e15dcb9",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:785f8ea6306664232d8a0cb8b52f3adae37a49585bc192956e944923b7035409"
+        }
+      },
+      {
+        "repository": "investment-research-dashboard",
+        "tag": "v4.10.0",
+        "commit_sha": "36855006fe82625770ebec1f5adff6b45282463e",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:3a293c85800076ae1680d2abf0ae1a1246a237eab78d21ed4df523cc2392ff9f",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:15e37697c17984c5186927f31bacace8714cc964d2ec3f9afa309504d8ee61bc"
+        }
+      }
+    ],
+    "last_operation": "deploy",
+    "last_result": "PASS",
+    "last_operation_at": "2026-12-04T00:53:39.974929+00:00"
+  }
+}
