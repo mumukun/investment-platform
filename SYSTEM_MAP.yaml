@@ -165,6 +165,19 @@ dependencies:
       - investment-research-dashboard/backend/app/research_sync.py
     status: verified
 
+  - id: market-news-x-watch-api
+    provider: marketNewsFeed
+    consumer: investment-research-dashboard
+    type: runtime_contract
+    interface: GET /api/integrations/investment-dashboard/x-watch (Bearer; investment-dashboard-x-watch-v1)
+    compatibility: additive read-only contract, checked independently from research-v1
+    release_dependency: required_when_dashboard_x_watch_is_released
+    evidence:
+      - marketNewsFeed/src/x_watch/dashboard.py
+      - investment-research-dashboard/backend/app/integrations/creator_watch.py
+      - changes/CHG-20261203-004.md
+    status: verified
+
   - id: market-news-dashboard-notification
     provider: marketNewsFeed
     consumer: investment-research-dashboard
@@ -271,6 +284,13 @@ contracts:
       - investment-research-dashboard
     version_kind: contract_version
     status: verified
+  investment-dashboard-x-watch-v1:
+    provider: marketNewsFeed
+    consumers:
+      - investment-research-dashboard
+    version_kind: contract_version
+    status: verified
+    evidence: changes/CHG-20261203-004.md
   investment-dashboard-stock-contract-family:
     provider: stock-analyzer
     consumers:

@@ -1,0 +1,169 @@
+{
+  "schema_version": "image-release-v1",
+  "release_id": "REL-20261204-002",
+  "environment": "Production",
+  "status": "READY_FOR_FORMAL_RELEASE",
+  "changes": [
+    "CHG-20261203-002",
+    "CHG-20261203-003",
+    "CHG-20261203-004"
+  ],
+  "release_order": [
+    "stock-analyzer",
+    "investment-research-dashboard"
+  ],
+  "repositories": [
+    {
+      "candidate": {
+        "schema_version": "candidate-v2",
+        "repository": "stock-analyzer",
+        "commit_sha": "24c441795c8d577b0f9abcb8f3ac98a30e15dcb9",
+        "version": "6.35.0",
+        "platform": "linux/amd64",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:785f8ea6306664232d8a0cb8b52f3adae37a49585bc192956e944923b7035409"
+        },
+        "image_ids": {
+          "app": "sha256:a5b943026ce1c1056b918727ac5953df26efb92606a95c09583548b9be53cda2"
+        },
+        "build_args": {},
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "24c441795c8d577b0f9abcb8f3ac98a30e15dcb9",
+            "run_id": "47156605295"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "app": "ghcr.io/mumukun/stock-analyzer@sha256:785f8ea6306664232d8a0cb8b52f3adae37a49585bc192956e944923b7035409"
+            }
+          },
+          "candidate_run_id": "47158066006"
+        }
+      },
+      "tag": "v6.35.0",
+      "dependencies": [],
+      "expected_production": {
+        "tag": "v6.34.0",
+        "commit_sha": "5c49893a95dab03577b9ed4deb402c25beecb2f8",
+        "image_ids": {
+          "stock-api": "sha256:4adeb4729475e5f7acfc6b5aecf1a38b1cadc87ce8534cc9e075add74936cbde",
+          "stock-watch": "sha256:4adeb4729475e5f7acfc6b5aecf1a38b1cadc87ce8534cc9e075add74936cbde",
+          "stock-data": "sha256:4adeb4729475e5f7acfc6b5aecf1a38b1cadc87ce8534cc9e075add74936cbde"
+        }
+      },
+      "rollback": {
+        "tag": "v6.34.0",
+        "commit_sha": "5c49893a95dab03577b9ed4deb402c25beecb2f8",
+        "version": "6.34.0",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:e963854d973f227fafaefa093c31157cea1fb560c2234fbbbf6be432bf1cef5c"
+        },
+        "image_ids": {
+          "app": "sha256:4adeb4729475e5f7acfc6b5aecf1a38b1cadc87ce8534cc9e075add74936cbde"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        }
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "none",
+        "rollback_compatible": true,
+        "reason": "只读候选契约、字段与筛选兼容扩展，沿用业务快照 JSON，没有生产数据重算。",
+        "evidence": "CHG-20261203-002 定向隔离 PostgreSQL 回归与主分支 CI"
+      }
+    },
+    {
+      "candidate": {
+        "schema_version": "candidate-v1",
+        "repository": "investment-research-dashboard",
+        "commit_sha": "36855006fe82625770ebec1f5adff6b45282463e",
+        "version": "4.10.0",
+        "platform": "linux/amd64",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:3a293c85800076ae1680d2abf0ae1a1246a237eab78d21ed4df523cc2392ff9f",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:15e37697c17984c5186927f31bacace8714cc964d2ec3f9afa309504d8ee61bc"
+        },
+        "image_ids": {
+          "api": "sha256:a4b4d852160160f688704f5d3d665e69d6d9e1881e2ec769bf0023feec69c84c",
+          "web": "sha256:f81f4d2a32b7a0d28b30b6fb970da1f3be9c192dfc3357c034791cb861953449"
+        },
+        "build_args": {
+          "VITE_LIMIT_UP_LADDER_ENABLED": "true",
+          "VITE_PRO_KLINE_ENABLED": "true",
+          "VITE_MARKET_STRUCTURE_ENABLED": "true"
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "36855006fe82625770ebec1f5adff6b45282463e",
+            "run_id": "47180753743"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:3a293c85800076ae1680d2abf0ae1a1246a237eab78d21ed4df523cc2392ff9f",
+              "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:15e37697c17984c5186927f31bacace8714cc964d2ec3f9afa309504d8ee61bc"
+            }
+          },
+          "candidate_run_id": "47182029273"
+        }
+      },
+      "tag": "v4.10.0",
+      "dependencies": [
+        "stock-analyzer"
+      ],
+      "expected_production": {
+        "tag": "v4.9.0",
+        "commit_sha": "67c6b1f215acdd7a935a4e5909ceef1a3bf57bd5",
+        "image_ids": {
+          "api": "sha256:fc4b7f8dbc8ae05b3eae438a914cda795a988e1a6e45ee580a8a38a7039c1d3b",
+          "web": "sha256:f1a42a571021ababff80157050b8eb0f58bdafbd557b0279dc691c4d3ff171ea"
+        },
+        "build_time": "2026-12-02T19:38:08Z"
+      },
+      "rollback": {
+        "tag": "v4.9.0",
+        "commit_sha": "67c6b1f215acdd7a935a4e5909ceef1a3bf57bd5",
+        "version": "4.9.0",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:39a9c65cbabdb5e837857d3d5501b2d335dcaf93c748ae1f1a040d6813dcf906",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:8992f419311bb07fb0b95ee7da1d29ec3a733ecf7fdb0eca2a69658af384da44"
+        },
+        "image_ids": {
+          "api": "sha256:fc4b7f8dbc8ae05b3eae438a914cda795a988e1a6e45ee580a8a38a7039c1d3b",
+          "web": "sha256:f1a42a571021ababff80157050b8eb0f58bdafbd557b0279dc691c4d3ff171ea"
+        }
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "additive",
+        "rollback_compatible": true,
+        "reason": "关注博主新增两张独立表，Alembic 迁移仅创建表和索引；旧 API 可继续读取旧表。",
+        "evidence": "CHG-20261203-004 Alembic upgrade/check 与隔离 PostgreSQL 集成证据"
+      }
+    }
+  ],
+  "authorization": {
+    "status": "FORMAL",
+    "evidence": "用户在四项未上线功能盘点后明确指示：上线吧，生产环境上线。"
+  },
+  "transport": {
+    "mode": "registry"
+  }
+}

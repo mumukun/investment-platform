@@ -1,0 +1,22 @@
+{
+  "verified_at": "2026-12-03T23:10:19.282981+00:00",
+  "official_posts": {
+    "source_baselines": [
+      "Anthropic News",
+      "Anthropic Research",
+      "OpenAI"
+    ],
+    "baseline_articles": 47,
+    "delivery_jobs": 0,
+    "configured_destinations": [
+      "PMO 小智 / MK-1",
+      "指定 Discord 频道"
+    ],
+    "note": "首轮为生产采集基线。定时新文章的实际投递由后续新条目触发。"
+  },
+  "creator_contract": {
+    "http_status": 200,
+    "contract_version": "investment-dashboard-x-watch-v1",
+    "cached_users": 14
+  }
+}

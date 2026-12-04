@@ -1,0 +1,27 @@
+{
+  "release_id": "REL-20261204-001",
+  "repository": "marketNewsFeed",
+  "artifact_model": "SOURCE_TAG_BUILD",
+  "tag": "v3.2.0",
+  "commit_sha": "10b0932d3aa798d0d37af54f476825d0a29537a6",
+  "status": "PASS",
+  "stage": "verify",
+  "previous": {
+    "tag": "v3.1.0",
+    "commit_sha": "94d6f2214fbaada472aaa33c427438e5ce67957d",
+    "image_id": "sha256:2cca169c1b71d93d73f75b175db8083183e8a9bf5a02c475e843d6294e3c4c5b"
+  },
+  "started_at": "2026-12-03T19:44:08.500194+00:00",
+  "backup": {
+    "status": "SKIPPED",
+    "policy": {
+      "mode": "skip",
+      "data_impact": "additive",
+      "rollback_compatible": true,
+      "reason": "仅追加博主同步状态、并发查询索引及独立官方资讯收集与投递表；启动不删除历史或回填。",
+      "evidence": "CHG-20261203-004/005 隔离 PostgreSQL 验证，合并后 CI https://github.com/mumukun/marketNewsFeed/actions/runs/47180629919"
+    }
+  },
+  "image_id": "sha256:e042ee01039c6db5a2dcf919568b12cc6ce48887dac4dfa41db7fd77ffa68ff6",
+  "completed_at": "2026-12-03T19:44:36.451413+00:00"
+}
