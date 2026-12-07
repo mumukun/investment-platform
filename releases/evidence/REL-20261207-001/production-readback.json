@@ -1,0 +1,24 @@
+{
+  "dashboard_version": "4.10.1",
+  "dashboard_sha": "9a0a7a6b484f457d039e43d4020e42ad419cafb4",
+  "dashboard_build_time": "2026-12-07T10:25:33Z",
+  "checked_at": "2026-12-07T11:43:59.011531+00:00",
+  "stage-high": {
+    "close_as_of": "2026-12-04",
+    "sample_code": "002668",
+    "sample_industry": "家电",
+    "observation_industry_filter_total": 32,
+    "ledger_as_of": "2026-12-07",
+    "ledger_total": 108,
+    "settled_total": 0
+  },
+  "low-stability": {
+    "close_as_of": "2026-12-04",
+    "sample_code": "002668",
+    "sample_industry": "家电",
+    "observation_industry_filter_total": 24,
+    "ledger_as_of": "2026-12-07",
+    "ledger_total": 0,
+    "settled_total": 0
+  }
+}
