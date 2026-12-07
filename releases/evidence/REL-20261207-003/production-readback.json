@@ -1,0 +1,55 @@
+{
+  "dashboard_version": "4.11.0",
+  "dashboard_sha": "0204f14a490ad757f9b0d9d85f24ee6a4f47c982",
+  "dashboard_build_time": "2026-12-07T15:24:00Z",
+  "checked_at": "2026-12-07T15:33:04.495824+00:00",
+  "opportunities": {
+    "short": {
+      "requested_date": "2026-12-07",
+      "actual_date": "2026-12-07",
+      "availability": "published",
+      "quality": "healthy",
+      "actionable_count": 55
+    },
+    "swing": {
+      "requested_date": "2026-12-07",
+      "actual_date": "2026-12-07",
+      "availability": "published",
+      "quality": "partial",
+      "actionable_count": 0
+    },
+    "stage_high": {
+      "requested_date": "2026-12-07",
+      "actual_date": "2026-12-07",
+      "availability": "published",
+      "quality": "partial",
+      "actionable_count": 0
+    },
+    "low_stability": {
+      "requested_date": "2026-12-07",
+      "actual_date": "2026-12-07",
+      "availability": "published",
+      "quality": "partial",
+      "actionable_count": 0
+    },
+    "rebound": {
+      "requested_date": "2026-12-07",
+      "actual_date": "2026-12-07",
+      "availability": "published",
+      "quality": "partial",
+      "actionable_count": 0
+    }
+  },
+  "industry_alert_settings": {
+    "subscribed_count": 0,
+    "enabled": false,
+    "revision": 0
+  },
+  "access": {
+    "public_before_deploy_http": 530,
+    "public_http": 200,
+    "lan_http": 200,
+    "matching_web_assets": true
+  },
+  "stock_new_notification_workers_running": true
+}
