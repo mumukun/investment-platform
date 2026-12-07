@@ -1,0 +1,83 @@
+{
+  "release_id": "REL-20261208-001",
+  "result": "DEPLOY_FAILED",
+  "state": "/volume1/docker/.investment-platform-releases/REL-20261208-001/state.json",
+  "receipt": {
+    "release_id": "REL-20261208-001",
+    "plan_hash": "cee933cc23a3d5f32b67e8dfc25d26bfbd443ca1425b19188352d2e90bf17708",
+    "repositories": {
+      "stock-analyzer": {
+        "backup": {
+          "status": "SKIPPED",
+          "policy": {
+            "mode": "skip",
+            "data_impact": "additive",
+            "rollback_compatible": true,
+            "reason": "在既有 JSONB 批次中追加来源响应和市值，旧版可读取，晚间只新增完整快照，无改写回填或迁移。",
+            "evidence": "CHG-20261207-006 真实 51 只回放、Provider 与 Dashboard 独立 PostgreSQL、契约及历史兼容验证。"
+          }
+        },
+        "deployment_started": true
+      }
+    },
+    "events": [
+      {
+        "repository": "stock-analyzer",
+        "stage": "pull",
+        "started_at": "2026-12-07T16:26:26.781422+00:00",
+        "status": "PASS",
+        "elapsed_seconds": 19.977
+      },
+      {
+        "repository": "stock-analyzer",
+        "stage": "backup",
+        "started_at": "2026-12-07T16:26:48.524230+00:00",
+        "status": "SKIPPED",
+        "elapsed_seconds": 0.105
+      },
+      {
+        "repository": "stock-analyzer",
+        "stage": "checkout",
+        "started_at": "2026-12-07T16:26:48.794778+00:00",
+        "status": "PASS",
+        "elapsed_seconds": 0.127
+      },
+      {
+        "repository": "stock-analyzer",
+        "stage": "start",
+        "started_at": "2026-12-07T16:26:49.065063+00:00",
+        "status": "PASS",
+        "elapsed_seconds": 13.512
+      },
+      {
+        "repository": "stock-analyzer",
+        "stage": "verify",
+        "started_at": "2026-12-07T16:27:02.581637+00:00",
+        "status": "FAILED",
+        "elapsed_seconds": 21.897
+      }
+    ],
+    "identity": [
+      {
+        "repository": "stock-analyzer",
+        "tag": "v6.36.1",
+        "commit_sha": "c434251c3151465683e2290b443a513aeb245ae2",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:6d1a93e05fd19256123cbf90237e2776ea2b1be3bc0fb543b8a7a63b71d8c142"
+        }
+      },
+      {
+        "repository": "investment-research-dashboard",
+        "tag": "v4.11.1",
+        "commit_sha": "42bb7892082961cc6490a7a8480c45968b7d33ba",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:c5617795e229d8f446abcbafdaf652ce5c9a0335c919d1b4c5662918420c9a60",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:0d76ea70b111a4374af51214fd8a9dc0d73eaa0fe5d5819240d92fe15994e0ea"
+        }
+      }
+    ],
+    "last_operation": "deploy",
+    "last_result": "FAILED",
+    "last_operation_at": "2026-12-07T16:27:24.494523+00:00"
+  }
+}

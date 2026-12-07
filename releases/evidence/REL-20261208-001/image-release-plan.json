@@ -1,0 +1,167 @@
+{
+  "schema_version": "image-release-v1",
+  "release_id": "REL-20261208-001",
+  "environment": "Production",
+  "status": "READY_FOR_FORMAL_RELEASE",
+  "changes": [
+    "CHG-20261207-006"
+  ],
+  "release_order": [
+    "stock-analyzer",
+    "investment-research-dashboard"
+  ],
+  "repositories": [
+    {
+      "tag": "v6.36.1",
+      "candidate": {
+        "schema_version": "candidate-v2",
+        "repository": "stock-analyzer",
+        "commit_sha": "c434251c3151465683e2290b443a513aeb245ae2",
+        "version": "6.36.1",
+        "platform": "linux/amd64",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:6d1a93e05fd19256123cbf90237e2776ea2b1be3bc0fb543b8a7a63b71d8c142"
+        },
+        "image_ids": {
+          "app": "sha256:bdce4607a8c79f0141e08507ef58d7bf70f8c9efa79c04efb6564e42aea6b307"
+        },
+        "build_args": {},
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "c434251c3151465683e2290b443a513aeb245ae2",
+            "run_id": "47864209493"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "app": "ghcr.io/mumukun/stock-analyzer@sha256:6d1a93e05fd19256123cbf90237e2776ea2b1be3bc0fb543b8a7a63b71d8c142"
+            }
+          },
+          "candidate_run_id": "47865874072"
+        }
+      },
+      "dependencies": [],
+      "expected_production": {
+        "tag": "v6.36.0",
+        "commit_sha": "524b1c5e3bca9becd6da3290d2d222a105741159",
+        "image_ids": {
+          "stock-api": "sha256:6f70d5923b9ff604e0dae5dc34464b30befc91978e0e9c2275f0983c6520bd29",
+          "stock-watch": "sha256:6f70d5923b9ff604e0dae5dc34464b30befc91978e0e9c2275f0983c6520bd29",
+          "stock-data": "sha256:6f70d5923b9ff604e0dae5dc34464b30befc91978e0e9c2275f0983c6520bd29"
+        }
+      },
+      "rollback": {
+        "tag": "v6.36.0",
+        "commit_sha": "524b1c5e3bca9becd6da3290d2d222a105741159",
+        "version": "6.36.0",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:c414ec87d9f75ea3186a5f554fbe873ab51d0058ed31d8df85d5111b763f2d57"
+        },
+        "image_ids": {
+          "app": "sha256:6f70d5923b9ff604e0dae5dc34464b30befc91978e0e9c2275f0983c6520bd29"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        }
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "additive",
+        "rollback_compatible": true,
+        "reason": "在既有 JSONB 批次中追加来源响应和市值，旧版可读取，晚间只新增完整快照，无改写回填或迁移。",
+        "evidence": "CHG-20261207-006 真实 51 只回放、Provider 与 Dashboard 独立 PostgreSQL、契约及历史兼容验证。"
+      }
+    },
+    {
+      "tag": "v4.11.1",
+      "candidate": {
+        "schema_version": "candidate-v1",
+        "repository": "investment-research-dashboard",
+        "commit_sha": "42bb7892082961cc6490a7a8480c45968b7d33ba",
+        "version": "4.11.1",
+        "platform": "linux/amd64",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:c5617795e229d8f446abcbafdaf652ce5c9a0335c919d1b4c5662918420c9a60",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:0d76ea70b111a4374af51214fd8a9dc0d73eaa0fe5d5819240d92fe15994e0ea"
+        },
+        "image_ids": {
+          "api": "sha256:6e0e727014c4858db71ade4ef7d0f131064ed8fbbead617a1efbee9debe1cf37",
+          "web": "sha256:fe9438c625314c96be27d9bb21cb3b88b9c644df6cf2d958a0e4597a95c1b25b"
+        },
+        "build_args": {
+          "VITE_LIMIT_UP_LADDER_ENABLED": "true",
+          "VITE_PRO_KLINE_ENABLED": "true",
+          "VITE_MARKET_STRUCTURE_ENABLED": "true"
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "42bb7892082961cc6490a7a8480c45968b7d33ba",
+            "run_id": "47864040626"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:c5617795e229d8f446abcbafdaf652ce5c9a0335c919d1b4c5662918420c9a60",
+              "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:0d76ea70b111a4374af51214fd8a9dc0d73eaa0fe5d5819240d92fe15994e0ea"
+            }
+          },
+          "candidate_run_id": "47865463649"
+        }
+      },
+      "dependencies": [
+        "stock-analyzer"
+      ],
+      "expected_production": {
+        "tag": "v4.11.0",
+        "commit_sha": "0204f14a490ad757f9b0d9d85f24ee6a4f47c982",
+        "image_ids": {
+          "api": "sha256:c7c2fd1a07de25df80cc8a6f3f5d1223bc133556339de7807ecb45636cac331e",
+          "web": "sha256:c0c8b77eb76f4d5b19e4d00045aeb033a15e269802b7c4f44789fda6564bfbc6"
+        },
+        "build_time": "2026-12-07T15:24:00Z"
+      },
+      "rollback": {
+        "tag": "v4.11.0",
+        "commit_sha": "0204f14a490ad757f9b0d9d85f24ee6a4f47c982",
+        "version": "4.11.0",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:b4e82494c1454c8e237c6a92386e9cd759b0e02e055157f66f3545705a0fa156",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:f2a4a6af5e543fe71f57c2a6bf0bdf900004e3f617f2c8b7b93fe44b06da1d4c"
+        },
+        "image_ids": {
+          "api": "sha256:c7c2fd1a07de25df80cc8a6f3f5d1223bc133556339de7807ecb45636cac331e",
+          "web": "sha256:c0c8b77eb76f4d5b19e4d00045aeb033a15e269802b7c4f44789fda6564bfbc6"
+        }
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "additive",
+        "rollback_compatible": true,
+        "reason": "现有快照 JSONB 追加可选金额字段并完善展示，旧接收端接受旧 Provider，旧历史保留，无数据库迁移。",
+        "evidence": "CHG-20261207-006 真实 51 只回放、Provider 与 Dashboard 独立 PostgreSQL、契约及历史兼容验证。"
+      }
+    }
+  ],
+  "authorization": {
+    "status": "FORMAL",
+    "evidence": "用户于 2026-12-08 要求修改后排查未上线需求，一起生产上线。"
+  },
+  "transport": {
+    "mode": "registry"
+  }
+}
