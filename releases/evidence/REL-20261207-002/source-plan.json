@@ -1,0 +1,46 @@
+{
+  "schema_version": "image-release-v1",
+  "release_id": "REL-20261207-002",
+  "environment": "Production",
+  "status": "READY_FOR_FORMAL_RELEASE",
+  "changes": [
+    "CHG-20261207-002"
+  ],
+  "release_order": [
+    "marketNewsFeed"
+  ],
+  "repositories": [
+    {
+      "repository": "marketNewsFeed",
+      "tag": "v3.3.0",
+      "commit_sha": "197a1a1e971de447d631b6bb249669c394bdc6c8",
+      "expected_production": {
+        "tag": "v3.2.0",
+        "commit_sha": "10b0932d3aa798d0d37af54f476825d0a29537a6",
+        "image_id": "sha256:e042ee01039c6db5a2dcf919568b12cc6ce48887dac4dfa41db7fd77ffa68ff6"
+      },
+      "quality": {
+        "status": "PASS",
+        "commit_sha": "197a1a1e971de447d631b6bb249669c394bdc6c8",
+        "evidence": "https://github.com/mumukun/marketNewsFeed/actions/runs/47850857049"
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "additive",
+        "rollback_compatible": true,
+        "reason": "追加栏目待复抓表并保留既有历史。停用旧来源的待处理工作不删除新闻、投递记录或已有历史；旧版可继续使用原数据。",
+        "evidence": "CHG-20261207-002 隔离 PostgreSQL 恢复回放、来源退役保留测试和合并后 CI。"
+      }
+    }
+  ],
+  "authorization": {
+    "status": "FORMAL",
+    "evidence": "用户要求等其他项目聊天结束后梳理未上线需求并一起上线。"
+  },
+  "artifact_model": "SOURCE_TAG_BUILD",
+  "rollback": {
+    "tag": "v3.2.0",
+    "commit_sha": "10b0932d3aa798d0d37af54f476825d0a29537a6",
+    "image_id": "sha256:e042ee01039c6db5a2dcf919568b12cc6ce48887dac4dfa41db7fd77ffa68ff6"
+  }
+}
