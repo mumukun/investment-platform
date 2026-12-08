@@ -32,6 +32,7 @@ repositories:
       application_status: needs_verification
       contracts:
         - investment-dashboard-research-v1
+        - market-news-archive-v1
       rules: MISSING
     deploy_entry:
       command: ./deploy.sh <release-tag>
@@ -284,6 +285,17 @@ contracts:
       - investment-research-dashboard
     version_kind: contract_version
     status: verified
+  market-news-archive-v1:
+    provider: marketNewsFeed
+    consumers:
+      - investment-research-dashboard
+    version_kind: contract_version
+    interface: GET /api/news/items
+    status: verified
+    evidence:
+      - changes/CHG-20261208-007.md
+      - releases/evidence/REL-20261208-003/production-readback.json
+      - releases/evidence/REL-20261208-004/production-readback.json
   investment-dashboard-x-watch-v1:
     provider: marketNewsFeed
     consumers:
@@ -306,6 +318,17 @@ contracts:
     evidence:
       - stock-analyzer/stock_analyzer/limit_up_review.py
       - investment-research-dashboard/backend/app/limit_up_review.py
+    status: verified
+  investment-dashboard-alert-history-v1:
+    provider: stock-analyzer
+    consumers:
+      - investment-research-dashboard
+    version_kind: contract_version
+    interface: GET /api/integrations/investment-dashboard/alert-history
+    evidence:
+      - changes/CHG-20261208-006.md
+      - stock-analyzer/stock_analyzer/alert_history.py
+      - investment-research-dashboard/backend/app/ai_alert_history.py
     status: verified
   investment-dashboard-limit-up-ladder-v3:
     provider: stock-analyzer
