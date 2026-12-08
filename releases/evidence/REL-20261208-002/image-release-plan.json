@@ -1,0 +1,167 @@
+{
+  "schema_version": "image-release-v1",
+  "release_id": "REL-20261208-002",
+  "environment": "Production",
+  "status": "READY_FOR_FORMAL_RELEASE",
+  "changes": [
+    "CHG-20261208-004"
+  ],
+  "release_order": [
+    "stock-analyzer",
+    "investment-research-dashboard"
+  ],
+  "repositories": [
+    {
+      "tag": "v6.37.0",
+      "candidate": {
+        "schema_version": "candidate-v2",
+        "repository": "stock-analyzer",
+        "commit_sha": "03522d3d0689e23709018c7edd2828f5ae5a0a7f",
+        "version": "6.37.0",
+        "platform": "linux/amd64",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:8bafe5c14abc6193ecf4013b2fd7bf5d538de2ca4876b87099554ed17b9759fd"
+        },
+        "image_ids": {
+          "app": "sha256:335378afe59328cf0eddc7c091d001ef47b21f0a622767a3503fdc789d5852e2"
+        },
+        "build_args": {},
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "03522d3d0689e23709018c7edd2828f5ae5a0a7f",
+            "run_id": "48036834727"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "app": "ghcr.io/mumukun/stock-analyzer@sha256:8bafe5c14abc6193ecf4013b2fd7bf5d538de2ca4876b87099554ed17b9759fd"
+            }
+          },
+          "candidate_run_id": "48038408279"
+        }
+      },
+      "dependencies": [],
+      "expected_production": {
+        "tag": "v6.36.1",
+        "commit_sha": "c434251c3151465683e2290b443a513aeb245ae2",
+        "image_ids": {
+          "stock-api": "sha256:bdce4607a8c79f0141e08507ef58d7bf70f8c9efa79c04efb6564e42aea6b307",
+          "stock-watch": "sha256:bdce4607a8c79f0141e08507ef58d7bf70f8c9efa79c04efb6564e42aea6b307",
+          "stock-data": "sha256:bdce4607a8c79f0141e08507ef58d7bf70f8c9efa79c04efb6564e42aea6b307"
+        }
+      },
+      "rollback": {
+        "tag": "v6.36.1",
+        "commit_sha": "c434251c3151465683e2290b443a513aeb245ae2",
+        "version": "6.36.1",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:6d1a93e05fd19256123cbf90237e2776ea2b1be3bc0fb543b8a7a63b71d8c142"
+        },
+        "image_ids": {
+          "app": "sha256:bdce4607a8c79f0141e08507ef58d7bf70f8c9efa79c04efb6564e42aea6b307"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        }
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "none",
+        "rollback_compatible": true,
+        "reason": "只读查询既有涨停快照和概念成员，无迁移、补数或采集改动。",
+        "evidence": "changes/CHG-20261208-004.md 独立 PostgreSQL 验证及合并后 CI。"
+      }
+    },
+    {
+      "tag": "v4.12.0",
+      "candidate": {
+        "schema_version": "candidate-v1",
+        "repository": "investment-research-dashboard",
+        "commit_sha": "b60af12d09cfdfef80d7fa1865a224b4c89da17a",
+        "version": "4.12.0",
+        "platform": "linux/amd64",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:390436b22ca951e00f033e073cc2e6e2d73558bd11cf01cbce2cc37819d5ac80",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:5b6cd97686644afb0a229a3923e500814e6dc4ff96763601ec6927b0b32fbd5d"
+        },
+        "image_ids": {
+          "api": "sha256:610937265d3551ce330ca9540474c1a4c73c5c5e22f8611bf73be29429bdbd80",
+          "web": "sha256:cc6a01bb5ca500f7f511ecf0665b9037621998758e2b368732446c62f7fb09f0"
+        },
+        "build_args": {
+          "VITE_LIMIT_UP_LADDER_ENABLED": "true",
+          "VITE_PRO_KLINE_ENABLED": "true",
+          "VITE_MARKET_STRUCTURE_ENABLED": "true"
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "b60af12d09cfdfef80d7fa1865a224b4c89da17a",
+            "run_id": "48036740319"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:390436b22ca951e00f033e073cc2e6e2d73558bd11cf01cbce2cc37819d5ac80",
+              "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:5b6cd97686644afb0a229a3923e500814e6dc4ff96763601ec6927b0b32fbd5d"
+            }
+          },
+          "candidate_run_id": "48037917934"
+        }
+      },
+      "dependencies": [
+        "stock-analyzer"
+      ],
+      "expected_production": {
+        "tag": "v4.11.1",
+        "commit_sha": "42bb7892082961cc6490a7a8480c45968b7d33ba",
+        "image_ids": {
+          "api": "sha256:6e0e727014c4858db71ade4ef7d0f131064ed8fbbead617a1efbee9debe1cf37",
+          "web": "sha256:fe9438c625314c96be27d9bb21cb3b88b9c644df6cf2d958a0e4597a95c1b25b"
+        },
+        "build_time": "2026-12-07T16:21:52Z"
+      },
+      "rollback": {
+        "tag": "v4.11.1",
+        "commit_sha": "42bb7892082961cc6490a7a8480c45968b7d33ba",
+        "version": "4.11.1",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:c5617795e229d8f446abcbafdaf652ce5c9a0335c919d1b4c5662918420c9a60",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:0d76ea70b111a4374af51214fd8a9dc0d73eaa0fe5d5819240d92fe15994e0ea"
+        },
+        "image_ids": {
+          "api": "sha256:6e0e727014c4858db71ade4ef7d0f131064ed8fbbead617a1efbee9debe1cf37",
+          "web": "sha256:fe9438c625314c96be27d9bb21cb3b88b9c644df6cf2d958a0e4597a95c1b25b"
+        }
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "none",
+        "rollback_compatible": true,
+        "reason": "AI 报告追加到现有 snapshots 表的独立 domain，原数据和迁移保持兼容。",
+        "evidence": "changes/CHG-20261208-004.md 独立 PostgreSQL 验证及合并后 CI。"
+      }
+    }
+  ],
+  "authorization": {
+    "status": "FORMAL",
+    "evidence": "用户明确要求生产环境发版。"
+  },
+  "transport": {
+    "mode": "registry"
+  }
+}

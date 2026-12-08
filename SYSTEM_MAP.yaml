@@ -297,6 +297,16 @@ contracts:
       - investment-research-dashboard
     version_kind: contract_version
     status: verified
+  investment-dashboard-limit-up-review-v1:
+    provider: stock-analyzer
+    consumers:
+      - investment-research-dashboard
+    version_kind: contract_version
+    interface: GET /api/integrations/investment-dashboard/limit-up-review
+    evidence:
+      - stock-analyzer/stock_analyzer/limit_up_review.py
+      - investment-research-dashboard/backend/app/limit_up_review.py
+    status: verified
   investment-dashboard-limit-up-ladder-v3:
     provider: stock-analyzer
     consumers:
