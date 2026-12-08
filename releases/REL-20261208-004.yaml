@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "template": false,
+  "generated_by": "image_release.py",
+  "release_id": "REL-20261208-004",
+  "status": "RELEASED",
+  "changes": [
+    "CHG-20261208-006",
+    "CHG-20261208-007"
+  ],
+  "release_order": [
+    "stock-analyzer",
+    "investment-research-dashboard"
+  ],
+  "repositories": [
+    {
+      "repository": "stock-analyzer",
+      "tag": "v6.38.0",
+      "commit_sha": "82da511b7bb2ed15e51031ad5df46350f084a9b3",
+      "planned_version": "6.38.0",
+      "artifact_model": "CI_BUILD_ONCE",
+      "artifact": {
+        "app": "ghcr.io/mumukun/stock-analyzer@sha256:0da236d0b028e7923c55bae2d77b9c507eaa84c0f119d54ab326946e6d5114d6"
+      },
+      "artifact_id": {
+        "app": "sha256:0807e3ee73e4a569e5ccd3f1958f1dde922388bd0b9272abe799549f7df72dd5"
+      },
+      "rollback": {
+        "tag": "v6.37.0",
+        "commit_sha": "03522d3d0689e23709018c7edd2828f5ae5a0a7f",
+        "version": "6.37.0",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:8bafe5c14abc6193ecf4013b2fd7bf5d538de2ca4876b87099554ed17b9759fd"
+        },
+        "image_ids": {
+          "app": "sha256:335378afe59328cf0eddc7c091d001ef47b21f0a622767a3503fdc789d5852e2"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        }
+      },
+      "artifact_verification_basis": "receipt.image_ids",
+      "ci_evidence": {
+        "quality": {
+          "status": "PASS",
+          "commit_sha": "82da511b7bb2ed15e51031ad5df46350f084a9b3",
+          "run_id": "48089726444"
+        },
+        "image_smoke": {
+          "status": "PASS",
+          "scope": "isolated-fixture",
+          "images": {
+            "app": "ghcr.io/mumukun/stock-analyzer@sha256:0da236d0b028e7923c55bae2d77b9c507eaa84c0f119d54ab326946e6d5114d6"
+          }
+        },
+        "candidate_run_id": "48091020153"
+      }
+    },
+    {
+      "repository": "investment-research-dashboard",
+      "tag": "v4.13.0",
+      "commit_sha": "6dd99f602cda58996998c1174c9a91d30b1b6d36",
+      "planned_version": "4.13.0",
+      "artifact_model": "CI_BUILD_ONCE",
+      "artifact": {
+        "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:74cebf88f1b2a617896ccea56fb2fb31eff4532910c471057a2c1ed225eeb959",
+        "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:c350756449cddb0893d32e2b46599aa523f3eb39d000e3503fb214ad06fb93d2"
+      },
+      "artifact_id": {
+        "api": "sha256:f47ebfa4f55a05af01fef48e1e523053af929ecd8969f374578ded1fe897038a",
+        "web": "sha256:3ef59f1160d01a0bd3d2a16acf42d247b9448bebd5fdb980ab669a9e553dd80e"
+      },
+      "rollback": {
+        "tag": "v4.12.0",
+        "commit_sha": "b60af12d09cfdfef80d7fa1865a224b4c89da17a",
+        "version": "4.12.0",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:390436b22ca951e00f033e073cc2e6e2d73558bd11cf01cbce2cc37819d5ac80",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:5b6cd97686644afb0a229a3923e500814e6dc4ff96763601ec6927b0b32fbd5d"
+        },
+        "image_ids": {
+          "api": "sha256:610937265d3551ce330ca9540474c1a4c73c5c5e22f8611bf73be29429bdbd80",
+          "web": "sha256:cc6a01bb5ca500f7f511ecf0665b9037621998758e2b368732446c62f7fb09f0"
+        }
+      },
+      "artifact_verification_basis": "receipt.image_ids",
+      "ci_evidence": {
+        "quality": {
+          "status": "PASS",
+          "commit_sha": "6dd99f602cda58996998c1174c9a91d30b1b6d36",
+          "run_id": "48089848384"
+        },
+        "image_smoke": {
+          "status": "PASS",
+          "scope": "isolated-fixture",
+          "images": {
+            "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:74cebf88f1b2a617896ccea56fb2fb31eff4532910c471057a2c1ed225eeb959",
+            "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:c350756449cddb0893d32e2b46599aa523f3eb39d000e3503fb214ad06fb93d2"
+          }
+        },
+        "candidate_run_id": "48090846542"
+      }
+    }
+  ],
+  "deployment_receipts": [
+    "releases/evidence/REL-20261208-004/deployment-receipt.json"
+  ],
+  "deployment": {
+    "environment": "Production",
+    "status": "RELEASED",
+    "completed_at": "2026-12-08T15:19:06.745384+00:00",
+    "started_at": "2026-12-08T15:17:13.328779+00:00",
+    "first_verified_available_at": {
+      "stock-analyzer": "2026-12-08T15:18:03.298219+00:00",
+      "investment-research-dashboard": "2026-12-08T15:19:06.692680+00:00"
+    }
+  },
+  "verification": {
+    "status": "DEPLOYMENT_SMOKE_PASS",
+    "functional_readback": "releases/evidence/REL-20261208-004/production-readback.json",
+    "changed_boundary": "新数据集授权后的 MCP 读回及受影响的策略和题材查询。",
+    "limitations": [
+      "新增数据集授权给 Codex 凭证；回退 Dashboard 时须恢复本次保存的旧 MCP 权限配置。超跌反弹本次生产单条抽样 2.61 秒，未确认提速。"
+    ]
+  },
+  "batch_companion": "REL-20261208-003"
+}

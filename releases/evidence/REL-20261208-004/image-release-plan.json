@@ -1,0 +1,168 @@
+{
+  "schema_version": "image-release-v1",
+  "release_id": "REL-20261208-004",
+  "environment": "Production",
+  "status": "READY_FOR_FORMAL_RELEASE",
+  "changes": [
+    "CHG-20261208-006",
+    "CHG-20261208-007"
+  ],
+  "release_order": [
+    "stock-analyzer",
+    "investment-research-dashboard"
+  ],
+  "repositories": [
+    {
+      "tag": "v6.38.0",
+      "candidate": {
+        "schema_version": "candidate-v2",
+        "repository": "stock-analyzer",
+        "commit_sha": "82da511b7bb2ed15e51031ad5df46350f084a9b3",
+        "version": "6.38.0",
+        "platform": "linux/amd64",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:0da236d0b028e7923c55bae2d77b9c507eaa84c0f119d54ab326946e6d5114d6"
+        },
+        "image_ids": {
+          "app": "sha256:0807e3ee73e4a569e5ccd3f1958f1dde922388bd0b9272abe799549f7df72dd5"
+        },
+        "build_args": {},
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "82da511b7bb2ed15e51031ad5df46350f084a9b3",
+            "run_id": "48089726444"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "app": "ghcr.io/mumukun/stock-analyzer@sha256:0da236d0b028e7923c55bae2d77b9c507eaa84c0f119d54ab326946e6d5114d6"
+            }
+          },
+          "candidate_run_id": "48091020153"
+        }
+      },
+      "dependencies": [],
+      "expected_production": {
+        "tag": "v6.37.0",
+        "commit_sha": "03522d3d0689e23709018c7edd2828f5ae5a0a7f",
+        "image_ids": {
+          "stock-api": "sha256:335378afe59328cf0eddc7c091d001ef47b21f0a622767a3503fdc789d5852e2",
+          "stock-watch": "sha256:335378afe59328cf0eddc7c091d001ef47b21f0a622767a3503fdc789d5852e2",
+          "stock-data": "sha256:335378afe59328cf0eddc7c091d001ef47b21f0a622767a3503fdc789d5852e2"
+        }
+      },
+      "rollback": {
+        "tag": "v6.37.0",
+        "commit_sha": "03522d3d0689e23709018c7edd2828f5ae5a0a7f",
+        "version": "6.37.0",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:8bafe5c14abc6193ecf4013b2fd7bf5d538de2ca4876b87099554ed17b9759fd"
+        },
+        "image_ids": {
+          "app": "sha256:335378afe59328cf0eddc7c091d001ef47b21f0a622767a3503fdc789d5852e2"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        }
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "none",
+        "rollback_compatible": true,
+        "reason": "沿用既有数据表和快照；精简视图与分类新闻、复盘、告警接口只读，旧进程可读取原数据。",
+        "evidence": "CHG-20261208-006、CHG-20261208-007 的 PostgreSQL、HTTP 契约和 MCP 验证。"
+      }
+    },
+    {
+      "tag": "v4.13.0",
+      "candidate": {
+        "schema_version": "candidate-v1",
+        "repository": "investment-research-dashboard",
+        "commit_sha": "6dd99f602cda58996998c1174c9a91d30b1b6d36",
+        "version": "4.13.0",
+        "platform": "linux/amd64",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:74cebf88f1b2a617896ccea56fb2fb31eff4532910c471057a2c1ed225eeb959",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:c350756449cddb0893d32e2b46599aa523f3eb39d000e3503fb214ad06fb93d2"
+        },
+        "image_ids": {
+          "api": "sha256:f47ebfa4f55a05af01fef48e1e523053af929ecd8969f374578ded1fe897038a",
+          "web": "sha256:3ef59f1160d01a0bd3d2a16acf42d247b9448bebd5fdb980ab669a9e553dd80e"
+        },
+        "build_args": {
+          "VITE_LIMIT_UP_LADDER_ENABLED": "true",
+          "VITE_PRO_KLINE_ENABLED": "true",
+          "VITE_MARKET_STRUCTURE_ENABLED": "true"
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "6dd99f602cda58996998c1174c9a91d30b1b6d36",
+            "run_id": "48089848384"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:74cebf88f1b2a617896ccea56fb2fb31eff4532910c471057a2c1ed225eeb959",
+              "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:c350756449cddb0893d32e2b46599aa523f3eb39d000e3503fb214ad06fb93d2"
+            }
+          },
+          "candidate_run_id": "48090846542"
+        }
+      },
+      "dependencies": [
+        "stock-analyzer"
+      ],
+      "expected_production": {
+        "tag": "v4.12.0",
+        "commit_sha": "b60af12d09cfdfef80d7fa1865a224b4c89da17a",
+        "image_ids": {
+          "api": "sha256:610937265d3551ce330ca9540474c1a4c73c5c5e22f8611bf73be29429bdbd80",
+          "web": "sha256:cc6a01bb5ca500f7f511ecf0665b9037621998758e2b368732446c62f7fb09f0"
+        },
+        "build_time": "2026-12-08T10:16:11Z"
+      },
+      "rollback": {
+        "tag": "v4.12.0",
+        "commit_sha": "b60af12d09cfdfef80d7fa1865a224b4c89da17a",
+        "version": "4.12.0",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:390436b22ca951e00f033e073cc2e6e2d73558bd11cf01cbce2cc37819d5ac80",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:5b6cd97686644afb0a229a3923e500814e6dc4ff96763601ec6927b0b32fbd5d"
+        },
+        "image_ids": {
+          "api": "sha256:610937265d3551ce330ca9540474c1a4c73c5c5e22f8611bf73be29429bdbd80",
+          "web": "sha256:cc6a01bb5ca500f7f511ecf0665b9037621998758e2b368732446c62f7fb09f0"
+        }
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "none",
+        "rollback_compatible": true,
+        "reason": "沿用既有数据表和快照；精简视图与分类新闻、复盘、告警接口只读，旧进程可读取原数据。",
+        "evidence": "CHG-20261208-006、CHG-20261208-007 的 PostgreSQL、HTTP 契约和 MCP 验证。"
+      }
+    }
+  ],
+  "authorization": {
+    "status": "FORMAL",
+    "evidence": "2026-12-08 用户要求「优化完成之后，梳理我们这次未上线的需求，一起生产上线吧」。"
+  },
+  "transport": {
+    "mode": "registry"
+  }
+}

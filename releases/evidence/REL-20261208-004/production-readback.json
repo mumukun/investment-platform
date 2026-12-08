@@ -1,0 +1,74 @@
+{
+  "result": "PASS",
+  "checked_at": "2026-12-08T15:19:21.548361+00:00",
+  "dashboard_version": "4.13.0",
+  "dashboard_sha": "6dd99f602cda58996998c1174c9a91d30b1b6d36",
+  "dashboard_build_time": "2026-12-08T15:13:24Z",
+  "checks": {
+    "metadata_catalog": {
+      "milliseconds": 147.7,
+      "dataset_count": 32
+    },
+    "google_deepmind": {
+      "milliseconds": 2278.3,
+      "availability": "published",
+      "actual_date": "2026-12-01",
+      "total": 7
+    },
+    "meta_ai": {
+      "milliseconds": 1977.3,
+      "availability": "published",
+      "actual_date": "2026-12-03",
+      "total": 5
+    },
+    "limit_up_review": {
+      "milliseconds": 2961.5,
+      "availability": "published",
+      "actual_date": "2026-12-08",
+      "total": 5
+    },
+    "alert_history": {
+      "milliseconds": 620.6,
+      "availability": "published",
+      "actual_date": "2026-12-08",
+      "total": 1683
+    },
+    "low_stability": {
+      "milliseconds": 1276.4,
+      "availability": "published",
+      "actual_date": "2026-12-08",
+      "total": 4999
+    },
+    "stage_high": {
+      "milliseconds": 486.0,
+      "availability": "published",
+      "actual_date": "2026-12-08",
+      "total": 1064
+    },
+    "rebound": {
+      "milliseconds": 2609.4,
+      "availability": "published",
+      "actual_date": "2026-12-08",
+      "total": 2229
+    },
+    "sector_workbench": {
+      "milliseconds": 165.4,
+      "availability": "published",
+      "actual_date": "2026-12-08",
+      "total": 193
+    },
+    "watchlist_nextday": {
+      "milliseconds": 191.0,
+      "availability": "published",
+      "actual_date": "2026-12-08",
+      "total": 12
+    },
+    "selected_market_snapshot": {
+      "milliseconds": 387.3,
+      "datasets": [
+        "short",
+        "sector_workbench"
+      ]
+    }
+  }
+}

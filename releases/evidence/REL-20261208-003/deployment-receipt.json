@@ -1,0 +1,29 @@
+{
+  "receipt": {
+    "release_id": "REL-20261208-003",
+    "repository": "marketNewsFeed",
+    "artifact_model": "SOURCE_TAG_BUILD",
+    "tag": "v3.4.0",
+    "commit_sha": "c71ea723bd52399dd7f3af57fb1ffae37006d660",
+    "status": "PASS",
+    "stage": "verify",
+    "previous": {
+      "tag": "v3.3.0",
+      "commit_sha": "197a1a1e971de447d631b6bb249669c394bdc6c8",
+      "image_id": "sha256:b69b6a5197544aa8fc91b328afc8170985258415ec828272485b9bede41466ec"
+    },
+    "started_at": "2026-12-08T15:05:16.158939+00:00",
+    "backup": {
+      "status": "SKIPPED",
+      "policy": {
+        "mode": "skip",
+        "data_impact": "none",
+        "rollback_compatible": true,
+        "reason": "复用官方博文和投递表及历史基线；新增源的首次拉取建立独立基线，分类新闻接口只读。",
+        "evidence": "CHG-20261208-006、CHG-20261208-007 的 PostgreSQL、HTTP 契约和 MCP 验证。"
+      }
+    },
+    "image_id": "sha256:8ee52af0f71efd6cd7a2f62fabe8b1a02ba60faf9bb2d99d3c9aae276a777c1c",
+    "completed_at": "2026-12-08T15:05:42.496982+00:00"
+  }
+}

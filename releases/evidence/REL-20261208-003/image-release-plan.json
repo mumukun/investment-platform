@@ -1,0 +1,46 @@
+{
+  "schema_version": "image-release-v1",
+  "release_id": "REL-20261208-003",
+  "environment": "Production",
+  "status": "READY_FOR_FORMAL_RELEASE",
+  "changes": [
+    "CHG-20261208-007"
+  ],
+  "release_order": [
+    "marketNewsFeed"
+  ],
+  "repositories": [
+    {
+      "repository": "marketNewsFeed",
+      "tag": "v3.4.0",
+      "commit_sha": "c71ea723bd52399dd7f3af57fb1ffae37006d660",
+      "expected_production": {
+        "tag": "v3.3.0",
+        "commit_sha": "197a1a1e971de447d631b6bb249669c394bdc6c8",
+        "image_id": "sha256:b69b6a5197544aa8fc91b328afc8170985258415ec828272485b9bede41466ec"
+      },
+      "quality": {
+        "status": "PASS",
+        "commit_sha": "c71ea723bd52399dd7f3af57fb1ffae37006d660",
+        "evidence": "https://github.com/mumukun/marketNewsFeed/actions/runs/48088705839"
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "none",
+        "rollback_compatible": true,
+        "reason": "复用官方博文和投递表及历史基线；新增源的首次拉取建立独立基线，分类新闻接口只读。",
+        "evidence": "CHG-20261208-006、CHG-20261208-007 的 PostgreSQL、HTTP 契约和 MCP 验证。"
+      }
+    }
+  ],
+  "authorization": {
+    "status": "FORMAL",
+    "evidence": "2026-12-08 用户要求「优化完成之后，梳理我们这次未上线的需求，一起生产上线吧」。"
+  },
+  "artifact_model": "SOURCE_TAG_BUILD",
+  "rollback": {
+    "tag": "v3.3.0",
+    "commit_sha": "197a1a1e971de447d631b6bb249669c394bdc6c8",
+    "image_id": "sha256:b69b6a5197544aa8fc91b328afc8170985258415ec828272485b9bede41466ec"
+  }
+}

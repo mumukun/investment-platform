@@ -1,0 +1,1 @@
+{"result": "PASS", "Checked_at": "2026-12-08T15:06:25.841015+00:00", "contract": "market-news-archive-v1", "sources": {"OpenAI": {"total": 28, "latest_date": "2026-12-08"}, "Google DeepMind": {"total": 7, "latest_date": "2026-12-01"}, "Meta AI": {"total": 5, "latest_date": "2026-12-03"}}}
