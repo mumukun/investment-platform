@@ -1,0 +1,1 @@
+{"result": "PASS", "dashboard_version": "4.12.0", "dashboard_sha": "b60af12d09cfdfef80d7fa1865a224b4c89da17a", "dashboard_build_time": "2026-12-08T10:16:11Z", "checked_at": "2026-12-08T11:45:37.880407+00:00", "review_contract": "investment-dashboard-limit-up-review-v1", "observation_date": "2026-12-08", "days": 6, "frames": 126, "report_lookup": "PASS", "auth": "PASS"}
