@@ -1,0 +1,27 @@
+{
+  "release_id": "REL-20261209-001",
+  "repository": "marketNewsFeed",
+  "artifact_model": "SOURCE_TAG_BUILD",
+  "tag": "v3.5.0",
+  "commit_sha": "08af2f8bb20497ee1c8ff6c1eae26c929ca9316e",
+  "status": "PASS",
+  "stage": "verify",
+  "previous": {
+    "tag": "v3.4.0",
+    "commit_sha": "c71ea723bd52399dd7f3af57fb1ffae37006d660",
+    "image_id": "sha256:8ee52af0f71efd6cd7a2f62fabe8b1a02ba60faf9bb2d99d3c9aae276a777c1c"
+  },
+  "started_at": "2026-12-09T08:45:08.382438+00:00",
+  "backup": {
+    "status": "SKIPPED",
+    "policy": {
+      "mode": "skip",
+      "data_impact": "additive",
+      "rollback_compatible": true,
+      "reason": "只追加可空的评级时间，沿用现有文章、投递及名单记录。",
+      "evidence": "合并后的隔离 PostgreSQL 和精确 main CI 验证通过。"
+    }
+  },
+  "image_id": "sha256:d531c9a58c7cedd4bf93eb057a49ea027afca679cbaf37fae749ef48f539ffee",
+  "completed_at": "2026-12-09T08:45:44.168552+00:00"
+}

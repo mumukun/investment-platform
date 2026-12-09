@@ -1,0 +1,46 @@
+{
+  "schema_version": "image-release-v1",
+  "release_id": "REL-20261209-002",
+  "environment": "Production",
+  "status": "READY_FOR_FORMAL_RELEASE",
+  "changes": [
+    "CHG-20261208-003"
+  ],
+  "release_order": [
+    "marketNewsFeed"
+  ],
+  "repositories": [
+    {
+      "repository": "marketNewsFeed",
+      "tag": "v3.6.0",
+      "commit_sha": "1e6f59128ccb38eec7a98bfdc572e41e4fdf8ada",
+      "expected_production": {
+        "tag": "v3.5.0",
+        "commit_sha": "08af2f8bb20497ee1c8ff6c1eae26c929ca9316e",
+        "image_id": "sha256:d531c9a58c7cedd4bf93eb057a49ea027afca679cbaf37fae749ef48f539ffee"
+      },
+      "quality": {
+        "status": "PASS",
+        "commit_sha": "1e6f59128ccb38eec7a98bfdc572e41e4fdf8ada",
+        "evidence": "https://github.com/mumukun/marketNewsFeed/actions/runs/48265365670"
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "additive",
+        "rollback_compatible": true,
+        "reason": "追加新飞书目的地的投递状态，保留现有归档和投递回执。",
+        "evidence": "隔离 PostgreSQL 全套 186 项，归档接口定向检查和精确 main CI。"
+      }
+    }
+  ],
+  "authorization": {
+    "status": "FORMAL",
+    "evidence": "2026-12-09 用户要求全部上线，恢复网络后明确要求「未上线的需求 重新上线」。"
+  },
+  "artifact_model": "SOURCE_TAG_BUILD",
+  "rollback": {
+    "tag": "v3.5.0",
+    "commit_sha": "08af2f8bb20497ee1c8ff6c1eae26c929ca9316e",
+    "image_id": "sha256:d531c9a58c7cedd4bf93eb057a49ea027afca679cbaf37fae749ef48f539ffee"
+  }
+}

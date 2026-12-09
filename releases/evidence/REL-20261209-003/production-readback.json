@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "dashboard": {
+    "app_version": "4.14.0",
+    "git_commit": "2da2f46cdb2679953e8f701026e37ecef62396f0",
+    "build_time": "2026-12-09T08:49:01Z",
+    "environment": "production",
+    "api_version": "v1"
+  },
+  "workspace_receipt_migration": "ab1209020001",
+  "x_list_sync_route": true,
+  "mcp_datasets_defined": 43,
+  "mcp_actions_defined": 17,
+  "mcp_client_actions_enabled": 0,
+  "checked_at": "2026-12-09T11:43:28.720425+00:00",
+  "stock_analyzer_version": "6.39.0",
+  "stock_contracts": {
+    "breadth": "investment-dashboard-intraday-breadth-v1",
+    "calendar": "investment-dashboard-trading-calendar-v1",
+    "intraday": "investment-dashboard-stock-intraday-v1"
+  },
+  "independent_strategy_discord_target": true,
+  "first_attempt_failure": "NAS local candidate tags not fetched; resolved by exact fetch and same frozen plan retry."
+}

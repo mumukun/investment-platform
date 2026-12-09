@@ -1,0 +1,48 @@
+{
+  "schema_version": "image-release-v1",
+  "release_id": "REL-20261209-001",
+  "environment": "Production",
+  "status": "READY_FOR_FORMAL_RELEASE",
+  "changes": [
+    "CHG-20261208-002",
+    "CHG-20261209-001",
+    "CHG-20261209-002"
+  ],
+  "release_order": [
+    "marketNewsFeed"
+  ],
+  "repositories": [
+    {
+      "repository": "marketNewsFeed",
+      "tag": "v3.5.0",
+      "commit_sha": "08af2f8bb20497ee1c8ff6c1eae26c929ca9316e",
+      "expected_production": {
+        "tag": "v3.4.0",
+        "commit_sha": "c71ea723bd52399dd7f3af57fb1ffae37006d660",
+        "image_id": "sha256:8ee52af0f71efd6cd7a2f62fabe8b1a02ba60faf9bb2d99d3c9aae276a777c1c"
+      },
+      "quality": {
+        "status": "PASS",
+        "commit_sha": "08af2f8bb20497ee1c8ff6c1eae26c929ca9316e",
+        "evidence": "https://github.com/mumukun/marketNewsFeed/actions/runs/48262741752"
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "additive",
+        "rollback_compatible": true,
+        "reason": "只追加可空的评级时间，沿用现有文章、投递及名单记录。",
+        "evidence": "合并后的隔离 PostgreSQL 和精确 main CI 验证通过。"
+      }
+    }
+  ],
+  "authorization": {
+    "status": "FORMAL",
+    "evidence": "2026-12-09 用户要求「将这些需求全部发布上线」。"
+  },
+  "artifact_model": "SOURCE_TAG_BUILD",
+  "rollback": {
+    "tag": "v3.4.0",
+    "commit_sha": "c71ea723bd52399dd7f3af57fb1ffae37006d660",
+    "image_id": "sha256:8ee52af0f71efd6cd7a2f62fabe8b1a02ba60faf9bb2d99d3c9aae276a777c1c"
+  }
+}
