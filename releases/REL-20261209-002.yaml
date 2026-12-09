@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "template": false,
+  "generated_by": "image_release.py",
+  "release_id": "REL-20261209-002",
+  "status": "RELEASED",
+  "changes": [
+    "CHG-20261208-003"
+  ],
+  "release_order": [
+    "marketNewsFeed"
+  ],
+  "repositories": [
+    {
+      "repository": "marketNewsFeed",
+      "tag": "v3.6.0",
+      "commit_sha": "1e6f59128ccb38eec7a98bfdc572e41e4fdf8ada",
+      "artifact_model": "SOURCE_TAG_BUILD",
+      "artifact_id": "sha256:8f2981d5ff4f7f94b3fdb893ce0ba2e160e8718c1586cafe1f2bb23fa7dbd096",
+      "rollback": {
+        "tag": "v3.5.0",
+        "commit_sha": "08af2f8bb20497ee1c8ff6c1eae26c929ca9316e",
+        "image_id": "sha256:d531c9a58c7cedd4bf93eb057a49ea027afca679cbaf37fae749ef48f539ffee"
+      },
+      "quality": {
+        "status": "PASS",
+        "commit_sha": "1e6f59128ccb38eec7a98bfdc572e41e4fdf8ada",
+        "evidence": "https://github.com/mumukun/marketNewsFeed/actions/runs/48265365670"
+      }
+    }
+  ],
+  "deployment_receipts": [
+    "releases/evidence/REL-20261209-002/deployment-receipt.json"
+  ],
+  "deployment": {
+    "environment": "Production",
+    "status": "RELEASED",
+    "completed_at": "2026-12-09T11:36:32.130188+00:00"
+  },
+  "verification": {
+    "status": "DEPLOYMENT_SMOKE_PASS",
+    "functional_readback": "releases/evidence/REL-20261209-002/production-readback.json",
+    "changed_boundary": "Dario 站点初始化、个人飞书权威消息和现有 Discord，官方账号名单及归档契约读回。",
+    "limitations": [
+      "首轮登记 7 篇历史文章，新文章的自动投递待自然触发。"
+    ]
+  }
+}

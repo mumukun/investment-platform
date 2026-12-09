@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "template": false,
+  "generated_by": "image_release.py",
+  "release_id": "REL-20261209-001",
+  "status": "RELEASED",
+  "changes": [
+    "CHG-20261208-002",
+    "CHG-20261209-001",
+    "CHG-20261209-002"
+  ],
+  "release_order": [
+    "marketNewsFeed"
+  ],
+  "repositories": [
+    {
+      "repository": "marketNewsFeed",
+      "tag": "v3.5.0",
+      "commit_sha": "08af2f8bb20497ee1c8ff6c1eae26c929ca9316e",
+      "artifact_model": "SOURCE_TAG_BUILD",
+      "artifact_id": "sha256:d531c9a58c7cedd4bf93eb057a49ea027afca679cbaf37fae749ef48f539ffee",
+      "rollback": {
+        "tag": "v3.4.0",
+        "commit_sha": "c71ea723bd52399dd7f3af57fb1ffae37006d660",
+        "image_id": "sha256:8ee52af0f71efd6cd7a2f62fabe8b1a02ba60faf9bb2d99d3c9aae276a777c1c"
+      },
+      "quality": {
+        "status": "PASS",
+        "commit_sha": "08af2f8bb20497ee1c8ff6c1eae26c929ca9316e",
+        "evidence": "https://github.com/mumukun/marketNewsFeed/actions/runs/48262741752"
+      }
+    }
+  ],
+  "deployment_receipts": [
+    "releases/evidence/REL-20261209-001/deployment-receipt.json"
+  ],
+  "deployment": {
+    "environment": "Production",
+    "status": "RELEASED",
+    "completed_at": "2026-12-09T08:45:44.168552+00:00"
+  },
+  "verification": {
+    "status": "DEPLOYMENT_SMOKE_PASS"
+  }
+}

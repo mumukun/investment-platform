@@ -1,0 +1,170 @@
+{
+  "schema_version": "image-release-v1",
+  "release_id": "REL-20261209-003",
+  "environment": "Production",
+  "status": "READY_FOR_FORMAL_RELEASE",
+  "changes": [
+    "CHG-20261208-001",
+    "CHG-20261208-002",
+    "CHG-20261208-005",
+    "CHG-20261209-002"
+  ],
+  "release_order": [
+    "stock-analyzer",
+    "investment-research-dashboard"
+  ],
+  "repositories": [
+    {
+      "tag": "v6.39.0",
+      "candidate": {
+        "schema_version": "candidate-v2",
+        "repository": "stock-analyzer",
+        "commit_sha": "e203189f967007026e15f4db15fdb6523f9c986f",
+        "version": "6.39.0",
+        "platform": "linux/amd64",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:1755e1415672a67814446124f69bff025f2b7e0a4ef0e92b71f62033b2462ec4"
+        },
+        "image_ids": {
+          "app": "sha256:66dd0aa3bfd654475d8db4b74d57206fc6ebbd1536d07053403abc188d800242"
+        },
+        "build_args": {},
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "e203189f967007026e15f4db15fdb6523f9c986f",
+            "run_id": "48266301027"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "app": "ghcr.io/mumukun/stock-analyzer@sha256:1755e1415672a67814446124f69bff025f2b7e0a4ef0e92b71f62033b2462ec4"
+            }
+          },
+          "candidate_run_id": "48267909755"
+        }
+      },
+      "dependencies": [],
+      "expected_production": {
+        "tag": "v6.38.0",
+        "commit_sha": "82da511b7bb2ed15e51031ad5df46350f084a9b3",
+        "image_ids": {
+          "stock-api": "sha256:0807e3ee73e4a569e5ccd3f1958f1dde922388bd0b9272abe799549f7df72dd5",
+          "stock-watch": "sha256:0807e3ee73e4a569e5ccd3f1958f1dde922388bd0b9272abe799549f7df72dd5",
+          "stock-data": "sha256:0807e3ee73e4a569e5ccd3f1958f1dde922388bd0b9272abe799549f7df72dd5"
+        }
+      },
+      "rollback": {
+        "commit_sha": "82da511b7bb2ed15e51031ad5df46350f084a9b3",
+        "version": "6.38.0",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:0da236d0b028e7923c55bae2d77b9c507eaa84c0f119d54ab326946e6d5114d6"
+        },
+        "image_ids": {
+          "app": "sha256:0807e3ee73e4a569e5ccd3f1958f1dde922388bd0b9272abe799549f7df72dd5"
+        },
+        "tag": "v6.38.0",
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        }
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "additive",
+        "rollback_compatible": true,
+        "reason": "新增阶段策略历史留存和查询入口。推送沿用原投递表结构。",
+        "evidence": "CHG-20261208-001、CHG-20261208-002、CHG-20261208-005、CHG-20261209-002 的合并验证和精确 main CI。"
+      }
+    },
+    {
+      "tag": "v4.14.0",
+      "candidate": {
+        "schema_version": "candidate-v1",
+        "repository": "investment-research-dashboard",
+        "commit_sha": "2da2f46cdb2679953e8f701026e37ecef62396f0",
+        "version": "4.14.0",
+        "platform": "linux/amd64",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:a6ea59489be58a5e14f62762116ab9c5f1a4780520c985000105942b8c676968",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:c3858efd088331c9ab9f35340fbce90623dee46695e7bd7f1bd7b0986e144193"
+        },
+        "image_ids": {
+          "api": "sha256:d77b0b1eca4531c3daf67f7d9c23623cbda228bf649664e1a8034e9cf8bd44eb",
+          "web": "sha256:efdef1c43f1b24126265dc49643bf2b87a711e54c8cfb11801da49c23dd4dd0b"
+        },
+        "build_args": {
+          "VITE_LIMIT_UP_LADDER_ENABLED": "true",
+          "VITE_PRO_KLINE_ENABLED": "true",
+          "VITE_MARKET_STRUCTURE_ENABLED": "true"
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "2da2f46cdb2679953e8f701026e37ecef62396f0",
+            "run_id": "48263640487"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:a6ea59489be58a5e14f62762116ab9c5f1a4780520c985000105942b8c676968",
+              "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:c3858efd088331c9ab9f35340fbce90623dee46695e7bd7f1bd7b0986e144193"
+            }
+          },
+          "candidate_run_id": "48264449193"
+        }
+      },
+      "dependencies": [
+        "stock-analyzer"
+      ],
+      "expected_production": {
+        "tag": "v4.13.0",
+        "commit_sha": "6dd99f602cda58996998c1174c9a91d30b1b6d36",
+        "image_ids": {
+          "api": "sha256:f47ebfa4f55a05af01fef48e1e523053af929ecd8969f374578ded1fe897038a",
+          "web": "sha256:3ef59f1160d01a0bd3d2a16acf42d247b9448bebd5fdb980ab669a9e553dd80e"
+        },
+        "build_time": "2026-12-08T15:13:24Z"
+      },
+      "rollback": {
+        "commit_sha": "6dd99f602cda58996998c1174c9a91d30b1b6d36",
+        "version": "4.13.0",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:74cebf88f1b2a617896ccea56fb2fb31eff4532910c471057a2c1ed225eeb959",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:c350756449cddb0893d32e2b46599aa523f3eb39d000e3503fb214ad06fb93d2"
+        },
+        "image_ids": {
+          "api": "sha256:f47ebfa4f55a05af01fef48e1e523053af929ecd8969f374578ded1fe897038a",
+          "web": "sha256:3ef59f1160d01a0bd3d2a16acf42d247b9448bebd5fdb980ab669a9e553dd80e"
+        },
+        "tag": "v4.13.0"
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "additive",
+        "rollback_compatible": true,
+        "reason": "新增工作台操作回执表，旧看板可沿用原表。",
+        "evidence": "CHG-20261208-001、CHG-20261208-002、CHG-20261208-005、CHG-20261209-002 的合并验证和精确 main CI。"
+      }
+    }
+  ],
+  "authorization": {
+    "status": "FORMAL",
+    "evidence": "2026-12-09 用户要求全部上线，恢复网络后明确要求「未上线的需求 重新上线」。"
+  },
+  "transport": {
+    "mode": "registry"
+  }
+}

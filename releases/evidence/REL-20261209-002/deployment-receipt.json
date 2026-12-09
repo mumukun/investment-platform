@@ -1,0 +1,27 @@
+{
+  "release_id": "REL-20261209-002",
+  "repository": "marketNewsFeed",
+  "artifact_model": "SOURCE_TAG_BUILD",
+  "tag": "v3.6.0",
+  "commit_sha": "1e6f59128ccb38eec7a98bfdc572e41e4fdf8ada",
+  "status": "PASS",
+  "stage": "verify",
+  "previous": {
+    "tag": "v3.5.0",
+    "commit_sha": "08af2f8bb20497ee1c8ff6c1eae26c929ca9316e",
+    "image_id": "sha256:d531c9a58c7cedd4bf93eb057a49ea027afca679cbaf37fae749ef48f539ffee"
+  },
+  "started_at": "2026-12-09T11:36:07.611760+00:00",
+  "backup": {
+    "status": "SKIPPED",
+    "policy": {
+      "mode": "skip",
+      "data_impact": "additive",
+      "rollback_compatible": true,
+      "reason": "追加新飞书目的地的投递状态，保留现有归档和投递回执。",
+      "evidence": "隔离 PostgreSQL 全套 186 项，归档接口定向检查和精确 main CI。"
+    }
+  },
+  "image_id": "sha256:8f2981d5ff4f7f94b3fdb893ce0ba2e160e8718c1586cafe1f2bb23fa7dbd096",
+  "completed_at": "2026-12-09T11:36:32.130188+00:00"
+}

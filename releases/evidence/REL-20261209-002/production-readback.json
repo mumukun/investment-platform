@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "checks": {
+    "official_archive": "investment-dashboard-official-ai-delivery-v1",
+    "x_list": "investment-dashboard-x-watch-v1",
+    "official_x_accounts": [
+      "anthropicai",
+      "openai"
+    ],
+    "categorized_news": "market-news-archive-v1"
+  },
+  "authority_chat_matches": true,
+  "dario_baseline_ready": true,
+  "dario_archived": 7,
+  "dario_destinations_verified": 2,
+  "live_delivery_verified": false
+}
