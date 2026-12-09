@@ -1,0 +1,46 @@
+{
+  "result": "PASS",
+  "dashboard": {
+    "app_version": "4.15.0",
+    "git_commit": "c15f210cb3d2cccad4bce2d1dec356b014437dd1",
+    "build_time": "2026-12-09T17:15:15Z",
+    "environment": "production",
+    "api_version": "v1"
+  },
+  "research_contract": "selection-research-v1",
+  "as_of": "2026-12-10",
+  "coverage": {
+    "short": {
+      "batches": 4,
+      "rows": 19,
+      "next_before": "2026-12-04"
+    },
+    "swing": {
+      "batches": 4,
+      "rows": 12,
+      "next_before": "2026-12-06"
+    },
+    "stage-high": {
+      "batches": 4,
+      "rows": 162,
+      "next_before": "2026-12-04"
+    },
+    "low-stability": {
+      "batches": 4,
+      "rows": 7,
+      "next_before": "2026-12-04"
+    },
+    "rebound": {
+      "batches": 4,
+      "rows": 80,
+      "next_before": "2026-12-04"
+    }
+  },
+  "analysis_service": {
+    "name": "stock-analyzer",
+    "status": "正常",
+    "service_version": "6.40.0",
+    "contract_version": "investment-dashboard-watchlist-v1",
+    "last_success_at": "2026-12-10T01:21:53.855053+08:00"
+  }
+}
