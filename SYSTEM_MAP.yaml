@@ -179,6 +179,19 @@ dependencies:
       - changes/CHG-20261203-004.md
     status: verified
 
+  - id: market-news-official-ai-delivery-api
+    provider: marketNewsFeed
+    consumer: investment-research-dashboard
+    type: runtime_contract
+    interface: GET /api/integrations/investment-dashboard/official-ai-delivery (Bearer; investment-dashboard-official-ai-delivery-v1)
+    compatibility: additive read-only archive with channel aggregation and snapshot pagination
+    release_dependency: required_when_dashboard_official_delivery_is_released
+    evidence:
+      - marketNewsFeed/src/official_ai_posts/archive.py
+      - investment-research-dashboard/backend/app/ai_workspace_reads.py
+      - changes/CHG-20261209-002.md
+    status: needs_target_verification
+
   - id: market-news-dashboard-notification
     provider: marketNewsFeed
     consumer: investment-research-dashboard
@@ -296,6 +309,15 @@ contracts:
       - changes/CHG-20261208-007.md
       - releases/evidence/REL-20261208-003/production-readback.json
       - releases/evidence/REL-20261208-004/production-readback.json
+  investment-dashboard-official-ai-delivery-v1:
+    provider: marketNewsFeed
+    consumers:
+      - investment-research-dashboard
+    version_kind: contract_version
+    interface: GET /api/integrations/investment-dashboard/official-ai-delivery
+    status: needs_target_verification
+    evidence:
+      - changes/CHG-20261209-002.md
   investment-dashboard-x-watch-v1:
     provider: marketNewsFeed
     consumers:
