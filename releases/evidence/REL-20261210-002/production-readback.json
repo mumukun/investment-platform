@@ -1,0 +1,1 @@
+{"result": "PASS", "dashboard_version": "4.16.0", "dashboard_build_time": "2026-12-10T09:18:55Z", "holdings_migration": "ab1210040001", "global_board": {"items": 27, "events": 19, "bilingual": 7, "status": true}, "holding_contract": {"trade_date": "2026-12-10", "items": 1, "issue": false}, "holding_roster_read": true}
