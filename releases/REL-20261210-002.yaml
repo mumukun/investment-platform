@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "template": false,
+  "generated_by": "image_release.py",
+  "release_id": "REL-20261210-002",
+  "status": "RELEASED",
+  "changes": [
+    "CHG-20261210-004",
+    "CHG-20261210-005",
+    "CHG-20261210-006"
+  ],
+  "release_order": [
+    "stock-analyzer",
+    "investment-research-dashboard"
+  ],
+  "repositories": [
+    {
+      "repository": "stock-analyzer",
+      "tag": "v6.41.0",
+      "commit_sha": "4aef988e5ddabb2fdd6667feb576677bee2c8de2",
+      "planned_version": "6.41.0",
+      "artifact_model": "CI_BUILD_ONCE",
+      "artifact": {
+        "app": "ghcr.io/mumukun/stock-analyzer@sha256:5339d28d3b3c57a26784dd20ca1c4ed140291ac2b8acffd93a8134c696012258"
+      },
+      "artifact_id": {
+        "app": "sha256:61975cf1945d9f543db6de6899a52305019cb2913ae3185195cdc871b5783b34"
+      },
+      "rollback": {
+        "tag": "v6.40.0",
+        "version": "6.40.0",
+        "commit_sha": "8cb60831f7c555a8d1778d6af3c2b92605c13cba",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:529b1d0a410893018dea8bc9722233342fb579942746da232c5108c1e3138ed5"
+        },
+        "image_ids": {
+          "app": "sha256:0c1fd5bf520a64dcee84ad9a73c61cbc3ca8dc0c929bcae89b70d62903161e76"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        }
+      },
+      "artifact_verification_basis": "receipt.image_ids",
+      "ci_evidence": {
+        "quality": {
+          "status": "PASS",
+          "commit_sha": "4aef988e5ddabb2fdd6667feb576677bee2c8de2",
+          "run_id": "48513976017"
+        },
+        "image_smoke": {
+          "status": "PASS",
+          "scope": "isolated-fixture",
+          "images": {
+            "app": "ghcr.io/mumukun/stock-analyzer@sha256:5339d28d3b3c57a26784dd20ca1c4ed140291ac2b8acffd93a8134c696012258"
+          }
+        },
+        "candidate_run_id": "48515117504"
+      },
+      "pull_request": "https://github.com/mumukun/stock-analyzer/pull/135"
+    },
+    {
+      "repository": "investment-research-dashboard",
+      "tag": "v4.16.0",
+      "commit_sha": "a2e86e84c57dcfa934e95e1646274edf3240391c",
+      "planned_version": "4.16.0",
+      "artifact_model": "CI_BUILD_ONCE",
+      "artifact": {
+        "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:b0998839652b043a155056a9cf39cfd2ff10d1c9f9227015c0f085323dd9be06",
+        "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:7671d3a834d743a051fb76a9f03a334cc1fc602f6b096b2ea2563c78ce0fe2f3"
+      },
+      "artifact_id": {
+        "api": "sha256:6e2f9da21f6325161a3ea2dfa76742b173fa9fa7f2f3c29d235018a761417564",
+        "web": "sha256:093206f09ff72c45b706176b1ce83db37eeca935e75e738fcea397d0755afb63"
+      },
+      "rollback": {
+        "tag": "v4.15.0",
+        "version": "4.15.0",
+        "commit_sha": "c15f210cb3d2cccad4bce2d1dec356b014437dd1",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:4a2c3b87b9b5ecde7bc0ed5f66963465f0088ffde692f13d012fd31ff46bec41",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:798725f888720b7c2ad5b2b548706be4a5c645d9ae087bfb9af3d71be8cd5a7f"
+        },
+        "image_ids": {
+          "api": "sha256:cba4bb495dfee1b4118b4c94c8ea5c1322cf93356f43c5a057391ec63e467720",
+          "web": "sha256:a6b034c9e6bc7e4efee337ef135b7f3ebf8aa6389e6b5e71b3bcf6206ec5bf3d"
+        }
+      },
+      "artifact_verification_basis": "receipt.image_ids",
+      "ci_evidence": {
+        "quality": {
+          "status": "PASS",
+          "commit_sha": "a2e86e84c57dcfa934e95e1646274edf3240391c",
+          "run_id": "48512191121"
+        },
+        "image_smoke": {
+          "status": "PASS",
+          "scope": "isolated-fixture",
+          "images": {
+            "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:b0998839652b043a155056a9cf39cfd2ff10d1c9f9227015c0f085323dd9be06",
+            "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:7671d3a834d743a051fb76a9f03a334cc1fc602f6b096b2ea2563c78ce0fe2f3"
+          }
+        },
+        "candidate_run_id": "48513229488"
+      },
+      "pull_request": "https://github.com/mumukun/investment-research-dashboard/pull/115"
+    }
+  ],
+  "deployment_receipts": [
+    "releases/evidence/REL-20261210-002/deployment-receipt.json"
+  ],
+  "deployment": {
+    "environment": "Production",
+    "status": "RELEASED",
+    "completed_at": "2026-12-10T09:36:21.864646+00:00",
+    "first_verified_available_at": {
+      "stock-analyzer": "2026-12-10T09:35:10.032113+00:00",
+      "investment-research-dashboard": "2026-12-10T09:36:21.790340+00:00"
+    }
+  },
+  "verification": {
+    "status": "DEPLOYMENT_SMOKE_PASS",
+    "functional_readback": "releases/evidence/REL-20261210-002/production-readback.json",
+    "limitations": [
+      "盘中全市场五分钟线到达延迟、持仓桌面送达和 NAS CPU 降幅需在真实交易时段观察。",
+      "外部持仓 Webhook 无现有配置。Kun Harness 的通用凭证未扩权，独立身份尚待绑定。"
+    ]
+  }
+}
