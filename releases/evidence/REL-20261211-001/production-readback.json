@@ -1,0 +1,50 @@
+{
+  "result": "PASS",
+  "dashboard_version": {
+    "app_version": "4.17.0",
+    "git_commit": "7186a0ad14cd5a27f35cffd653d66ea9144190d2",
+    "build_time": "2026-12-10T15:54:19Z",
+    "environment": "production",
+    "api_version": "v1"
+  },
+  "ledger_reconciled_2026_12_10": {
+    "short": {
+      "booked": 133,
+      "pending": 0,
+      "state": "reconciled"
+    },
+    "swing": {
+      "booked": 24,
+      "pending": 0,
+      "state": "reconciled"
+    },
+    "stage-high": {
+      "booked": 70,
+      "pending": 0,
+      "state": "reconciled"
+    },
+    "low-stability": {
+      "booked": 0,
+      "pending": 0,
+      "state": "reconciled"
+    },
+    "rebound": {
+      "booked": 19,
+      "pending": 0,
+      "state": "reconciled"
+    }
+  },
+  "watchlist_simulation": {
+    "contract": "investment-dashboard-watchlist-simulation-v1",
+    "coverage_start": "2026-12-11",
+    "requested_date": "2026-12-11",
+    "strategies": [
+      "short",
+      "swing",
+      "rebound",
+      "stage-high",
+      "low-stability"
+    ],
+    "total": 0
+  }
+}

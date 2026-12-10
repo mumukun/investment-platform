@@ -1,0 +1,177 @@
+{
+  "schema_version": "image-release-v1",
+  "release_id": "REL-20261211-001",
+  "environment": "Production",
+  "status": "READY_FOR_FORMAL_RELEASE",
+  "authorization": {
+    "status": "FORMAL",
+    "evidence": "用户要求梳理项目未上线需求并将符合条件的需求全部上线。"
+  },
+  "changes": [
+    "CHG-20261210-007"
+  ],
+  "release_order": [
+    "stock-analyzer",
+    "investment-research-dashboard"
+  ],
+  "transport": {
+    "mode": "registry"
+  },
+  "scope_review": {
+    "excluded_repositories": {
+      "marketNewsFeed": "生产 v3.6.0 与当前主分支匹配，无待上线代码。"
+    },
+    "excluded_changes": {
+      "2026-12-10 历史数据补记": "短线 122 笔已补记。生产五模块对账各为 133、24、70、0、19，均已核验；本批不执行历史改写。",
+      "较早工作树残留": "对应功能已有生产回执。保留较早基线上的本地变更，避免覆盖现行实现。",
+      "治理文档": "仅收尾归档，无生产镜像。"
+    }
+  },
+  "repositories": [
+    {
+      "candidate": {
+        "schema_version": "candidate-v2",
+        "repository": "stock-analyzer",
+        "commit_sha": "8f8c12287235ac1f7508da6cef2506fcadf043ca",
+        "version": "6.42.0",
+        "platform": "linux/amd64",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:0c4e1f35c7c2337de8227708dd4c2843958bf0f55faf2a7f497876a6e7fba83e"
+        },
+        "image_ids": {
+          "app": "sha256:ce5728969fb08f2f52ec855211a70bb74f559d74c21d9faceeecede43a7787d2"
+        },
+        "build_args": {},
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "8f8c12287235ac1f7508da6cef2506fcadf043ca",
+            "run_id": "48585238751"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "app": "ghcr.io/mumukun/stock-analyzer@sha256:0c4e1f35c7c2337de8227708dd4c2843958bf0f55faf2a7f497876a6e7fba83e"
+            }
+          },
+          "candidate_run_id": "48586818698"
+        }
+      },
+      "tag": "v6.42.0",
+      "dependencies": [],
+      "expected_production": {
+        "tag": "v6.41.0",
+        "commit_sha": "4aef988e5ddabb2fdd6667feb576677bee2c8de2",
+        "image_ids": {
+          "stock-api": "sha256:61975cf1945d9f543db6de6899a52305019cb2913ae3185195cdc871b5783b34",
+          "stock-watch": "sha256:61975cf1945d9f543db6de6899a52305019cb2913ae3185195cdc871b5783b34",
+          "stock-data": "sha256:61975cf1945d9f543db6de6899a52305019cb2913ae3185195cdc871b5783b34"
+        }
+      },
+      "rollback": {
+        "tag": "v6.41.0",
+        "version": "6.41.0",
+        "commit_sha": "4aef988e5ddabb2fdd6667feb576677bee2c8de2",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:5339d28d3b3c57a26784dd20ca1c4ed140291ac2b8acffd93a8134c696012258"
+        },
+        "image_ids": {
+          "app": "sha256:61975cf1945d9f543db6de6899a52305019cb2913ae3185195cdc871b5783b34"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        }
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "additive",
+        "rollback_compatible": true,
+        "reason": "仅兼容新增自选名单变更与基线记录，保留五模块现有账本和历史记录。",
+        "evidence": "CHG-20261210-007 隔离 PostgreSQL、契约及界面回归。"
+      }
+    },
+    {
+      "candidate": {
+        "schema_version": "candidate-v1",
+        "repository": "investment-research-dashboard",
+        "commit_sha": "7186a0ad14cd5a27f35cffd653d66ea9144190d2",
+        "version": "4.17.0",
+        "platform": "linux/amd64",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:d34432ea2aaa2ee6b2740d1dfd481d33f38ea8d7b89f29451b7faef903262dbc",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:f29925f78c714cdbff81ffc6587a36f0c85ae2ef206bc6eac121897b894a58b6"
+        },
+        "image_ids": {
+          "api": "sha256:2c40e7263052f409e523d899373c9e5300ebca8ee1c6e9f4d00dff33ee877c75",
+          "web": "sha256:a2fbd74dd166392509f5bac20ad8a04fa379c986e1d46e2deda02f3345733ad4"
+        },
+        "build_args": {
+          "VITE_LIMIT_UP_LADDER_ENABLED": "true",
+          "VITE_PRO_KLINE_ENABLED": "true",
+          "VITE_MARKET_STRUCTURE_ENABLED": "true"
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "7186a0ad14cd5a27f35cffd653d66ea9144190d2",
+            "run_id": "48584612358"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:d34432ea2aaa2ee6b2740d1dfd481d33f38ea8d7b89f29451b7faef903262dbc",
+              "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:f29925f78c714cdbff81ffc6587a36f0c85ae2ef206bc6eac121897b894a58b6"
+            }
+          },
+          "candidate_run_id": "48585915832"
+        }
+      },
+      "tag": "v4.17.0",
+      "dependencies": [
+        "stock-analyzer"
+      ],
+      "expected_production": {
+        "tag": "v4.16.0",
+        "commit_sha": "a2e86e84c57dcfa934e95e1646274edf3240391c",
+        "image_ids": {
+          "api": "sha256:6e2f9da21f6325161a3ea2dfa76742b173fa9fa7f2f3c29d235018a761417564",
+          "web": "sha256:093206f09ff72c45b706176b1ce83db37eeca935e75e738fcea397d0755afb63"
+        },
+        "build_time": "2026-12-10T09:18:55Z"
+      },
+      "rollback": {
+        "tag": "v4.16.0",
+        "version": "4.16.0",
+        "commit_sha": "a2e86e84c57dcfa934e95e1646274edf3240391c",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:b0998839652b043a155056a9cf39cfd2ff10d1c9f9227015c0f085323dd9be06",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:7671d3a834d743a051fb76a9f03a334cc1fc602f6b096b2ea2563c78ce0fe2f3"
+        },
+        "image_ids": {
+          "api": "sha256:6e2f9da21f6325161a3ea2dfa76742b173fa9fa7f2f3c29d235018a761417564",
+          "web": "sha256:093206f09ff72c45b706176b1ce83db37eeca935e75e738fcea397d0755afb63"
+        }
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "none",
+        "rollback_compatible": true,
+        "reason": "兼容新增只读接口与界面，不变更既有数据库写入。",
+        "evidence": "CHG-20261210-007 隔离 PostgreSQL、契约及界面回归。"
+      }
+    }
+  ]
+}
