@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "template": false,
+  "generated_by": "image_release.py",
+  "release_id": "REL-20261211-003",
+  "status": "RELEASED",
+  "changes": [
+    "CHG-20261211-002"
+  ],
+  "release_order": [
+    "stock-analyzer"
+  ],
+  "repositories": [
+    {
+      "repository": "stock-analyzer",
+      "tag": "v6.44.0",
+      "commit_sha": "a11206a2ea8cd3956124556a8625dd0720263b8a",
+      "planned_version": "6.44.0",
+      "artifact_model": "CI_BUILD_ONCE",
+      "artifact": {
+        "app": "ghcr.io/mumukun/stock-analyzer@sha256:91382f7f414e9e4320f68848dba57be29b63f51d15733109ec9bcd30da6c9174"
+      },
+      "artifact_id": {
+        "app": "sha256:eb0a5e21fe3460898dfa31b72d864ff2d88b2d1b8e1409af5e74328d89aaf7d6"
+      },
+      "rollback": {
+        "version": "6.43.0",
+        "commit_sha": "29f01e5b4bf028cb6202a0210c7557eda37e2bec",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:76c1c9f42b7851805ea7cbe06043e0bb4c7abc1b44778fffdc1770db5131c8a0"
+        },
+        "image_ids": {
+          "app": "sha256:f758af9286dff7aa082d5cb8b676488a9433db7935ccf44b75cc187a5077d361"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        },
+        "tag": "v6.43.0"
+      },
+      "artifact_verification_basis": "resume_verify PASS for frozen identity",
+      "ci_evidence": {
+        "quality": {
+          "status": "PASS",
+          "commit_sha": "a11206a2ea8cd3956124556a8625dd0720263b8a",
+          "run_id": "48772690251"
+        },
+        "image_smoke": {
+          "status": "PASS",
+          "scope": "isolated-fixture",
+          "images": {
+            "app": "ghcr.io/mumukun/stock-analyzer@sha256:91382f7f414e9e4320f68848dba57be29b63f51d15733109ec9bcd30da6c9174"
+          }
+        },
+        "candidate_run_id": "48774299440"
+      }
+    }
+  ],
+  "deployment_receipts": [
+    "releases/evidence/REL-20261211-003/deployment-receipt.json"
+  ],
+  "deployment": {
+    "environment": "Production",
+    "status": "RELEASED",
+    "completed_at": "2026-12-11T14:54:24.099578+00:00",
+    "started_at": "2026-12-11T13:16:41.952074+00:00",
+    "first_verified_available_at": {
+      "stock-analyzer": "2026-12-11T14:54:23.965737+00:00"
+    },
+    "storage_activation_completed_at": "2026-12-11T14:56:24.494651+00:00"
+  },
+  "verification": {
+    "status": "DEPLOYMENT_SMOKE_PASS",
+    "functional_readback": "releases/evidence/REL-20261211-003/production-readback.json",
+    "storage_activation_status": "PASS",
+    "backup_timeout_fix_sha256": "7f9f6ebe5497101b6e45c107ea1b8a6a23ef30c05d7b5b56350ac6f4926f17c8"
+  }
+}

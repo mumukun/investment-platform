@@ -1,0 +1,112 @@
+{
+  "schema_version": "image-release-v1",
+  "release_id": "REL-20261211-003",
+  "environment": "Production",
+  "status": "READY_FOR_FORMAL_RELEASE",
+  "authorization": {
+    "status": "FORMAL",
+    "evidence": "用户明确授权「正式上线」。按已冻结的 Stock Analyzer v6.44.0 执行。"
+  },
+  "changes": [
+    "CHG-20261211-002"
+  ],
+  "release_order": [
+    "stock-analyzer"
+  ],
+  "transport": {
+    "mode": "registry"
+  },
+  "scope_review": {
+    "included": [
+      "波段历史去重和按日复盘",
+      "席位历史披露去重",
+      "分钟及板块按日归档",
+      "存储观察和同窗口启用控制"
+    ],
+    "excluded_repositories": {
+      "investment-research-dashboard": "看板独立容量监测已随 REL-20261211-002 发布。",
+      "marketNewsFeed": "与本 Change 无代码或接口依赖变化。"
+    },
+    "target_verification": "DS920plus 只读预检通过。stock-api、stock-watch、stock-data 正常运行，Tag v6.43.0、SHA 与镜像 ID 对应 REL-20261211-002，原镜像留存。例行备份 2026-12-11 01:00:03 +08:00 的 PostgreSQL 目录可读，正式切换仍须创建切换时点的可读全备。",
+    "maintenance": "同一窗口先以 observe 部署并验证三个新版服务，确认切换时点可读备份和一日波段及一个席位的样本，再用同一固定镜像和受控发布锁重建为 full，核对运行身份、健康与历史。现有发布器同计划重跑仅复核，启用步骤需由获准的 NAS 执行方使用固定覆盖文件与同一锁执行。",
+    "data_recovery": "保留原镜像作为启用新格式前的应用回滚点。full 开始后保留新版读取能力，暂停清理时使用 compact，按批核对备份、归档与历史。",
+    "compose_readback": "离线渲染确认 observe 与 full 的三个容器都使用相同 v6.44.0 候选 digest 且 pull_policy=never。",
+    "activation_execution": "发布窗口的 full 切换由 NAS 管理员在平台发布锁下执行。三项服务使用现有执行计划的 digest 覆盖配置、--no-build 和 --pull never 重建后，各自核对 Image ID、模式及健康，再核对波段与席位历史。现有免密发布器可部署与复核，已完成同计划重复 deploy 仅复核。"
+  },
+  "repositories": [
+    {
+      "candidate": {
+        "schema_version": "candidate-v2",
+        "repository": "stock-analyzer",
+        "commit_sha": "a11206a2ea8cd3956124556a8625dd0720263b8a",
+        "version": "6.44.0",
+        "platform": "linux/amd64",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:91382f7f414e9e4320f68848dba57be29b63f51d15733109ec9bcd30da6c9174"
+        },
+        "image_ids": {
+          "app": "sha256:eb0a5e21fe3460898dfa31b72d864ff2d88b2d1b8e1409af5e74328d89aaf7d6"
+        },
+        "build_args": {},
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "a11206a2ea8cd3956124556a8625dd0720263b8a",
+            "run_id": "48772690251"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "app": "ghcr.io/mumukun/stock-analyzer@sha256:91382f7f414e9e4320f68848dba57be29b63f51d15733109ec9bcd30da6c9174"
+            }
+          },
+          "candidate_run_id": "48774299440"
+        }
+      },
+      "tag": "v6.44.0",
+      "dependencies": [],
+      "expected_production": {
+        "tag": "v6.43.0",
+        "commit_sha": "29f01e5b4bf028cb6202a0210c7557eda37e2bec",
+        "image_ids": {
+          "stock-api": "sha256:f758af9286dff7aa082d5cb8b676488a9433db7935ccf44b75cc187a5077d361",
+          "stock-watch": "sha256:f758af9286dff7aa082d5cb8b676488a9433db7935ccf44b75cc187a5077d361",
+          "stock-data": "sha256:f758af9286dff7aa082d5cb8b676488a9433db7935ccf44b75cc187a5077d361"
+        }
+      },
+      "rollback": {
+        "version": "6.43.0",
+        "commit_sha": "29f01e5b4bf028cb6202a0210c7557eda37e2bec",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:76c1c9f42b7851805ea7cbe06043e0bb4c7abc1b44778fffdc1770db5131c8a0"
+        },
+        "image_ids": {
+          "app": "sha256:f758af9286dff7aa082d5cb8b676488a9433db7935ccf44b75cc187a5077d361"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        },
+        "tag": "v6.43.0"
+      },
+      "database_backup": {
+        "mode": "full",
+        "data_impact": "destructive",
+        "rollback_compatible": false,
+        "reason": "同一窗口内开启历史去重和归档清理。存量引用改写及验后清理覆盖多张波段、席位和行情表。",
+        "evidence": "CHG-20261211-002：同库双格式回读、现有留存继续运行、归档回读与源行删除压力验证。"
+      }
+    }
+  ]
+}
