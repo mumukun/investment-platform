@@ -1,0 +1,40 @@
+{
+  "result": "PASS",
+  "release_id": "REL-20261211-003",
+  "checked_at": "2026-12-11T14:57:54.794746+00:00",
+  "stock_version": "6.44.0",
+  "commit_sha": "a11206a2ea8cd3956124556a8625dd0720263b8a",
+  "running_image_ids": {
+    "stock-api": "sha256:eb0a5e21fe3460898dfa31b72d864ff2d88b2d1b8e1409af5e74328d89aaf7d6",
+    "stock-watch": "sha256:eb0a5e21fe3460898dfa31b72d864ff2d88b2d1b8e1409af5e74328d89aaf7d6",
+    "stock-data": "sha256:eb0a5e21fe3460898dfa31b72d864ff2d88b2d1b8e1409af5e74328d89aaf7d6"
+  },
+  "storage_mode": "full",
+  "activation": {
+    "status": "PASS",
+    "started_at": "2026-12-11T14:55:50.518507+00:00",
+    "completed_at": "2026-12-11T14:56:24.494651+00:00",
+    "mode": "full",
+    "image_id": "sha256:eb0a5e21fe3460898dfa31b72d864ff2d88b2d1b8e1409af5e74328d89aaf7d6"
+  },
+  "history": {
+    "match_before_after": true,
+    "swing": {
+      "date": "2026-12-10",
+      "items": 364,
+      "sha256": "31005c7d0c7e1a46e1ca6b60aba985d62a7f4a05aa2164dd0ca6a7d87f75a33e"
+    },
+    "seat": {
+      "source_date": "2026-12-11",
+      "items": 219,
+      "sha256": "453b08cb2bb3665657a62e5ab1f70ebe63e4f947baa0ba5e89adffabd59d3d6d"
+    }
+  },
+  "first_verified_available_at": "2026-12-11T14:54:23.965737+00:00",
+  "backup": {
+    "status": "PASS",
+    "size": 8257297924,
+    "sha256": "fd8106c33d8b72a94a895e745e009494050ef45e5ed347edb83d4d482759ceaa"
+  },
+  "installed_release_runner_sha256": "7f9f6ebe5497101b6e45c107ea1b8a6a23ef30c05d7b5b56350ac6f4926f17c8"
+}
