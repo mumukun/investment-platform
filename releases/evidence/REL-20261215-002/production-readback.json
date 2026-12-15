@@ -1,0 +1,11 @@
+{
+  "deployment_smoke": "PASS",
+  "tag": "v3.6.1",
+  "observed_until": "2026-12-15T08:58:30+08:00",
+  "log_counters": {
+    "ssl_eof": 0,
+    "feishu_230002": 14
+  },
+  "limitations": "Short passive observation. Feishu destination errors remain. No test message sent.",
+  "feishu_target_configuration": "AI_AUTHORITY_FEISHU_CHAT_ID"
+}

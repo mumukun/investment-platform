@@ -1,0 +1,29 @@
+{
+  "receipt": {
+    "release_id": "REL-20261215-002",
+    "repository": "marketNewsFeed",
+    "artifact_model": "SOURCE_TAG_BUILD",
+    "tag": "v3.6.1",
+    "commit_sha": "de1b05fd718e063500c2dbfa64af51aad0100639",
+    "status": "PASS",
+    "stage": "verify",
+    "previous": {
+      "tag": "v3.6.0",
+      "commit_sha": "1e6f59128ccb38eec7a98bfdc572e41e4fdf8ada",
+      "image_id": "sha256:8f2981d5ff4f7f94b3fdb893ce0ba2e160e8718c1586cafe1f2bb23fa7dbd096"
+    },
+    "started_at": "2026-12-15T00:52:40.104450+00:00",
+    "backup": {
+      "status": "SKIPPED",
+      "policy": {
+        "mode": "skip",
+        "data_impact": "none",
+        "rollback_compatible": true,
+        "reason": "无数据库迁移、历史数据覆盖和删除。兼容现有表结构。专项恢复使用既有采集入口。",
+        "evidence": "CHG-20261214-001 定向及隔离验证"
+      }
+    },
+    "image_id": "sha256:b4df01bc6df5b09c95083940d33b1385e25f519c65ae0df7011dfb1bd0563654",
+    "completed_at": "2026-12-15T00:53:11.713943+00:00"
+  }
+}
