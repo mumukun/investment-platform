@@ -1,0 +1,136 @@
+{
+  "version": "6.44.2",
+  "collection": [
+    {
+      "dataset": "cn-daily",
+      "scope_key": "all",
+      "source": "configured",
+      "status": "ready",
+      "expected_count": null,
+      "ready_count": null,
+      "data_time": null,
+      "data_date": null,
+      "checked_at": "2026-12-15 03:01:05.099112+08:00"
+    },
+    {
+      "dataset": "cn-quotes",
+      "scope_key": "all",
+      "source": "configured",
+      "status": "ready",
+      "expected_count": 5583,
+      "ready_count": 5583,
+      "data_time": "2026-12-15 09:14:06+08:00",
+      "data_date": "2026-12-15",
+      "checked_at": "2026-12-15 09:14:11.434923+08:00"
+    },
+    {
+      "dataset": "etf-minutes",
+      "scope_key": "all",
+      "source": "configured",
+      "status": "partial",
+      "expected_count": 21,
+      "ready_count": 0,
+      "data_time": null,
+      "data_date": "2026-12-14",
+      "checked_at": "2026-12-14 15:05:05.618151+08:00"
+    },
+    {
+      "dataset": "reference",
+      "scope_key": "all",
+      "source": "configured",
+      "status": "ready",
+      "expected_count": null,
+      "ready_count": null,
+      "data_time": null,
+      "data_date": "2026-12-14",
+      "checked_at": "2026-12-15 09:13:21.621627+08:00"
+    },
+    {
+      "dataset": "reference",
+      "scope_key": "calendar",
+      "source": "sina-calendar",
+      "status": "ready",
+      "expected_count": null,
+      "ready_count": null,
+      "data_time": null,
+      "data_date": "2026-12-15",
+      "checked_at": "2026-12-15 09:13:21.621627+08:00"
+    },
+    {
+      "dataset": "reference",
+      "scope_key": "directory",
+      "source": "AkShare交易所证券列表",
+      "status": "ready",
+      "expected_count": null,
+      "ready_count": null,
+      "data_time": null,
+      "data_date": "2026-12-14",
+      "checked_at": "2026-12-15 09:13:21.621627+08:00"
+    },
+    {
+      "dataset": "reference",
+      "scope_key": "directory",
+      "source": "configured",
+      "status": "ready",
+      "expected_count": null,
+      "ready_count": null,
+      "data_time": null,
+      "data_date": "2026-12-14",
+      "checked_at": "2026-12-15 09:13:21.621627+08:00"
+    }
+  ],
+  "dashboard": {
+    "app_version": "4.18.2",
+    "git_commit": "78308e6439e07f55de5ae9afff3fb923f8a5196d",
+    "build_time": "2026-12-15T01:01:27Z",
+    "environment": "production",
+    "api_version": "v1"
+  },
+  "fund_flow": {
+    "industry_count": 48,
+    "date": "2026-12-14",
+    "coverage": 48,
+    "source": "sina"
+  },
+  "container_proxy_readback": {
+    "stock-api": {
+      "inherited_proxy_empty": true,
+      "explicit_proxy_configured": true
+    },
+    "stock-data": {
+      "inherited_proxy_empty": true,
+      "explicit_proxy_configured": true
+    },
+    "stock-watch": {
+      "inherited_proxy_empty": true,
+      "explicit_proxy_configured": true
+    }
+  },
+  "collection_counts": [
+    {
+      "dataset": "cn-daily",
+      "status": "partial",
+      "count": 1
+    },
+    {
+      "dataset": "cn-daily",
+      "status": "ready",
+      "count": 5590
+    },
+    {
+      "dataset": "cn-quotes",
+      "status": "ready",
+      "count": 3
+    },
+    {
+      "dataset": "etf-minutes",
+      "status": "partial",
+      "count": 1
+    },
+    {
+      "dataset": "reference",
+      "status": "ready",
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "image-release-v1",
+  "release_id": "REL-20261215-002",
+  "environment": "Production",
+  "status": "READY_FOR_FORMAL_RELEASE",
+  "changes": [
+    "CHG-20261214-001"
+  ],
+  "release_order": [
+    "marketNewsFeed"
+  ],
+  "repositories": [
+    {
+      "repository": "marketNewsFeed",
+      "tag": "v3.6.1",
+      "expected_production": {
+        "tag": "v3.6.0",
+        "commit_sha": "1e6f59128ccb38eec7a98bfdc572e41e4fdf8ada",
+        "image_id": "sha256:8f2981d5ff4f7f94b3fdb893ce0ba2e160e8718c1586cafe1f2bb23fa7dbd096"
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "none",
+        "rollback_compatible": true,
+        "reason": "无数据库迁移、历史数据覆盖和删除。兼容现有表结构。专项恢复使用既有采集入口。",
+        "evidence": "CHG-20261214-001 定向及隔离验证"
+      },
+      "commit_sha": "de1b05fd718e063500c2dbfa64af51aad0100639",
+      "quality": {
+        "status": "PASS",
+        "commit_sha": "de1b05fd718e063500c2dbfa64af51aad0100639",
+        "evidence": "https://github.com/mumukun/marketNewsFeed/actions/runs/49432736190"
+      }
+    }
+  ],
+  "authorization": {
+    "status": "FORMAL",
+    "evidence": "2026-12-15 用户要求「整理未上线的需求，生产环境上线吧」"
+  },
+  "artifact_model": "SOURCE_TAG_BUILD",
+  "rollback": {
+    "tag": "v3.6.0",
+    "commit_sha": "1e6f59128ccb38eec7a98bfdc572e41e4fdf8ada",
+    "image_id": "sha256:8f2981d5ff4f7f94b3fdb893ce0ba2e160e8718c1586cafe1f2bb23fa7dbd096"
+  },
+  "scope_review": {
+    "included": "CHG-20261214-001 对应的业务仓库修复及部署后专项核验。",
+    "excluded": "已上线事项、待确认的选股实验和生产归档索引。"
+  }
+}
