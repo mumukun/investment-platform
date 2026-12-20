@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "template": false,
+  "generated_by": "image_release.py",
+  "release_id": "REL-20261215-002",
+  "status": "RELEASED",
+  "changes": [
+    "CHG-20261214-001"
+  ],
+  "release_order": [
+    "marketNewsFeed"
+  ],
+  "repositories": [
+    {
+      "repository": "marketNewsFeed",
+      "tag": "v3.6.1",
+      "commit_sha": "de1b05fd718e063500c2dbfa64af51aad0100639",
+      "artifact_model": "SOURCE_TAG_BUILD",
+      "artifact_id": "sha256:b4df01bc6df5b09c95083940d33b1385e25f519c65ae0df7011dfb1bd0563654",
+      "rollback": {
+        "tag": "v3.6.0",
+        "commit_sha": "1e6f59128ccb38eec7a98bfdc572e41e4fdf8ada",
+        "image_id": "sha256:8f2981d5ff4f7f94b3fdb893ce0ba2e160e8718c1586cafe1f2bb23fa7dbd096"
+      },
+      "quality": {
+        "status": "PASS",
+        "commit_sha": "de1b05fd718e063500c2dbfa64af51aad0100639",
+        "evidence": "https://github.com/mumukun/marketNewsFeed/actions/runs/49432736190"
+      }
+    }
+  ],
+  "deployment_receipts": [
+    "releases/evidence/REL-20261215-002/deployment-receipt.json"
+  ],
+  "deployment": {
+    "environment": "Production",
+    "status": "RELEASED",
+    "completed_at": "2026-12-15T00:53:11.713943+00:00"
+  },
+  "verification": {
+    "status": "DEPLOYMENT_SMOKE_PASS",
+    "scope_review": {
+      "included": "CHG-20261214-001 对应的业务仓库修复及部署后专项核验。",
+      "excluded": "已上线事项、待确认的选股实验和生产归档索引。"
+    }
+  }
+}
