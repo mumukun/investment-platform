@@ -1,0 +1,36 @@
+{
+  "schema_version": "candidate-v1",
+  "repository": "investment-research-dashboard",
+  "commit_sha": "253146112b2b57dbf522be78565f3caa793b9962",
+  "version": "4.19.0",
+  "platform": "linux/amd64",
+  "images": {
+    "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:f157820e767a50e636e2746aa64f2f7d40d4da7aa63fb34dcc54420f3d7cb3fc",
+    "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:e06769c83114167abf7a79f708737445b7281fafc0304cddb9a6165eb33ddc8f"
+  },
+  "image_ids": {
+    "api": "sha256:0b8b9d1d149563e56ec1f3c8675431c2bf1cdb0e46e3d949c22b2f701ae014c1",
+    "web": "sha256:70af187866d70227d551dc02716174e6a3c10dc085f50f141f8ae098c69b3917"
+  },
+  "build_args": {
+    "VITE_LIMIT_UP_LADDER_ENABLED": "true",
+    "VITE_PRO_KLINE_ENABLED": "true",
+    "VITE_MARKET_STRUCTURE_ENABLED": "true"
+  },
+  "evidence": {
+    "quality": {
+      "status": "PASS",
+      "commit_sha": "253146112b2b57dbf522be78565f3caa793b9962",
+      "run_id": "50596592010"
+    },
+    "image_smoke": {
+      "status": "PASS",
+      "scope": "isolated-fixture",
+      "images": {
+        "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:f157820e767a50e636e2746aa64f2f7d40d4da7aa63fb34dcc54420f3d7cb3fc",
+        "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:e06769c83114167abf7a79f708737445b7281fafc0304cddb9a6165eb33ddc8f"
+      }
+    },
+    "candidate_run_id": "50597097140"
+  }
+}
