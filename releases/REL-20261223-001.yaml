@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "template": false,
+  "generated_by": "image_release.py",
+  "release_id": "REL-20261223-001",
+  "status": "FAILED",
+  "changes": [
+    "CHG-20261221-001",
+    "CHG-20261222-001",
+    "CHG-20261223-001",
+    "CHG-20261223-002"
+  ],
+  "release_order": [
+    "stock-analyzer",
+    "investment-research-dashboard"
+  ],
+  "repositories": [
+    {
+      "repository": "stock-analyzer",
+      "tag": "v6.46.0",
+      "commit_sha": "ada42966260dd3fe11008ba8fde03dd9ba1e168a",
+      "planned_version": "6.46.0",
+      "artifact_model": "CI_BUILD_ONCE",
+      "artifact": {
+        "app": "ghcr.io/mumukun/stock-analyzer@sha256:c159d3fbddc6baf3a6858cb6d5fde9520d8bc93fea83fd510acef08b58fc192d"
+      },
+      "artifact_id": {
+        "app": "sha256:4cdd16782e8e19b54cf73e8bf66f3b3f1f3e9f9e7eb01aef8f4e5f069558356e"
+      },
+      "rollback": {
+        "tag": "v6.45.0",
+        "commit_sha": "41ac99a7d6fd489fab4057eced722fcc73b363f6",
+        "version": "6.45.0",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:c99e05f087de98532f222696f6b5f3dbbec6067aae055d2c56aac1a71efb819f"
+        },
+        "image_ids": {
+          "app": "sha256:4057a142074ac82fd4cc8607c070bdb724e2cf05de5926e041ff1ed701112a7f"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        }
+      },
+      "artifact_verification_basis": "receipt.image_ids",
+      "ci_evidence": {
+        "quality": {
+          "status": "PASS",
+          "commit_sha": "ada42966260dd3fe11008ba8fde03dd9ba1e168a",
+          "run_id": "51365829395"
+        },
+        "image_smoke": {
+          "status": "PASS",
+          "scope": "isolated-fixture",
+          "images": {
+            "app": "ghcr.io/mumukun/stock-analyzer@sha256:c159d3fbddc6baf3a6858cb6d5fde9520d8bc93fea83fd510acef08b58fc192d"
+          }
+        },
+        "candidate_run_id": "51368296907"
+      }
+    },
+    {
+      "repository": "investment-research-dashboard",
+      "tag": "v4.20.0",
+      "commit_sha": "eb7e64b62ea5ed33d191d85c6796f7a8288e118f",
+      "planned_version": "4.20.0",
+      "artifact_model": "CI_BUILD_ONCE",
+      "artifact": {
+        "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:80bb65f86eeec50559f1c599c7f210c92a46e50a6448479aedb42eb6b2519481",
+        "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:d44361a7344b84ae6c8f1ef8c4a36d71c92350cf633fd86ced9e49c8731b48c4"
+      },
+      "artifact_id": {
+        "api": "sha256:38a3715ff116fc161a21daefc7ab66e2cedf6ef7c4c00f5764e72be5d1157066",
+        "web": "sha256:f736a1149dbdb7aa288acd7ac23862281610e38b2a12540dc31bb34db39d5f11"
+      },
+      "rollback": {
+        "tag": "v4.19.0",
+        "commit_sha": "253146112b2b57dbf522be78565f3caa793b9962",
+        "version": "4.19.0",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:f157820e767a50e636e2746aa64f2f7d40d4da7aa63fb34dcc54420f3d7cb3fc",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:e06769c83114167abf7a79f708737445b7281fafc0304cddb9a6165eb33ddc8f"
+        },
+        "image_ids": {
+          "api": "sha256:0b8b9d1d149563e56ec1f3c8675431c2bf1cdb0e46e3d949c22b2f701ae014c1",
+          "web": "sha256:70af187866d70227d551dc02716174e6a3c10dc085f50f141f8ae098c69b3917"
+        }
+      },
+      "artifact_verification_basis": "receipt.image_ids",
+      "ci_evidence": {
+        "quality": {
+          "status": "PASS",
+          "commit_sha": "eb7e64b62ea5ed33d191d85c6796f7a8288e118f",
+          "run_id": "51365278168"
+        },
+        "image_smoke": {
+          "status": "PASS",
+          "scope": "isolated-fixture",
+          "images": {
+            "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:80bb65f86eeec50559f1c599c7f210c92a46e50a6448479aedb42eb6b2519481",
+            "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:d44361a7344b84ae6c8f1ef8c4a36d71c92350cf633fd86ced9e49c8731b48c4"
+          }
+        },
+        "candidate_run_id": "51366541057"
+      }
+    }
+  ],
+  "deployment_receipts": [
+    "releases/evidence/REL-20261223-001/first-attempt.json",
+    "releases/evidence/REL-20261223-001/deployment-receipt.json"
+  ],
+  "deployment": {
+    "environment": "Production",
+    "status": "FAILED",
+    "completed_at": "2026-12-23T15:47:03.252966+00:00"
+  },
+  "verification": {
+    "status": "NOT_PASSED",
+    "production_baseline": "生产运行 Image ID 已与上一生产回执比对，三个业务仓库均未切换。",
+    "limitations": [
+      "第一次在上游拉取阶段失败，随后精确镜像直接诊断出现 TLS 握手超时。受限入口使用同一计划恢复，拉取达到 900 秒超时。",
+      "本机没有拉取私有 GHCR 候选的权限，NAS 部署账户不能写入受保护的归档目录。",
+      "种子档案只在本机验证。狗剩在本机准备了 SSH 隧道和独立维护凭证，服务尚未切换，生产 MCP 未验收及配置调度。"
+    ]
+  }
+}

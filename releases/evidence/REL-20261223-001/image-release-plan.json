@@ -1,0 +1,174 @@
+{
+  "schema_version": "image-release-v1",
+  "release_id": "REL-20261223-001",
+  "environment": "Production",
+  "status": "READY_FOR_FORMAL_RELEASE",
+  "authorization": {
+    "status": "FORMAL",
+    "evidence": "用户要求盘点项目未上线需求并本次合批上线，接受上线后安排。"
+  },
+  "changes": [
+    "CHG-20261221-001",
+    "CHG-20261222-001",
+    "CHG-20261223-001",
+    "CHG-20261223-002"
+  ],
+  "release_order": [
+    "stock-analyzer",
+    "investment-research-dashboard"
+  ],
+  "transport": {
+    "mode": "registry"
+  },
+  "scope_review": {
+    "included": "五模块午休、首页与 MCP、选股日期及超跌定稿修复、隐形冠军库与小市值筛选、科技产业链四条国证指数。",
+    "excluded": "资讯服务远端 main 与生产回执 v3.6.1 一致。已发布需求和离线实验排除。全国名单扩充、全市场历史补录后续继续。",
+    "followup": "184 家候选通过授权档案入口初始化。部署后核对独立 MCP 权限和狗剩任务，以及基础数据更新时间和缺失。"
+  },
+  "repositories": [
+    {
+      "tag": "v6.46.0",
+      "dependencies": [],
+      "expected_production": {
+        "tag": "v6.45.0",
+        "commit_sha": "41ac99a7d6fd489fab4057eced722fcc73b363f6",
+        "image_ids": {
+          "stock-api": "sha256:4057a142074ac82fd4cc8607c070bdb724e2cf05de5926e041ff1ed701112a7f",
+          "stock-watch": "sha256:4057a142074ac82fd4cc8607c070bdb724e2cf05de5926e041ff1ed701112a7f",
+          "stock-data": "sha256:4057a142074ac82fd4cc8607c070bdb724e2cf05de5926e041ff1ed701112a7f"
+        }
+      },
+      "rollback": {
+        "tag": "v6.45.0",
+        "commit_sha": "41ac99a7d6fd489fab4057eced722fcc73b363f6",
+        "version": "6.45.0",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:c99e05f087de98532f222696f6b5f3dbbec6067aae055d2c56aac1a71efb819f"
+        },
+        "image_ids": {
+          "app": "sha256:4057a142074ac82fd4cc8607c070bdb724e2cf05de5926e041ff1ed701112a7f"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        }
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "additive",
+        "rollback_compatible": true,
+        "reason": "新增表、可空字段和兼容只读契约，原快照及历史保留。",
+        "evidence": "四项 Change 的本地迁移及功能验证。"
+      },
+      "candidate": {
+        "schema_version": "candidate-v2",
+        "repository": "stock-analyzer",
+        "commit_sha": "ada42966260dd3fe11008ba8fde03dd9ba1e168a",
+        "version": "6.46.0",
+        "platform": "linux/amd64",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:c159d3fbddc6baf3a6858cb6d5fde9520d8bc93fea83fd510acef08b58fc192d"
+        },
+        "image_ids": {
+          "app": "sha256:4cdd16782e8e19b54cf73e8bf66f3b3f1f3e9f9e7eb01aef8f4e5f069558356e"
+        },
+        "build_args": {},
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "ada42966260dd3fe11008ba8fde03dd9ba1e168a",
+            "run_id": "51365829395"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "app": "ghcr.io/mumukun/stock-analyzer@sha256:c159d3fbddc6baf3a6858cb6d5fde9520d8bc93fea83fd510acef08b58fc192d"
+            }
+          },
+          "candidate_run_id": "51368296907"
+        }
+      }
+    },
+    {
+      "tag": "v4.20.0",
+      "dependencies": [
+        "stock-analyzer"
+      ],
+      "expected_production": {
+        "tag": "v4.19.0",
+        "commit_sha": "253146112b2b57dbf522be78565f3caa793b9962",
+        "image_ids": {
+          "api": "sha256:0b8b9d1d149563e56ec1f3c8675431c2bf1cdb0e46e3d949c22b2f701ae014c1",
+          "web": "sha256:70af187866d70227d551dc02716174e6a3c10dc085f50f141f8ae098c69b3917"
+        }
+      },
+      "rollback": {
+        "tag": "v4.19.0",
+        "commit_sha": "253146112b2b57dbf522be78565f3caa793b9962",
+        "version": "4.19.0",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:f157820e767a50e636e2746aa64f2f7d40d4da7aa63fb34dcc54420f3d7cb3fc",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:e06769c83114167abf7a79f708737445b7281fafc0304cddb9a6165eb33ddc8f"
+        },
+        "image_ids": {
+          "api": "sha256:0b8b9d1d149563e56ec1f3c8675431c2bf1cdb0e46e3d949c22b2f701ae014c1",
+          "web": "sha256:70af187866d70227d551dc02716174e6a3c10dc085f50f141f8ae098c69b3917"
+        }
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "none",
+        "rollback_compatible": true,
+        "reason": "新增表、可空字段和兼容只读契约，原快照及历史保留。",
+        "evidence": "四项 Change 的本地迁移及功能验证。"
+      },
+      "candidate": {
+        "schema_version": "candidate-v1",
+        "repository": "investment-research-dashboard",
+        "commit_sha": "eb7e64b62ea5ed33d191d85c6796f7a8288e118f",
+        "version": "4.20.0",
+        "platform": "linux/amd64",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:80bb65f86eeec50559f1c599c7f210c92a46e50a6448479aedb42eb6b2519481",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:d44361a7344b84ae6c8f1ef8c4a36d71c92350cf633fd86ced9e49c8731b48c4"
+        },
+        "image_ids": {
+          "api": "sha256:38a3715ff116fc161a21daefc7ab66e2cedf6ef7c4c00f5764e72be5d1157066",
+          "web": "sha256:f736a1149dbdb7aa288acd7ac23862281610e38b2a12540dc31bb34db39d5f11"
+        },
+        "build_args": {
+          "VITE_LIMIT_UP_LADDER_ENABLED": "true",
+          "VITE_PRO_KLINE_ENABLED": "true",
+          "VITE_MARKET_STRUCTURE_ENABLED": "true"
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "eb7e64b62ea5ed33d191d85c6796f7a8288e118f",
+            "run_id": "51365278168"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:80bb65f86eeec50559f1c599c7f210c92a46e50a6448479aedb42eb6b2519481",
+              "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:d44361a7344b84ae6c8f1ef8c4a36d71c92350cf633fd86ced9e49c8731b48c4"
+            }
+          },
+          "candidate_run_id": "51366541057"
+        }
+      }
+    }
+  ]
+}
