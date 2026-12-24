@@ -1,0 +1,36 @@
+{
+  "schema_version": "candidate-v2",
+  "repository": "stock-analyzer",
+  "commit_sha": "e1c6c7eb33b5569db1b16a55161e13a2de7e52ec",
+  "version": "6.47.0",
+  "platform": "linux/amd64",
+  "images": {
+    "app": "ghcr.io/mumukun/stock-analyzer@sha256:4c9b8a8ae378402920ffc03b4a731687d9f325fb6db81c992b145f443e0e6e39"
+  },
+  "image_ids": {
+    "app": "sha256:64b8e480151f71cba9ba438f521f34a84ba47ad2dbb7b9130fdbed14c60845ab"
+  },
+  "build_args": {},
+  "runtime_services": {
+    "app": [
+      "stock-api",
+      "stock-watch",
+      "stock-data"
+    ]
+  },
+  "evidence": {
+    "quality": {
+      "status": "PASS",
+      "commit_sha": "e1c6c7eb33b5569db1b16a55161e13a2de7e52ec",
+      "run_id": "51611886429"
+    },
+    "image_smoke": {
+      "status": "PASS",
+      "scope": "isolated-fixture",
+      "images": {
+        "app": "ghcr.io/mumukun/stock-analyzer@sha256:4c9b8a8ae378402920ffc03b4a731687d9f325fb6db81c992b145f443e0e6e39"
+      }
+    },
+    "candidate_run_id": "51613286990"
+  }
+}
