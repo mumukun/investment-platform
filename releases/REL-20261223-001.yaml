@@ -3,7 +3,7 @@
   "template": false,
   "generated_by": "image_release.py",
   "release_id": "REL-20261223-001",
-  "status": "FAILED",
+  "status": "RELEASED",
   "changes": [
     "CHG-20261221-001",
     "CHG-20261222-001",
@@ -45,7 +45,7 @@
           ]
         }
       },
-      "artifact_verification_basis": "receipt.image_ids",
+      "artifact_verification_basis": "resume_verify PASS for frozen identity",
       "ci_evidence": {
         "quality": {
           "status": "PASS",
@@ -110,20 +110,29 @@
   ],
   "deployment_receipts": [
     "releases/evidence/REL-20261223-001/first-attempt.json",
-    "releases/evidence/REL-20261223-001/deployment-receipt.json"
+    "releases/evidence/REL-20261223-001/deployment-receipt.json",
+    "releases/evidence/REL-20261223-001/startup-verify-attempt.json",
+    "releases/evidence/REL-20261223-001/deployment-resume-receipt.json"
   ],
   "deployment": {
     "environment": "Production",
-    "status": "FAILED",
-    "completed_at": "2026-12-23T15:47:03.252966+00:00"
+    "status": "RELEASED",
+    "completed_at": "2026-12-24T01:02:28.052075+00:00"
   },
   "verification": {
-    "status": "NOT_PASSED",
-    "production_baseline": "生产运行 Image ID 已与上一生产回执比对，三个业务仓库均未切换。",
+    "status": "DEPLOYMENT_SMOKE_PASS",
+    "production_baseline": "同一候选镜像按上游、看板顺序完成部署，两仓现用镜像已读回。",
+    "feature_readback": [
+      "releases/evidence/REL-20261223-001/champion-seed-readback.json",
+      "releases/evidence/REL-20261223-001/champion-integration-readback.jsonl",
+      "releases/evidence/REL-20261223-001/champion-mcp-readback.json",
+      "releases/evidence/REL-20261223-001/champion-operations-readback.json"
+    ],
     "limitations": [
-      "第一次在上游拉取阶段失败，随后精确镜像直接诊断出现 TLS 握手超时。受限入口使用同一计划恢复，拉取达到 900 秒超时。",
-      "本机没有拉取私有 GHCR 候选的权限，NAS 部署账户不能写入受保护的归档目录。",
-      "种子档案只在本机验证。狗剩在本机准备了 SSH 隧道和独立维护凭证，服务尚未切换，生产 MCP 未验收及配置调度。"
+      "生产库初始化 184 家真实候选，49 家不足 100 亿，均保留候选状态。",
+      "财报独立采集已写入首批。上线读回时，市值快照和政府认定名单等待各自的首个采集窗口。",
+      "本机狗剩已通过私有 Tailscale 读取生产 MCP，并启用只读巡检。客户端审批策略拒绝自动领取，自动回写未启用。",
+      "冻结计划 Dashboard 的 data_impact=none 字段沿用旧计划。实际为兼容新增表，按常规发布策略跳过部署备份。"
     ]
   }
 }

@@ -1,0 +1,29 @@
+{
+  "production_candidates": 184,
+  "small_cap_candidates": 49,
+  "pending_product_evidence": 49,
+  "market_cap_research_dates": [
+    "2026-12-22"
+  ],
+  "discovery_page_count": 0,
+  "source_issues": [
+    "福建省第九批省级制造业单项冠军正式名单未更新",
+    "东莞市第二批市级制造业单项冠军公示未更新",
+    "上海市第七批专精特新小巨人公示未更新",
+    "行情或日历覆盖不完整，仅供查阅"
+  ],
+  "read_only_schedule": {
+    "name": "狗剩 · 隐形冠军只读巡检",
+    "status": "ACTIVE",
+    "time": "工作日 18:30（北京时间，本机 Codex）"
+  },
+  "automatic_writes": {
+    "status": "BLOCKED_BY_CLIENT_APPROVAL",
+    "detail": "领取工具请求审批，本机执行策略为 never；任务仍为待领取。"
+  },
+  "financial_ingestion": {
+    "ready": 96,
+    "latest_success_at": "2026-12-24T09:14:38.073866+08:00",
+    "kind": "新浪合并财报"
+  }
+}
