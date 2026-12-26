@@ -18,6 +18,10 @@ Questions alone create no Change. Omit unrelated or unchanged impact sections. -
 | --- | --- | --- | --- |
 |  |  |  |  |
 
+## MCP 同步
+
+<!-- 业务变化填写页面与只读接口、对应数据集、字段和规则变化、权限边界及摘要/明细验证。排除项说明原因。无业务变更可省略。 -->
+
 ## Tests
 
 <!-- 开发完成前按 docs/development-validation.md 选择功能、受影响集成和性能专项。
