@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "template": false,
+  "generated_by": "image_release.py",
+  "release_id": "REL-20261228-001",
+  "status": "RELEASED",
+  "changes": [
+    "CHG-20261225-001"
+  ],
+  "release_order": [
+    "stock-analyzer",
+    "investment-research-dashboard"
+  ],
+  "repositories": [
+    {
+      "repository": "stock-analyzer",
+      "tag": "v6.48.0",
+      "commit_sha": "7f733a98b36a83641b4d3c862ddd9576efe0928a",
+      "planned_version": "6.48.0",
+      "artifact_model": "CI_BUILD_ONCE",
+      "artifact": {
+        "app": "ghcr.io/mumukun/stock-analyzer@sha256:be43d7587ea4181df066b2d8708031130bf7f5d125af8b28d229836d13a08f59"
+      },
+      "artifact_id": {
+        "app": "sha256:f42649296cda136f9e17f5386a4efc321ae8370a26eb21a314e1e6fb6377816a"
+      },
+      "rollback": {
+        "tag": "v6.47.0",
+        "commit_sha": "e1c6c7eb33b5569db1b16a55161e13a2de7e52ec",
+        "version": "6.47.0",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:4c9b8a8ae378402920ffc03b4a731687d9f325fb6db81c992b145f443e0e6e39"
+        },
+        "image_ids": {
+          "app": "sha256:64b8e480151f71cba9ba438f521f34a84ba47ad2dbb7b9130fdbed14c60845ab"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        }
+      },
+      "artifact_verification_basis": "resume_verify PASS for frozen identity",
+      "ci_evidence": {
+        "quality": {
+          "status": "PASS",
+          "commit_sha": "7f733a98b36a83641b4d3c862ddd9576efe0928a",
+          "run_id": "52135510785"
+        },
+        "image_smoke": {
+          "status": "PASS",
+          "scope": "isolated-fixture",
+          "images": {
+            "app": "ghcr.io/mumukun/stock-analyzer@sha256:be43d7587ea4181df066b2d8708031130bf7f5d125af8b28d229836d13a08f59"
+          }
+        },
+        "candidate_run_id": "52136659247"
+      }
+    },
+    {
+      "repository": "investment-research-dashboard",
+      "tag": "v4.22.0",
+      "commit_sha": "8fa211f139df43f581bf31c97ea52698e96c7fd9",
+      "planned_version": "4.22.0",
+      "artifact_model": "CI_BUILD_ONCE",
+      "artifact": {
+        "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:955818509265e09dc69a67b1638b16342307972be89b3797e46a217c0c432455",
+        "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:44de21d9eeec2481e71b03d5c8c8cf26bdad91b5871c7a430d106c5ed398efd1"
+      },
+      "artifact_id": {
+        "api": "sha256:e6e63dfff1ab272d29b877341a09f2285ce5891fd1d4e448215fd389e70cee9b",
+        "web": "sha256:8f62b0bc3539f195eb05f4622e1f68b43d98d4b03f1bb151d8412d9f236bfbb2"
+      },
+      "rollback": {
+        "tag": "v4.21.0",
+        "commit_sha": "7194b0da7392d1e303bb11694c78a1af2f7f544b",
+        "version": "4.21.0",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:af781fa04c342809504a093e16b922b961499d7ce64ae71d083e6578d0b98204",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:ae7dfeee7ab13a6c1cbacddd5a86863797d2a3b6b3e00bf82aa5891b6b40ba2c"
+        },
+        "image_ids": {
+          "api": "sha256:5ea86f35dd978923f1c2856c92455ae3575d5cb311705cd956f85a42ddae52f0",
+          "web": "sha256:4deb3ef3422a3414e15e4272cd3d20e1fb06bfcdd7a83bae77d63aef13aa1d7e"
+        }
+      },
+      "artifact_verification_basis": "receipt.image_ids",
+      "ci_evidence": {
+        "quality": {
+          "status": "PASS",
+          "commit_sha": "8fa211f139df43f581bf31c97ea52698e96c7fd9",
+          "run_id": "52135475745"
+        },
+        "image_smoke": {
+          "status": "PASS",
+          "scope": "isolated-fixture",
+          "images": {
+            "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:955818509265e09dc69a67b1638b16342307972be89b3797e46a217c0c432455",
+            "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:44de21d9eeec2481e71b03d5c8c8cf26bdad91b5871c7a430d106c5ed398efd1"
+          }
+        },
+        "candidate_run_id": "52136156679"
+      }
+    }
+  ],
+  "deployment_receipts": [
+    "releases/evidence/REL-20261228-001/deployment-receipt.json"
+  ],
+  "deployment": {
+    "environment": "Production",
+    "status": "RELEASED",
+    "completed_at": "2026-12-27T16:28:04.085165+00:00"
+  },
+  "verification": {
+    "status": "DEPLOYMENT_SMOKE_PASS"
+  }
+}
