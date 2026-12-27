@@ -1,0 +1,137 @@
+{
+  "release_id": "REL-20261224-001",
+  "plan_hash": "7743ff2be92da1ee5a86822aa4c76d1d17d1af4f9c3e89ef73f3b0047a39b510",
+  "repositories": {
+    "stock-analyzer": {
+      "backup": {
+        "status": "SKIPPED",
+        "policy": {
+          "mode": "skip",
+          "data_impact": "none",
+          "rollback_compatible": true,
+          "reason": "只变更决策和兼容读取，不迁移表结构，不回填或重算历史。回退先保留兼容看板读取新版记录。",
+          "evidence": "CHG-20261224-001 隔离 PostgreSQL 测试及新旧规则读取。"
+        }
+      },
+      "deployment_started": true,
+      "completed": true,
+      "image_ids": {
+        "stock-api": "sha256:64b8e480151f71cba9ba438f521f34a84ba47ad2dbb7b9130fdbed14c60845ab",
+        "stock-watch": "sha256:64b8e480151f71cba9ba438f521f34a84ba47ad2dbb7b9130fdbed14c60845ab",
+        "stock-data": "sha256:64b8e480151f71cba9ba438f521f34a84ba47ad2dbb7b9130fdbed14c60845ab"
+      }
+    },
+    "investment-research-dashboard": {
+      "backup": {
+        "status": "SKIPPED",
+        "policy": {
+          "mode": "skip",
+          "data_impact": "none",
+          "rollback_compatible": true,
+          "reason": "只变更决策和兼容读取，不迁移表结构，不回填或重算历史。回退先保留兼容看板读取新版记录。",
+          "evidence": "CHG-20261224-001 隔离 PostgreSQL 测试及新旧规则读取。"
+        }
+      },
+      "deployment_started": true,
+      "completed": true,
+      "image_ids": {
+        "api": "sha256:5ea86f35dd978923f1c2856c92455ae3575d5cb311705cd956f85a42ddae52f0",
+        "web": "sha256:4deb3ef3422a3414e15e4272cd3d20e1fb06bfcdd7a83bae77d63aef13aa1d7e"
+      }
+    }
+  },
+  "events": [
+    {
+      "repository": "stock-analyzer",
+      "stage": "pull",
+      "started_at": "2026-12-24T15:23:04.196845+00:00",
+      "status": "PASS",
+      "elapsed_seconds": 12.456
+    },
+    {
+      "repository": "stock-analyzer",
+      "stage": "backup",
+      "started_at": "2026-12-24T15:23:17.588278+00:00",
+      "status": "SKIPPED",
+      "elapsed_seconds": 0.059
+    },
+    {
+      "repository": "stock-analyzer",
+      "stage": "checkout",
+      "started_at": "2026-12-24T15:23:17.703800+00:00",
+      "status": "PASS",
+      "elapsed_seconds": 0.08
+    },
+    {
+      "repository": "stock-analyzer",
+      "stage": "start",
+      "started_at": "2026-12-24T15:23:17.861917+00:00",
+      "status": "PASS",
+      "elapsed_seconds": 14.003
+    },
+    {
+      "repository": "stock-analyzer",
+      "stage": "verify",
+      "started_at": "2026-12-24T15:23:31.896874+00:00",
+      "status": "PASS",
+      "elapsed_seconds": 15.883
+    },
+    {
+      "repository": "investment-research-dashboard",
+      "stage": "pull",
+      "started_at": "2026-12-24T15:23:47.961472+00:00",
+      "status": "PASS",
+      "elapsed_seconds": 23.987
+    },
+    {
+      "repository": "investment-research-dashboard",
+      "stage": "backup",
+      "started_at": "2026-12-24T15:24:13.029144+00:00",
+      "status": "SKIPPED",
+      "elapsed_seconds": 0.027
+    },
+    {
+      "repository": "investment-research-dashboard",
+      "stage": "checkout",
+      "started_at": "2026-12-24T15:24:13.106921+00:00",
+      "status": "PASS",
+      "elapsed_seconds": 0.081
+    },
+    {
+      "repository": "investment-research-dashboard",
+      "stage": "start",
+      "started_at": "2026-12-24T15:24:13.439550+00:00",
+      "status": "PASS",
+      "elapsed_seconds": 33.361
+    },
+    {
+      "repository": "investment-research-dashboard",
+      "stage": "verify",
+      "started_at": "2026-12-24T15:24:46.812893+00:00",
+      "status": "PASS",
+      "elapsed_seconds": 7.094
+    }
+  ],
+  "identity": [
+    {
+      "repository": "stock-analyzer",
+      "tag": "v6.47.0",
+      "commit_sha": "e1c6c7eb33b5569db1b16a55161e13a2de7e52ec",
+      "images": {
+        "app": "ghcr.io/mumukun/stock-analyzer@sha256:4c9b8a8ae378402920ffc03b4a731687d9f325fb6db81c992b145f443e0e6e39"
+      }
+    },
+    {
+      "repository": "investment-research-dashboard",
+      "tag": "v4.21.0",
+      "commit_sha": "7194b0da7392d1e303bb11694c78a1af2f7f544b",
+      "images": {
+        "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:af781fa04c342809504a093e16b922b961499d7ce64ae71d083e6578d0b98204",
+        "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:ae7dfeee7ab13a6c1cbacddd5a86863797d2a3b6b3e00bf82aa5891b6b40ba2c"
+      }
+    }
+  ],
+  "last_operation": "deploy",
+  "last_result": "PASS",
+  "last_operation_at": "2026-12-24T15:24:53.946324+00:00"
+}
