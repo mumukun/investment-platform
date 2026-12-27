@@ -19,3 +19,5 @@ Follow [RELEASE_RULES.md](../../../RELEASE_RULES.md) as the daily runbook under 
 3. Report the release status, verified identities, smoke and changed-boundary results, rollback point, and actual timings. Use structured status and bounded failure logs as described in the runbook. Separate verified service availability from receipt recovery and cleanup.
 
 For exact commands or SSH interruption, read the relevant section of [docs/image-release.md](../../../docs/image-release.md). For a changed contract, use the runbook risk table and the contract Skill when available.
+
+Follow [MCP coverage](../../../docs/mcp-coverage.md). Before freezing an image release, verify the successful MCP compatibility step for each affected candidate's exact main SHA. A skipped or missing result blocks release. Following authorized deployment, check affected reads with existing authorized credentials and record actual dates, coverage and any unverified scope. Do not expand grants.

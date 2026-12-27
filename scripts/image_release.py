@@ -336,6 +336,24 @@ def export_bundle(plan, directory):
     )
 
 
+def verify_mcp_step(repo, run_id, sha, attempt):
+    """Require the explicit check from the current attempt of the frozen main build."""
+    require(isinstance(attempt, int) and attempt > 0, "missing CI attempt")
+    jobs = json.loads(subprocess.check_output(
+        ["gh", "api", f"repos/{repo}/actions/runs/{run_id}/attempts/{attempt}/jobs?per_page=100"],
+        text=True,
+    ))
+    require(jobs["total_count"] == len(jobs["jobs"]), "incomplete CI jobs")
+    matches = [
+        step for job in jobs["jobs"]
+        if job["head_sha"] == sha and job["conclusion"] == "success"
+        for step in job.get("steps", [])
+        if step["name"] == "MCP compatibility"
+    ]
+    require(len(matches) == 1 and matches[0]["conclusion"] == "success",
+            "MCP compatibility check missing, skipped or unsuccessful for " + repo)
+
+
 def verify_ci(plan):
     """Query GitHub and compare the downloaded candidate, not just an operator PASS flag."""
     for entry in plan["repositories"]:
@@ -367,6 +385,7 @@ def verify_ci(plan):
                     and run["head_sha"] == candidate["commit_sha"],
                     "CI did not certify frozen main SHA",
                 )
+                verify_mcp_step(repo, run_id, candidate["commit_sha"], run.get("run_attempt"))
             else:
                 require(run["event"] == "workflow_run", "unexpected candidate trigger")
         with tempfile.TemporaryDirectory(prefix="candidate-evidence-") as directory:

@@ -13,3 +13,5 @@ Use the platform [AGENTS.md](../../../AGENTS.md) for Change, branch and authoriz
 4. **Record status.** Report completed local work as REVIEW with actual Git status. READY requires merged PRs, passed required checks and recorded release and rollback impact. Local READY can precede one authorized governance closeout. Keep branch cleanup separate from readiness.
 
 For release preparation or formal release, hand off the selected Change ID, merged PR/SHA, evidence links, and release/rollback impact to [mukun-release-manager](../mukun-release-manager/SKILL.md). That workflow uses the existing record directly.
+
+For each business change, follow [MCP coverage](../../../docs/mcp-coverage.md). Record the affected pages, datasets, fields, rules and authorization boundary in the same Change. Update read adapters, catalog, declared contracts and MCP tests together. For exclusions record why. Never add a grant, collection trigger or write action as a side effect.

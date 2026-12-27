@@ -217,3 +217,7 @@ CI/候选及部署 receipt，再记录实际结果、备份和验证范围。
 分支清理按 [AGENTS.md 的分支规则](AGENTS.md#4-分支与-main) 执行。核对正确的合并目标、PR、独有提交、
 未提交或未推送改动、活跃 worktree、CI/自动化、依赖和保护状态。Squash/Rebase 合并需核对平台合并证据。
 有疑问时保留对应分支并记录原因，分支清理放在部署验收之后。
+
+### MCP 兼容性
+
+stock-analyzer 和 investment-research-dashboard 镜像发布在准备阶段执行 image_release.py verify-ci。冻结前和正式部署前均须确认受影响仓库的 main SHA 与当次 CI 的 MCP compatibility 步骤成功。缺失、跳过或不匹配时停止。历史回执、回滚和 marketNewsFeed 源码发布入口保持原流程。正式上线后按 [MCP 同步清单](docs/mcp-coverage.md) 只读核对变化的数据集。
