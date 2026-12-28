@@ -1,0 +1,170 @@
+{
+  "schema_version": "image-release-v1",
+  "release_id": "REL-20261228-002",
+  "environment": "Production",
+  "status": "READY_FOR_FORMAL_RELEASE",
+  "authorization": {
+    "status": "FORMAL",
+    "evidence": "用户明确要求盘点项目未上线需求，符合条件的需求生产环境上线。"
+  },
+  "changes": [
+    "CHG-20261228-001"
+  ],
+  "release_order": [
+    "stock-analyzer",
+    "investment-research-dashboard"
+  ],
+  "transport": {
+    "mode": "registry"
+  },
+  "scope_review": {
+    "included": "公司回购组合筛选、金额提取与历史复查，五模块当前持有周期、盈利转亏分析、查询优化及 MCP。",
+    "excluded": "资讯服务已和生产一致；其他历史变更已发布或仍处讨论阶段；隐形冠军回写、Kun 持仓授权与提醒验证按各自权限处理。限售解禁、再融资、现金分红、两融整合、综合评分等功能待开发。生产样本覆盖和胜率要等收集真实历史结果。"
+  },
+  "repositories": [
+    {
+      "tag": "v6.49.0",
+      "dependencies": [],
+      "candidate": {
+        "schema_version": "candidate-v2",
+        "repository": "stock-analyzer",
+        "commit_sha": "4ac53e75308e39b439a37a32bac285dce62a664a",
+        "version": "6.49.0",
+        "platform": "linux/amd64",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:9813b86744fe571b50c9818b928e6275afbfcac5d6f733bd0b075d1f770078e9"
+        },
+        "image_ids": {
+          "app": "sha256:69cad3f9a1076b6fa1f0ab46cff2dafd1f5182b42c17447096a1b1617d56c694"
+        },
+        "build_args": {},
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "4ac53e75308e39b439a37a32bac285dce62a664a",
+            "run_id": "52331909453"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "app": "ghcr.io/mumukun/stock-analyzer@sha256:9813b86744fe571b50c9818b928e6275afbfcac5d6f733bd0b075d1f770078e9"
+            }
+          },
+          "candidate_run_id": "52333888629"
+        }
+      },
+      "expected_production": {
+        "tag": "v6.48.0",
+        "commit_sha": "7f733a98b36a83641b4d3c862ddd9576efe0928a",
+        "image_ids": {
+          "stock-api": "sha256:f42649296cda136f9e17f5386a4efc321ae8370a26eb21a314e1e6fb6377816a",
+          "stock-watch": "sha256:f42649296cda136f9e17f5386a4efc321ae8370a26eb21a314e1e6fb6377816a",
+          "stock-data": "sha256:f42649296cda136f9e17f5386a4efc321ae8370a26eb21a314e1e6fb6377816a"
+        }
+      },
+      "rollback": {
+        "tag": "v6.48.0",
+        "commit_sha": "7f733a98b36a83641b4d3c862ddd9576efe0928a",
+        "version": "6.48.0",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:be43d7587ea4181df066b2d8708031130bf7f5d125af8b28d229836d13a08f59"
+        },
+        "image_ids": {
+          "app": "sha256:f42649296cda136f9e17f5386a4efc321ae8370a26eb21a314e1e6fb6377816a"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        }
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "none",
+        "rollback_compatible": true,
+        "reason": "回购公告兼容扩展既有证据字段。无结构迁移。",
+        "evidence": "CHG-20261228-001 本地隔离 PostgreSQL 创建及采集/读取验证、跨仓契约和精确主线 CI。"
+      }
+    },
+    {
+      "tag": "v4.23.0",
+      "dependencies": [
+        "stock-analyzer"
+      ],
+      "candidate": {
+        "schema_version": "candidate-v1",
+        "repository": "investment-research-dashboard",
+        "commit_sha": "c65c90e211cdf354d515c7c636a82c375e5351b0",
+        "version": "4.23.0",
+        "platform": "linux/amd64",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:73b0cfcbb6ed5b7256420d68a427d5e4cfb2a4466b05cb1ef832acc6cf31d5cb",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:405db9c0820e596a63372f7bb3d5ccb6b2b4b34ee60763ecfe8a83cc004e83ca"
+        },
+        "image_ids": {
+          "api": "sha256:9e2443475180ddd39235ef3694c04421609a8c90cef6b96049d6d5c03000bf60",
+          "web": "sha256:182cd4002b41899563af5a34664041ccfd1900a6fb1b1964bd7622f87c291c7c"
+        },
+        "build_args": {
+          "VITE_LIMIT_UP_LADDER_ENABLED": "true",
+          "VITE_PRO_KLINE_ENABLED": "true",
+          "VITE_MARKET_STRUCTURE_ENABLED": "true"
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "c65c90e211cdf354d515c7c636a82c375e5351b0",
+            "run_id": "52330767723"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:73b0cfcbb6ed5b7256420d68a427d5e4cfb2a4466b05cb1ef832acc6cf31d5cb",
+              "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:405db9c0820e596a63372f7bb3d5ccb6b2b4b34ee60763ecfe8a83cc004e83ca"
+            }
+          },
+          "candidate_run_id": "52331855771"
+        }
+      },
+      "expected_production": {
+        "tag": "v4.22.0",
+        "commit_sha": "8fa211f139df43f581bf31c97ea52698e96c7fd9",
+        "image_ids": {
+          "api": "sha256:e6e63dfff1ab272d29b877341a09f2285ce5891fd1d4e448215fd389e70cee9b",
+          "web": "sha256:8f62b0bc3539f195eb05f4622e1f68b43d98d4b03f1bb151d8412d9f236bfbb2"
+        }
+      },
+      "rollback": {
+        "tag": "v4.22.0",
+        "commit_sha": "8fa211f139df43f581bf31c97ea52698e96c7fd9",
+        "version": "4.22.0",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:955818509265e09dc69a67b1638b16342307972be89b3797e46a217c0c432455",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:44de21d9eeec2481e71b03d5c8c8cf26bdad91b5871c7a430d106c5ed398efd1"
+        },
+        "image_ids": {
+          "api": "sha256:e6e63dfff1ab272d29b877341a09f2285ce5891fd1d4e448215fd389e70cee9b",
+          "web": "sha256:8f62b0bc3539f195eb05f4622e1f68b43d98d4b03f1bb151d8412d9f236bfbb2"
+        }
+      },
+      "database_backup": {
+        "mode": "skip",
+        "data_impact": "none",
+        "rollback_compatible": true,
+        "reason": "看板通过版本化接口只读公告和模拟记录，无数据库迁移或重算。",
+        "evidence": "CHG-20261228-001 本地隔离 PostgreSQL 创建及采集/读取验证、跨仓契约和精确主线 CI。"
+      }
+    }
+  ]
+}
