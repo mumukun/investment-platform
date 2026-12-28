@@ -1,0 +1,1 @@
+{"result": "PASS", "modules": {"short": {"day": "2026-12-28", "booked": 1725}, "swing": {"day": "2026-12-28", "booked": 267}, "stage-high": {"day": "2026-12-28", "booked": 571}, "low-stability": {"day": "2026-12-28", "booked": 27}, "rebound": {"day": "2026-12-28", "booked": 235}}, "buyback_companies": 21}

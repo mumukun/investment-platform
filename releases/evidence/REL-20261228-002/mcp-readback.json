@@ -1,0 +1,42 @@
+{
+  "route": "NAS SSH to loopback Dashboard MCP",
+  "authorized_datasets": 36,
+  "checks": {
+    "short": {
+      "items_returned": 1,
+      "actual_date": "2026-12-28",
+      "seconds": 0.713,
+      "quality": "partial"
+    },
+    "swing": {
+      "items_returned": 1,
+      "actual_date": "2026-12-28",
+      "seconds": 0.298,
+      "quality": "ready"
+    },
+    "stage-high": {
+      "items_returned": 1,
+      "actual_date": "2026-12-28",
+      "seconds": 0.407,
+      "quality": "partial"
+    },
+    "low-stability": {
+      "items_returned": 1,
+      "actual_date": "2026-12-28",
+      "seconds": 0.248,
+      "quality": "partial"
+    },
+    "rebound": {
+      "items_returned": 1,
+      "actual_date": "2026-12-28",
+      "seconds": 0.306,
+      "quality": "partial"
+    },
+    "buyback": {
+      "items_returned": 1,
+      "actual_date": "2026-12-25",
+      "seconds": 0.377,
+      "quality": "partial"
+    }
+  }
+}
