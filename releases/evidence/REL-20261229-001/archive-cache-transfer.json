@@ -1,0 +1,18 @@
+[
+  {
+    "repository": "stock-analyzer",
+    "sha256": "b518d7e4997044cce81afad1d038d59d0a67103c99d65cbb97f2bcf6b5a69e78",
+    "bytes": 663093760,
+    "oci_and_config_ids_verified": true,
+    "protected_archive_staged": false,
+    "cache_load": "PASS"
+  },
+  {
+    "repository": "investment-research-dashboard",
+    "sha256": "2f9580ce75f2729a306e8ce9b7f28b9543000fff587423ccd431afc99fb1903e",
+    "bytes": 132736512,
+    "oci_and_config_ids_verified": true,
+    "protected_archive_staged": false,
+    "cache_load": "PASS"
+  }
+]
