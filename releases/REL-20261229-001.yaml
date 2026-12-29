@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "template": false,
+  "generated_by": "image_release.py",
+  "release_id": "REL-20261229-001",
+  "status": "RELEASED",
+  "changes": [
+    "CHG-20261229-001",
+    "CHG-20261229-002"
+  ],
+  "release_order": [
+    "stock-analyzer",
+    "investment-research-dashboard"
+  ],
+  "repositories": [
+    {
+      "repository": "stock-analyzer",
+      "tag": "v6.49.1",
+      "commit_sha": "fb642c7c0647ac950297671921c13cf6a2cfff93",
+      "planned_version": "6.49.1",
+      "artifact_model": "CI_BUILD_ONCE",
+      "artifact": {
+        "app": "ghcr.io/mumukun/stock-analyzer@sha256:07e1a297018cfde0ae3516b478de787741acc310c71616228202c49d29752f31"
+      },
+      "artifact_id": {
+        "app": "sha256:d0fea7b7f257c06f235546ca80b9b42c41cf504b626eaf03e36d60f053ee0855"
+      },
+      "rollback": {
+        "commit_sha": "4ac53e75308e39b439a37a32bac285dce62a664a",
+        "version": "6.49.0",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:9813b86744fe571b50c9818b928e6275afbfcac5d6f733bd0b075d1f770078e9"
+        },
+        "image_ids": {
+          "app": "sha256:69cad3f9a1076b6fa1f0ab46cff2dafd1f5182b42c17447096a1b1617d56c694"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        },
+        "tag": "v6.49.0"
+      },
+      "artifact_verification_basis": "receipt.image_ids",
+      "ci_evidence": {
+        "quality": {
+          "status": "PASS",
+          "commit_sha": "fb642c7c0647ac950297671921c13cf6a2cfff93",
+          "run_id": "52548696187"
+        },
+        "image_smoke": {
+          "status": "PASS",
+          "scope": "isolated-fixture",
+          "images": {
+            "app": "ghcr.io/mumukun/stock-analyzer@sha256:07e1a297018cfde0ae3516b478de787741acc310c71616228202c49d29752f31"
+          }
+        },
+        "candidate_run_id": "52550874470"
+      }
+    },
+    {
+      "repository": "investment-research-dashboard",
+      "tag": "v4.24.0",
+      "commit_sha": "68f6ade3b017d4141d1a7dc2ed685ee6fc63adbe",
+      "planned_version": "4.24.0",
+      "artifact_model": "CI_BUILD_ONCE",
+      "artifact": {
+        "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:6407ca2b25d101745e3cb2815f00e0fc1332aea2d7bd8d37438d83733ae9330f",
+        "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:9eceefb30ec57ded9eed353ccf38697078c76e19747bfe2b67e6d24652fed3bf"
+      },
+      "artifact_id": {
+        "api": "sha256:c4573d507d268b165cbe17f74c9275c1a845e7f4e59c831af7e832011f32f88d",
+        "web": "sha256:26017545a4c7ca1bc69d1b9a398f1ae22aa75d0a82bfce7e96852e88dad5696f"
+      },
+      "rollback": {
+        "commit_sha": "c65c90e211cdf354d515c7c636a82c375e5351b0",
+        "version": "4.23.0",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:73b0cfcbb6ed5b7256420d68a427d5e4cfb2a4466b05cb1ef832acc6cf31d5cb",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:405db9c0820e596a63372f7bb3d5ccb6b2b4b34ee60763ecfe8a83cc004e83ca"
+        },
+        "image_ids": {
+          "api": "sha256:9e2443475180ddd39235ef3694c04421609a8c90cef6b96049d6d5c03000bf60",
+          "web": "sha256:182cd4002b41899563af5a34664041ccfd1900a6fb1b1964bd7622f87c291c7c"
+        },
+        "tag": "v4.23.0"
+      },
+      "artifact_verification_basis": "receipt.image_ids",
+      "ci_evidence": {
+        "quality": {
+          "status": "PASS",
+          "commit_sha": "68f6ade3b017d4141d1a7dc2ed685ee6fc63adbe",
+          "run_id": "52548369559"
+        },
+        "image_smoke": {
+          "status": "PASS",
+          "scope": "isolated-fixture",
+          "images": {
+            "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:6407ca2b25d101745e3cb2815f00e0fc1332aea2d7bd8d37438d83733ae9330f",
+            "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:9eceefb30ec57ded9eed353ccf38697078c76e19747bfe2b67e6d24652fed3bf"
+          }
+        },
+        "candidate_run_id": "52549758109"
+      }
+    }
+  ],
+  "deployment_receipts": [
+    "releases/evidence/REL-20261229-001/deployment-receipt.json"
+  ],
+  "deployment": {
+    "environment": "Production",
+    "status": "RELEASED",
+    "completed_at": "2026-12-29T15:27:15.306080+00:00"
+  },
+  "verification": {
+    "status": "DEPLOYMENT_SMOKE_PASS",
+    "holding": "生产五项策略的 current、compact 共 10 次回读通过，见 releases/evidence/REL-20261229-001/holding-readback.json。单次生产回读不作为本地中位耗时复测。",
+    "oauth": "HTTPS discovery 200, anonymous MCP 401. ChatGPT 个人云端插件经 OAuth 授权，网页端 Dot 实调返回 12 个数据集。swing 日期 2026-12-29，质量 partial，870 个候选中 9 个待确认。手机端未单独实测。"
+  },
+  "recovery": "NAS 代理拉取遇 TLS EOF，切换前停止。通过 Mac 按相同 GHCR 摘要校验并经 SSH 加载 NAS 缓存，按归档计划核验配置 ID。未改代理或保护目录。回滚顺序为看板、分析服务，保留新增表。",
+  "timings": {
+    "timezone": "Asia/Shanghai",
+    "preparation": "约 22:56–23:22，含 PR、合并、CI 和版本冻结",
+    "execution": "23:23–23:27，含拉取失败和恢复，成功部署约 73 秒",
+    "total_to_smoke": "约 31 分钟"
+  }
+}
