@@ -1,0 +1,182 @@
+{
+  "schema_version": "image-release-v1",
+  "release_id": "REL-20261231-001",
+  "environment": "Production",
+  "status": "READY_FOR_FORMAL_RELEASE",
+  "authorization": {
+    "status": "FORMAL",
+    "evidence": "用户明确要求“梳理未上线的需求， 这次一起上线”。"
+  },
+  "changes": [
+    "CHG-20261230-001",
+    "CHG-20261230-002"
+  ],
+  "release_order": [
+    "stock-analyzer",
+    "investment-research-dashboard"
+  ],
+  "transport": {
+    "mode": "archive",
+    "archives": {
+      "stock-analyzer": {
+        "sha256": "7839663f9f421062254ac29b93287f3d3b4dd71eb5a7631c9eb1efeb6ecca2e1",
+        "path": "/volume1/docker/image-transfer/REL-20261231-001/stock-analyzer.tar"
+      },
+      "investment-research-dashboard": {
+        "sha256": "505a5b8cc8dfa24b6cd3e7df95a18d04a6265dd332886e7b796439e14c006f40",
+        "path": "/volume1/docker/image-transfer/REL-20261231-001/investment-research-dashboard.tar"
+      }
+    }
+  },
+  "scope_review": {
+    "included": "性能监控、超跌反弹与涨停复盘查询、波段维护优化、五模块选股研究、收盘市场广度修正、独立只读研究查询。",
+    "excluded": "marketNewsFeed 远端 main 对应已发布 v3.6.1，无新业务改动。午休展示和科技产业链已随 REL-20261223-001 上线。排除历史工作区残留、未确认草稿、生产补数、AI 消息加权及客户端扩权。"
+  },
+  "repositories": [
+    {
+      "tag": "v6.50.0",
+      "dependencies": [],
+      "candidate": {
+        "schema_version": "candidate-v2",
+        "repository": "stock-analyzer",
+        "commit_sha": "66f5dbadc972f279e7a16e8b8f85439f721845de",
+        "version": "6.50.0",
+        "platform": "linux/amd64",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:155c608884fea4963f7dc86262c34d77f24eb683a29fcb557f06303b17a8ed44"
+        },
+        "image_ids": {
+          "app": "sha256:ad081c0f1f2c2d160ee6ad05e0329be2f253cdba6ef98cabf6a7bfcd8321f517"
+        },
+        "build_args": {},
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "66f5dbadc972f279e7a16e8b8f85439f721845de",
+            "run_id": "52800495649"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "app": "ghcr.io/mumukun/stock-analyzer@sha256:155c608884fea4963f7dc86262c34d77f24eb683a29fcb557f06303b17a8ed44"
+            }
+          },
+          "candidate_run_id": "52802371724"
+        }
+      },
+      "expected_production": {
+        "tag": "v6.49.1",
+        "commit_sha": "fb642c7c0647ac950297671921c13cf6a2cfff93",
+        "image_ids": {
+          "stock-api": "sha256:d0fea7b7f257c06f235546ca80b9b42c41cf504b626eaf03e36d60f053ee0855",
+          "stock-watch": "sha256:d0fea7b7f257c06f235546ca80b9b42c41cf504b626eaf03e36d60f053ee0855",
+          "stock-data": "sha256:d0fea7b7f257c06f235546ca80b9b42c41cf504b626eaf03e36d60f053ee0855"
+        }
+      },
+      "rollback": {
+        "commit_sha": "fb642c7c0647ac950297671921c13cf6a2cfff93",
+        "version": "6.49.1",
+        "images": {
+          "app": "ghcr.io/mumukun/stock-analyzer@sha256:07e1a297018cfde0ae3516b478de787741acc310c71616228202c49d29752f31"
+        },
+        "image_ids": {
+          "app": "sha256:d0fea7b7f257c06f235546ca80b9b42c41cf504b626eaf03e36d60f053ee0855"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        },
+        "tag": "v6.49.1"
+      },
+      "database_backup": {
+        "mode": "skip",
+        "rollback_compatible": true,
+        "data_impact": "additive",
+        "reason": "增加兼容投影并保留旧快照读取，回滚后旧程序忽略新增数据，无破坏性迁移。",
+        "evidence": "CHG-20261230-001/002 隔离 PostgreSQL、本地 HTTP、PR 及 main CI。"
+      }
+    },
+    {
+      "tag": "v4.25.0",
+      "dependencies": [
+        "stock-analyzer"
+      ],
+      "candidate": {
+        "schema_version": "candidate-v1",
+        "repository": "investment-research-dashboard",
+        "commit_sha": "c6dceef10be2dab723fb09a531ee6523ab39c430",
+        "version": "4.25.0",
+        "platform": "linux/amd64",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:9bd8befd7e44755788f43efda298ec0cacfe5e824045c7a1da96dd104c4962a8",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:5364214ff32c8f3e3a2d2f07ebf4ca3aead3b52de8d9f9c42fb9e305c33263f7"
+        },
+        "image_ids": {
+          "api": "sha256:bff571093c189f3c5d3393be015def7b25ca05c40a33cc7e89505577732332de",
+          "web": "sha256:c5a589696b18c6f8e0ecccc446c5f3d0a1e565cd93ebf3045b465bf0b1976599"
+        },
+        "build_args": {
+          "VITE_LIMIT_UP_LADDER_ENABLED": "true",
+          "VITE_PRO_KLINE_ENABLED": "true",
+          "VITE_MARKET_STRUCTURE_ENABLED": "true"
+        },
+        "evidence": {
+          "quality": {
+            "status": "PASS",
+            "commit_sha": "c6dceef10be2dab723fb09a531ee6523ab39c430",
+            "run_id": "52801465075"
+          },
+          "image_smoke": {
+            "status": "PASS",
+            "scope": "isolated-fixture",
+            "images": {
+              "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:9bd8befd7e44755788f43efda298ec0cacfe5e824045c7a1da96dd104c4962a8",
+              "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:5364214ff32c8f3e3a2d2f07ebf4ca3aead3b52de8d9f9c42fb9e305c33263f7"
+            }
+          },
+          "candidate_run_id": "52802569641"
+        }
+      },
+      "expected_production": {
+        "tag": "v4.24.0",
+        "commit_sha": "68f6ade3b017d4141d1a7dc2ed685ee6fc63adbe",
+        "image_ids": {
+          "api": "sha256:c4573d507d268b165cbe17f74c9275c1a845e7f4e59c831af7e832011f32f88d",
+          "web": "sha256:26017545a4c7ca1bc69d1b9a398f1ae22aa75d0a82bfce7e96852e88dad5696f"
+        },
+        "build_time": "2026-12-29T15:13:47Z"
+      },
+      "rollback": {
+        "commit_sha": "68f6ade3b017d4141d1a7dc2ed685ee6fc63adbe",
+        "version": "4.24.0",
+        "images": {
+          "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:6407ca2b25d101745e3cb2815f00e0fc1332aea2d7bd8d37438d83733ae9330f",
+          "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:9eceefb30ec57ded9eed353ccf38697078c76e19747bfe2b67e6d24652fed3bf"
+        },
+        "image_ids": {
+          "api": "sha256:c4573d507d268b165cbe17f74c9275c1a845e7f4e59c831af7e832011f32f88d",
+          "web": "sha256:26017545a4c7ca1bc69d1b9a398f1ae22aa75d0a82bfce7e96852e88dad5696f"
+        },
+        "tag": "v4.24.0"
+      },
+      "database_backup": {
+        "mode": "skip",
+        "rollback_compatible": true,
+        "data_impact": "none",
+        "reason": "性能统计仅在进程内保留，新增研究页只读，未更改数据库结构。",
+        "evidence": "CHG-20261230-001/002 隔离 PostgreSQL、本地 HTTP、PR 及 main CI。"
+      }
+    }
+  ]
+}
