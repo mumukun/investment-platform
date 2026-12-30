@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "template": false,
+  "generated_by": "image_release.py",
+  "release_id": "REL-20261231-002",
+  "status": "RELEASED",
+  "changes": [
+    "CHG-20261230-001",
+    "CHG-20261230-002"
+  ],
+  "release_order": [
+    "stock-analyzer",
+    "investment-research-dashboard"
+  ],
+  "repositories": [
+    {
+      "repository": "stock-analyzer",
+      "tag": "v6.50.0",
+      "commit_sha": "66f5dbadc972f279e7a16e8b8f85439f721845de",
+      "planned_version": "6.50.0",
+      "artifact_model": "CI_BUILD_ONCE",
+      "artifact": {
+        "app": "ghcr.io/mumukun/stock-analyzer@sha256:155c608884fea4963f7dc86262c34d77f24eb683a29fcb557f06303b17a8ed44"
+      },
+      "artifact_id": {
+        "app": "sha256:ad081c0f1f2c2d160ee6ad05e0329be2f253cdba6ef98cabf6a7bfcd8321f517"
+      },
+      "rollback": {
+        "commit_sha": "fb642c7c0647ac950297671921c13cf6a2cfff93",
+        "version": "6.49.1",
+        "images": {
+          "app": "sha256:d0fea7b7f257c06f235546ca80b9b42c41cf504b626eaf03e36d60f053ee0855"
+        },
+        "image_ids": {
+          "app": "sha256:d0fea7b7f257c06f235546ca80b9b42c41cf504b626eaf03e36d60f053ee0855"
+        },
+        "runtime_services": {
+          "app": [
+            "stock-api",
+            "stock-watch",
+            "stock-data"
+          ]
+        },
+        "tag": "v6.49.1"
+      },
+      "artifact_verification_basis": "resume_verify PASS for frozen identity",
+      "ci_evidence": {
+        "quality": {
+          "status": "PASS",
+          "commit_sha": "66f5dbadc972f279e7a16e8b8f85439f721845de",
+          "run_id": "52800495649"
+        },
+        "image_smoke": {
+          "status": "PASS",
+          "scope": "isolated-fixture",
+          "images": {
+            "app": "ghcr.io/mumukun/stock-analyzer@sha256:155c608884fea4963f7dc86262c34d77f24eb683a29fcb557f06303b17a8ed44"
+          }
+        },
+        "candidate_run_id": "52802371724"
+      }
+    },
+    {
+      "repository": "investment-research-dashboard",
+      "tag": "v4.25.0",
+      "commit_sha": "c6dceef10be2dab723fb09a531ee6523ab39c430",
+      "planned_version": "4.25.0",
+      "artifact_model": "CI_BUILD_ONCE",
+      "artifact": {
+        "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:9bd8befd7e44755788f43efda298ec0cacfe5e824045c7a1da96dd104c4962a8",
+        "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:5364214ff32c8f3e3a2d2f07ebf4ca3aead3b52de8d9f9c42fb9e305c33263f7"
+      },
+      "artifact_id": {
+        "api": "sha256:bff571093c189f3c5d3393be015def7b25ca05c40a33cc7e89505577732332de",
+        "web": "sha256:c5a589696b18c6f8e0ecccc446c5f3d0a1e565cd93ebf3045b465bf0b1976599"
+      },
+      "rollback": {
+        "commit_sha": "68f6ade3b017d4141d1a7dc2ed685ee6fc63adbe",
+        "version": "4.24.0",
+        "images": {
+          "api": "sha256:c4573d507d268b165cbe17f74c9275c1a845e7f4e59c831af7e832011f32f88d",
+          "web": "sha256:26017545a4c7ca1bc69d1b9a398f1ae22aa75d0a82bfce7e96852e88dad5696f"
+        },
+        "image_ids": {
+          "api": "sha256:c4573d507d268b165cbe17f74c9275c1a845e7f4e59c831af7e832011f32f88d",
+          "web": "sha256:26017545a4c7ca1bc69d1b9a398f1ae22aa75d0a82bfce7e96852e88dad5696f"
+        },
+        "tag": "v4.24.0"
+      },
+      "artifact_verification_basis": "receipt.image_ids",
+      "ci_evidence": {
+        "quality": {
+          "status": "PASS",
+          "commit_sha": "c6dceef10be2dab723fb09a531ee6523ab39c430",
+          "run_id": "52801465075"
+        },
+        "image_smoke": {
+          "status": "PASS",
+          "scope": "isolated-fixture",
+          "images": {
+            "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:9bd8befd7e44755788f43efda298ec0cacfe5e824045c7a1da96dd104c4962a8",
+            "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:5364214ff32c8f3e3a2d2f07ebf4ca3aead3b52de8d9f9c42fb9e305c33263f7"
+          }
+        },
+        "candidate_run_id": "52802569641"
+      }
+    }
+  ],
+  "deployment_receipts": [
+    "releases/evidence/REL-20261231-002/deployment-receipt.json"
+  ],
+  "deployment": {
+    "environment": "Production",
+    "status": "RELEASED",
+    "completed_at": "2026-12-30T17:45:01.146630+00:00"
+  },
+  "verification": {
+    "status": "DEPLOYMENT_SMOKE_PASS"
+  },
+  "recovery": "REL-20261231-001 未切换服务。NAS 拉取 GHCR 出现 EOF，改用同一私有仓库只读导出原摘要并验证 SSH 镜像缓存。旧镜像仅按配置 ID 在 NAS 可用，重新冻结回滚引用，保留全部候选及标签。",
+  "transfer_evidence": "releases/evidence/REL-20261231-001/archive-cache-transfer.json",
+  "functional_readback": "releases/evidence/REL-20261231-002/study-readback.json",
+  "mcp_readback": "releases/evidence/REL-20261231-002/mcp-readback.json",
+  "timing_note": "上海时间约 00:21 开始，01:31:23 首次冻结校验通过，01:45:01 发布成功，合计约 83 分钟。PR 等待运行器约 46 分钟，含看板格式及版本修正、主线 CI、候选、镜像传输和恢复。最终计划从 01:42:53 开始执行。",
+  "readback_note": "分析服务启动后 verify 首次失败，恢复校验通过后才切换看板。采集容器健康探针 01:46:08 恢复。新增 selection_study 不在现有 MCP 授权中。"
+}

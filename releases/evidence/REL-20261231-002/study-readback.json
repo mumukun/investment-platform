@@ -1,0 +1,166 @@
+{
+  "anonymous_performance": 401,
+  "selection-study?as_of=2026-12-30&entry_day=2026-12-30&horizon=5": {
+    "status": 200,
+    "seconds": 6.05,
+    "day": "2026-12-30",
+    "rows": 655,
+    "batches": [
+      {
+        "module": "short",
+        "state": "complete",
+        "raw": 655,
+        "ready": 0,
+        "booked": 0,
+        "fixed": false,
+        "history_batches": null,
+        "expected_batches": null,
+        "settled_snapshot": false
+      },
+      {
+        "module": "swing",
+        "state": "partial",
+        "raw": 711,
+        "ready": 0,
+        "booked": 0,
+        "fixed": false,
+        "history_batches": null,
+        "expected_batches": null,
+        "settled_snapshot": false
+      },
+      {
+        "module": "rebound",
+        "state": "partial",
+        "raw": 1775,
+        "ready": 0,
+        "booked": 0,
+        "fixed": false,
+        "history_batches": null,
+        "expected_batches": null,
+        "settled_snapshot": false
+      },
+      {
+        "module": "stage-high",
+        "state": "partial",
+        "raw": 255,
+        "ready": 0,
+        "booked": 0,
+        "fixed": false,
+        "history_batches": null,
+        "expected_batches": null,
+        "settled_snapshot": false
+      },
+      {
+        "module": "low-stability",
+        "state": "partial",
+        "raw": 925,
+        "ready": 0,
+        "booked": 0,
+        "fixed": false,
+        "history_batches": null,
+        "expected_batches": null,
+        "settled_snapshot": false
+      }
+    ],
+    "target": null,
+    "valued": 0
+  },
+  "selection-study?as_of=2026-12-30&entry_day=2026-12-21&horizon=5": {
+    "status": 200,
+    "seconds": 2.704,
+    "day": "2026-12-21",
+    "rows": 2047,
+    "batches": [
+      {
+        "module": "short",
+        "state": "complete",
+        "raw": 1927,
+        "ready": 774,
+        "booked": 774,
+        "fixed": false,
+        "history_batches": null,
+        "expected_batches": null,
+        "settled_snapshot": false
+      },
+      {
+        "module": "swing",
+        "state": "partial",
+        "raw": 1909,
+        "ready": 93,
+        "booked": 93,
+        "fixed": false,
+        "history_batches": null,
+        "expected_batches": null,
+        "settled_snapshot": false
+      },
+      {
+        "module": "rebound",
+        "state": "missing",
+        "raw": null,
+        "ready": null,
+        "booked": null,
+        "fixed": false,
+        "history_batches": null,
+        "expected_batches": null,
+        "settled_snapshot": false
+      },
+      {
+        "module": "stage-high",
+        "state": "partial",
+        "raw": 358,
+        "ready": 23,
+        "booked": 23,
+        "fixed": false,
+        "history_batches": null,
+        "expected_batches": null,
+        "settled_snapshot": false
+      },
+      {
+        "module": "low-stability",
+        "state": "partial",
+        "raw": 67,
+        "ready": 4,
+        "booked": 4,
+        "fixed": false,
+        "history_batches": null,
+        "expected_batches": null,
+        "settled_snapshot": false
+      }
+    ],
+    "target": "2026-12-28",
+    "valued": 893
+  },
+  "selection-study/feeds?day=2026-12-30": {
+    "status": 200,
+    "seconds": 0.229,
+    "items": 0,
+    "truncated": false
+  },
+  "rebound-selection?as_of=2026-12-30&screening_only=true": {
+    "status": 200,
+    "seconds": 2.335,
+    "trade_date": "2026-12-30",
+    "generated_at": "2026-12-30T20:00:16.639351+08:00",
+    "items": 0
+  },
+  "limit-up-ladder/review?observation_date=2026-12-30": {
+    "status": 200,
+    "seconds": 2.627,
+    "observation_date": "2026-12-30",
+    "generated_at": "2026-12-31T01:45:14.725398+08:00"
+  },
+  "swing-selection/list?page=1&page_size=1&scope=all&contract_version=investment-dashboard-swing-selection-v4&response_profile=compact-v1": {
+    "status": 200,
+    "seconds": 0.63,
+    "trade_date": "2026-12-30",
+    "generated_at": "2026-12-30T22:17:36+08:00",
+    "observation_date": "2026-12-31",
+    "items": 1
+  },
+  "system/performance?minutes=5": {
+    "status": 200,
+    "seconds": 0.195,
+    "generated_at": "2026-12-30T17:45:17.985440+00:00",
+    "rows": 19
+  }
+}

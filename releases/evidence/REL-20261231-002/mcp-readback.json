@@ -1,0 +1,28 @@
+{
+  "route": "NAS SSH to loopback Dashboard MCP",
+  "authorized_datasets": 36,
+  "checks": {
+    "selection_study": "not_authorized",
+    "swing": {
+      "actual_date": "2026-12-30",
+      "availability": "published",
+      "quality": "partial",
+      "total": 740,
+      "reason": null
+    },
+    "limit_up_review": {
+      "actual_date": "2026-12-30",
+      "availability": "published",
+      "quality": "fresh",
+      "total": 5,
+      "reason": null
+    },
+    "rebound": {
+      "actual_date": "2026-12-30",
+      "availability": "published",
+      "quality": "partial",
+      "total": 2412,
+      "reason": "部分股票的连续日线或复权证据不足"
+    }
+  }
+}

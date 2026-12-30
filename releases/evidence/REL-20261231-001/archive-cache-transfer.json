@@ -1,0 +1,22 @@
+[
+  {
+    "repository": "stock-analyzer",
+    "sha256": "7839663f9f421062254ac29b93287f3d3b4dd71eb5a7631c9eb1efeb6ecca2e1",
+    "bytes": 663126528,
+    "oci_and_config_ids_verified": true,
+    "protected_archive_staged": false,
+    "cache_load": "PASS",
+    "transfer_run": 52804049899,
+    "transfer_commit": "94f8341cc38f2d3e05680f743ea27fd0416ed298"
+  },
+  {
+    "repository": "investment-research-dashboard",
+    "sha256": "505a5b8cc8dfa24b6cd3e7df95a18d04a6265dd332886e7b796439e14c006f40",
+    "bytes": 132812288,
+    "oci_and_config_ids_verified": true,
+    "protected_archive_staged": false,
+    "cache_load": "PASS",
+    "transfer_run": 52804049834,
+    "transfer_commit": "4ac0aacc078623b7fbf714561e0242114e925e0f"
+  }
+]
