@@ -1,0 +1,82 @@
+{
+  "release_id": "REL-20270101-001",
+  "plan_hash": "910b21e14344fa816843fb3570d23b450e081f90da35ee47a9429298239e3f04",
+  "repositories": {
+    "investment-research-dashboard": {
+      "backup": {
+        "status": "SKIPPED",
+        "policy": {
+          "mode": "skip",
+          "rollback_compatible": true,
+          "data_impact": "none",
+          "reason": "仅静默更新与提示文字，无结构或数据变化。",
+          "evidence": "CHG-20270101-001 本地验证与看板 PR 127"
+        }
+      },
+      "deployment_started": true,
+      "completed": true,
+      "image_ids": {
+        "api": "sha256:8467cbad45d78fca2ddda8bc6f012398c0567c4462866a75fc1edd8f15b717f7",
+        "web": "sha256:12b8b2ee83a4a2e11411b6e4aff140a1be13cd17b65c70f168b4998c0f556498"
+      }
+    }
+  },
+  "events": [
+    {
+      "repository": "investment-research-dashboard",
+      "stage": "pull",
+      "started_at": "2027-01-01T12:23:24.359040+00:00",
+      "status": "FAILED",
+      "elapsed_seconds": 7.361
+    },
+    {
+      "repository": "investment-research-dashboard",
+      "stage": "pull",
+      "started_at": "2027-01-01T12:29:56.498773+00:00",
+      "status": "PASS",
+      "elapsed_seconds": 0.097
+    },
+    {
+      "repository": "investment-research-dashboard",
+      "stage": "backup",
+      "started_at": "2027-01-01T12:29:57.461241+00:00",
+      "status": "SKIPPED",
+      "elapsed_seconds": 0.048
+    },
+    {
+      "repository": "investment-research-dashboard",
+      "stage": "checkout",
+      "started_at": "2027-01-01T12:29:57.557111+00:00",
+      "status": "PASS",
+      "elapsed_seconds": 0.094
+    },
+    {
+      "repository": "investment-research-dashboard",
+      "stage": "start",
+      "started_at": "2027-01-01T12:29:57.882098+00:00",
+      "status": "PASS",
+      "elapsed_seconds": 26.543
+    },
+    {
+      "repository": "investment-research-dashboard",
+      "stage": "verify",
+      "started_at": "2027-01-01T12:30:24.431587+00:00",
+      "status": "PASS",
+      "elapsed_seconds": 4.796
+    }
+  ],
+  "identity": [
+    {
+      "repository": "investment-research-dashboard",
+      "tag": "v4.25.1",
+      "commit_sha": "fd4204552468fd1e94de792ba91220414d9c6fa6",
+      "images": {
+        "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:135f90dd789863fe0d101fa4af4700d6e5d7cecf7f24564f480d13e0fc9db5c4",
+        "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:bb0013dfb8d02eea07a4a63d9b6fb85af880fad06a096a9e86c35c2d3dff642a"
+      }
+    }
+  ],
+  "last_operation": "deploy",
+  "last_result": "PASS",
+  "last_operation_at": "2027-01-01T12:30:29.247601+00:00"
+}

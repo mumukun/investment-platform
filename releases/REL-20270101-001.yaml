@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "template": false,
+  "generated_by": "image_release.py",
+  "release_id": "REL-20270101-001",
+  "status": "RELEASED",
+  "changes": [
+    "CHG-20270101-001"
+  ],
+  "release_order": [
+    "investment-research-dashboard"
+  ],
+  "repositories": [
+    {
+      "repository": "investment-research-dashboard",
+      "tag": "v4.25.1",
+      "commit_sha": "fd4204552468fd1e94de792ba91220414d9c6fa6",
+      "planned_version": "4.25.1",
+      "artifact_model": "CI_BUILD_ONCE",
+      "artifact": {
+        "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:135f90dd789863fe0d101fa4af4700d6e5d7cecf7f24564f480d13e0fc9db5c4",
+        "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:bb0013dfb8d02eea07a4a63d9b6fb85af880fad06a096a9e86c35c2d3dff642a"
+      },
+      "artifact_id": {
+        "api": "sha256:8467cbad45d78fca2ddda8bc6f012398c0567c4462866a75fc1edd8f15b717f7",
+        "web": "sha256:12b8b2ee83a4a2e11411b6e4aff140a1be13cd17b65c70f168b4998c0f556498"
+      },
+      "rollback": {
+        "tag": "v4.25.0",
+        "commit_sha": "c6dceef10be2dab723fb09a531ee6523ab39c430",
+        "image_ids": {
+          "api": "sha256:bff571093c189f3c5d3393be015def7b25ca05c40a33cc7e89505577732332de",
+          "web": "sha256:c5a589696b18c6f8e0ecccc446c5f3d0a1e565cd93ebf3045b465bf0b1976599"
+        },
+        "version": "4.25.0",
+        "images": {
+          "api": "sha256:bff571093c189f3c5d3393be015def7b25ca05c40a33cc7e89505577732332de",
+          "web": "sha256:c5a589696b18c6f8e0ecccc446c5f3d0a1e565cd93ebf3045b465bf0b1976599"
+        }
+      },
+      "artifact_verification_basis": "receipt.image_ids",
+      "ci_evidence": {
+        "quality": {
+          "status": "PASS",
+          "commit_sha": "fd4204552468fd1e94de792ba91220414d9c6fa6",
+          "run_id": "53136859023"
+        },
+        "image_smoke": {
+          "status": "PASS",
+          "scope": "isolated-fixture",
+          "images": {
+            "api": "ghcr.io/mumukun/investment-research-dashboard-api@sha256:135f90dd789863fe0d101fa4af4700d6e5d7cecf7f24564f480d13e0fc9db5c4",
+            "web": "ghcr.io/mumukun/investment-research-dashboard-web@sha256:bb0013dfb8d02eea07a4a63d9b6fb85af880fad06a096a9e86c35c2d3dff642a"
+          }
+        },
+        "candidate_run_id": "53137611564"
+      }
+    }
+  ],
+  "deployment_receipts": [
+    "releases/evidence/REL-20270101-001/deployment-receipt.json"
+  ],
+  "deployment": {
+    "environment": "Production",
+    "status": "RELEASED",
+    "completed_at": "2027-01-01T12:30:29.247601+00:00"
+  },
+  "verification": {
+    "status": "DEPLOYMENT_SMOKE_PASS"
+  }
+}
